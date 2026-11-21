@@ -1,5 +1,6 @@
 import { coursePracticeScenario, lessonVmScenario } from "./lib/vmLab";
 import { flushSync } from "react-dom";
+import { reloadForNewBuild, isStaleChunkError } from "./lib/staleBuild";
 import { useTraditional } from "./components/Ruby";
 import { scriptBank, scriptCourse, scriptSession } from "./lib/zhScript";
 import { createClassroomWorkflowStore } from "./lib/classroomWorkflowStore";
@@ -968,6 +969,7 @@ export default function App() {
         const target = linked && "courseId" in linked && linked.courseId === id ? linked : { name: "course" as const, courseId: id };
         if (requestNavigation("app", target)) setView(target);
       } catch (e) {
+        if (!store.inApp && isStaleChunkError(e) && reloadForNewBuild()) return;
         if (current()) {
           const moduleUnavailable = /failed to fetch dynamically imported module|importing a module script failed|error loading dynamically imported module|loading chunk [\w-]+ failed/i.test(String(e));
           setCourseOpenError({
