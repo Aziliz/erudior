@@ -924,8 +924,8 @@ function gVerb(item: VocabItem): ClassicalWord | string {
         row(`aor-${vo}-ind`, AG, vo === "act" ? T.impfAct : T.impfMp, PERSONS, `${what}, augmented ${render(AG)}-, with the imperfect's endings`, "aorist");
         row(`aor-${vo}-subj`, A, t.subj, PERSONS, `${what} + subjunctive endings`, "aorist");
         row(`aor-${vo}-opt`, A, t.opt, PERSONS, `${what} + optative endings`, "aorist");
-        const imp = vo === "act" ? [OXYTONE_IMP[v.term] ? "έ" : "ε", "ετω", "ετε", "οντων"] : ["οῦ", "εσθω", "εσθε", "εσθων"];
-        row(`aor-${vo}-imp`, A, imp, IMP_GRC, `${what} + imperative endings${vo === "mid" ? " (2nd singular -οῦ)" : OXYTONE_IMP[v.term] ? " (this verb's 2nd singular is oxytone)" : ""}`, "aorist");
+        const imp = vo === "act" ? [OXYTONE_IMP[v.term] && !v.prefix ? "έ" : "ε", "ετω", "ετε", "οντων"] : ["οῦ", "εσθω", "εσθε", "εσθων"];
+        row(`aor-${vo}-imp`, A, imp, IMP_GRC, `${what} + imperative endings${vo === "mid" ? " (2nd singular -οῦ)" : OXYTONE_IMP[v.term] && !v.prefix ? " (this verb's 2nd singular is oxytone)" : ""}`, "aorist");
         put(`aor-${vo}-inf`, make(A, vo === "act" ? "εῖν" : "έσθαι", "fixed"), `${what}: the second aorist infinitive is accented ${vo === "act" ? "-εῖν" : "-έσθαι"}`, "aorist");
         ptc(`aor-${vo}-ptc`, A, vo === "act" ? ["ών", "οῦσα", "όν"] : T.mp.ptc, `${what}${vo === "act" ? ": the participle is oxytone (-ών, -οῦσα, -όν)" : ""}`, "aorist");
       } else {
