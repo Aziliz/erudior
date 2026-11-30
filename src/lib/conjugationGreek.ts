@@ -706,7 +706,9 @@ function gVerbData(item: VocabItem): GVerb | string {
   if (parts.length !== 6) return `dict "${item.dict}" needs all six principal parts, with — for a part the verb lacks (it has ${parts.length})`;
   if (parts[0] !== term) return `the term "${item.term}" should be the first principal part in dict ("${parts[0]}")`;
   const f = item.forms ?? {};
-  const prefix = f.prefix ? nfc(f.prefix).replace(/-$/, "") : undefined;
+  let prefix = f.prefix ? nfc(f.prefix).replace(/-$/, "") : undefined;
+  // συν before σ + consonant is συ- (συ-σκευάζω, συ-στρατεύω; Smyth 91): "συσ" there means συ + σ-.
+  if (prefix && bare(prefix) === "συσ" && /^συσ[^σαεηιουω]/.test(bare(term))) prefix = "συ";
   let others = dictAlts(item);
   if (prefix) {
     for (let i = 0; i < parts.length; i++) {

@@ -963,7 +963,7 @@ Other generation rules:
 - the augment goes after the prefix (προσέβαλλον, ἀπέλυον, παρεῖχον);
 - a final vowel elides before a vowel, except in περί and πρό;
 - before a rough breathing the consonant aspirates (ἀφ-, καθ-, ἐφ-);
-- ἐκ becomes ἐξ before a vowel, and συλ-/συμ-/ἐμ- become συν-/ἐν-;
+- ἐκ becomes ἐξ before a vowel; the assimilated forms of ἐν and σύν go back to ἐν-/συν- before the augment or a vowel: `"ἐγ"` (before κ, γ, χ, ξ: ἐγκαλύπτω, ἐνεκάλυψα), `"ἐμ"` (ἐμβάλλω, ἐνέβαλον), `"ἐλ"`, `"ἐρ"`, `"συγ"` (συγγιγνώσκω, συνέγνων), `"συμ"`, `"συλ"`, `"συρ"`, `"συσ"` (συσσῴζω, συνέσωσα). Before σ + consonant σύν is συ- (συσκευάζω, συνεσκεύασα): `"συ"` or `"συσ"` both work;
 - the accent goes no further back than the augment, or than the prefix's last syllable (πρόσβαλλε, ἀπόλυε).
 
 Without the prefix, a compound's aorist doesn't match its present, so its aorist and imperfect are refused.
