@@ -337,6 +337,7 @@ paradigm("la", hortor, {
   gerund: "hortandī, hortandō, hortandum, hortandō",
   "pres-pass-ind": "—, —, —, —, —, —", "pres-pass-inf": "—",
 });
+assert.deepEqual(conjMissing("la", hortor, "fut-act-imp"), [], "a deponent's future imperative is optional (rare; not drilled)");
 assert.equal(promptsFor(course("la", [hortor]), hortor, "pres-act-ind")[5].label, "3rd person plural, present indicative", "deponents drop 'active'");
 paradigm("la", la("sequor", "v3", "sequor, sequī, secūtus sum"), {
   "pres-act-ind": "sequor, sequeris, sequitur, sequimur, sequiminī, sequuntur",

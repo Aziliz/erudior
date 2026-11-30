@@ -703,6 +703,9 @@ function laVerbCells(v: VerbParts, w: ClassicalWord, opts: { noPassive?: boolean
   // Why the rest is missing.
   // Deponents and semi-deponents have no passive (their passive-looking forms are drilled as active).
   if (dep || v.semi) for (const sl of w.slots) if (/-pass-(ind|subj|imp|inf)/.test(sl)) w.optional.add(sl);
+  // A deponent's future imperative (hortātor, hortantor; A&G 190) is rare outside legal Latin: not drilled
+  // unless the word gives it in a table.
+  if (dep) for (const sl of w.slots) if (sl.startsWith("fut-act-imp") && !w.cells.has(sl)) w.optional.add(sl);
   const lacks = (prefixes: string[]) => w.slots.filter((s) => prefixes.some((k) => s.startsWith(k)) && !w.cells.has(s)).forEach((s) => w.optional.add(s));
   if (v.perf === undefined && !v.semi && !dep) {
     if (v.noPerf) lacks(["perf-act", "plpf-act", "futp-act"]);
