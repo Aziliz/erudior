@@ -612,6 +612,8 @@ function unaugment(part: L[], present: L[], term: string): L[] | null {
     const next = vowel ? "" : pres[0].b === "ρ" ? "" : bare(pres.slice(0, 1));
     if (p.startsWith(augInit + next)) return [...copy(presInit), ...stripAccents(part).slice(n)];
   }
+  // ἑα- for ἁ- (ἑάλων, ἑάλωκα from ϝαλ-: Smyth 431).
+  if (bare(pres.slice(0, 1)) === "ἁ" && p.startsWith("ἑα")) return [...copy(presInit), ...stripAccents(part).slice(2)];
   return null;
 }
 
@@ -657,12 +659,13 @@ function stripPrefix(part: string, p: string): string | null {
 
 /** Put the prefix back on a (simplex) stem. */
 function attach(p: string, stem: L[]): L[] {
-  if (!stem.length || !isVowel(stem[0])) return [...parse(bare(p)), ...copy(stem)];
+  // The prepositions' α, ι, υ are short (κατά, ἀμφί, σύν), which the accent may need (κατάβα).
+  if (!stem.length || !isVowel(stem[0])) return [...markLengths(parse(bare(p)), "S"), ...copy(stem)];
   const out = copy(stem);
   const n0 = nuclei(out)[0];
   const rough = out.slice(n0.i, n0.j + 1).some((l) => l.m.has(ROUGH));
   for (let k = n0.i; k <= n0.j; k++) out[k].m.delete(SMOOTH), out[k].m.delete(ROUGH);
-  return [...parse(prefixBeforeVowel(p, rough)), ...out];
+  return [...markLengths(parse(prefixBeforeVowel(p, rough)), "S"), ...out];
 }
 
 interface Stem {
@@ -679,9 +682,9 @@ interface GVerb {
   impf?: L[][];
   impfWhy?: string;
   fut?: { ls: L[]; contract: boolean; middle: boolean };
-  aor?: { ls: L[]; aug: L[]; second: boolean; middle: boolean };
+  aor?: { ls: L[]; aug: L[]; second: boolean; middle: boolean; root?: RootVowel; augAlts?: L[][] };
   aorWhy?: string;
-  perfAct?: { ls: L[] };
+  perfAct?: { ls: L[]; alts?: L[][] };
   perfMp?: { ls: L[] };
   perfMpWhy?: string;
   aorPass?: { ls: L[]; aug: L[]; second: boolean };
@@ -704,6 +707,7 @@ function gVerbData(item: VocabItem): GVerb | string {
   if (parts[0] !== term) return `the term "${item.term}" should be the first principal part in dict ("${parts[0]}")`;
   const f = item.forms ?? {};
   const prefix = f.prefix ? nfc(f.prefix).replace(/-$/, "") : undefined;
+  let others = dictAlts(item);
   if (prefix) {
     for (let i = 0; i < parts.length; i++) {
       if (isDash(parts[i])) continue;
@@ -711,12 +715,26 @@ function gVerbData(item: VocabItem): GVerb | string {
       if (!simple) return `forms.prefix "${prefix}": the principal part "${parts[i]}" doesn't start with it (or its elided form)`;
       parts[i] = simple;
     }
-    return gVerbSimplex(cls, parts, f, prefix);
+    others = others.map((a) => a.map((x) => stripPrefix(x, prefix)).filter((x): x is string => !!x));
+    return gVerbSimplex(cls, parts, f, prefix, others);
   }
-  return gVerbSimplex(cls, parts, f, undefined);
+  return gVerbSimplex(cls, parts, f, undefined, others);
 }
 
-function gVerbSimplex(cls: string, parts: string[], f: NonNullable<VocabItem["forms"]>, prefix: string | undefined): GVerb | string {
+/** Each principal part's alternatives after the first ("ἑάλων or ἥλων" → ["ἥλων"]), aligned with dictParts. */
+function dictAlts(item: VocabItem): string[][] {
+  return (item.dict ?? "")
+    .replace(/\([^)]*\)/g, " ")
+    .split(",")
+    .map((p) => p.split(/\s+or\s+/).map((x) => nfc(x).trim()))
+    .filter((a) => a[0])
+    .map((a) => a.slice(1).filter(Boolean));
+}
+
+/** Root aorists (Smyth 682–687): ἔβην, ἀπέδρᾱν, ἔγνων, ἔδῡν; the long vowel the indicative ends in. */
+type RootVowel = "η" | "α" | "ω" | "υ";
+
+function gVerbSimplex(cls: string, parts: string[], f: NonNullable<VocabItem["forms"]>, prefix: string | undefined, others: string[][] = []): GVerb | string {
   const term = parts[0];
   const words = (s: string | undefined) => (s ?? "").split(/[\s,]+/).filter(Boolean);
   const long = words(f.long);
@@ -754,25 +772,49 @@ function gVerbSimplex(cls: string, parts: string[], f: NonNullable<VocabItem["fo
   }
   // Aorist.
   if (!isDash(parts[2])) {
-    const p = parse(parts[2]);
-    const b = bare(p);
-    let end: number;
-    let second: boolean;
-    let middle = false;
-    if (b.endsWith("αμην")) (end = 4), (second = false), (middle = true);
-    else if (b.endsWith("ομην")) (end = 4), (second = true), (middle = true);
-    else if (b.endsWith("ον")) (end = 2), (second = true);
-    else if (b.endsWith("α")) (end = 1), (second = false);
-    else return `the aorist "${parts[2]}" should end in -α, -ον, -άμην or -όμην (-μι aorists need a table)`;
-    const aug = stripAccents(p).slice(0, p.length - end);
-    const un = unaugment(aug, stripAccents(p1), term);
+    const shape = (b: string): { end: number; second: boolean; middle: boolean; root?: RootVowel } | undefined => {
+      if (b.endsWith("αμην")) return { end: 4, second: false, middle: true };
+      if (b.endsWith("ομην")) return { end: 4, second: true, middle: true };
+      if (b.endsWith("ον")) return { end: 2, second: true, middle: false };
+      if (b.endsWith("α")) return { end: 1, second: false, middle: false };
+      // A root aorist: -ν straight after the long root vowel (ἔβην, ἔγνων, ἀπέδρᾱν, ἔδῡν).
+      const r = /([ηωαυ])ν$/.exec(b);
+      if (r) return { end: 1, second: false, middle: false, root: r[1] as RootVowel };
+      return undefined;
+    };
+    /** The augmented stem of an aorist (a root aorist's final α, υ is long), and the unaugmented one. */
+    const stems = (s: string) => {
+      const p = parse(s);
+      const sh = shape(bare(p))!;
+      const aug = stripAccents(p).slice(0, p.length - sh.end);
+      if (sh.root === "α" || sh.root === "υ") aug[aug.length - 1].m.add(MACRON);
+      const un = unaugment(aug, stripAccents(p1), term);
+      return { aug, un };
+    };
+    const sh = shape(bare(parts[2]));
+    if (!sh) return `the aorist "${parts[2]}" should end in -α, -ον, -άμην, -όμην, or a long vowel + -ν for a root aorist (ἔβην, ἔγνων); -μι aorists need a table`;
+    const { aug, un } = stems(parts[2]);
     if (!un) v.aorWhy = `the aorist ${parts[2]} isn't the augmented stem of ${term}: give the aorist forms (and the imperfect)`;
-    else v.aor = { ls: mark(un, "aorist"), aug: mark(aug, "aorist"), second, middle };
+    else {
+      // Another augment given with "or" (ἑάλων or ἥλων): the same stem, both accepted in the indicative.
+      const augAlts: L[][] = [];
+      for (const o of others[2] ?? []) {
+        const s2 = shape(bare(o));
+        if (!s2 || s2.end !== sh.end || s2.root !== sh.root || s2.second !== sh.second || s2.middle !== sh.middle) continue;
+        const x = stems(o);
+        if (x.un && bare(x.un) === bare(un)) augAlts.push(mark(x.aug, "aorist"));
+      }
+      v.aor = { ls: mark(un, "aorist"), aug: mark(aug, "aorist"), second: sh.second, middle: sh.middle, ...(sh.root ? { root: sh.root } : {}), ...(augAlts.length ? { augAlts } : {}) };
+    }
   }
   if (!isDash(parts[3])) {
     const p = parse(parts[3]);
     if (!bare(p).endsWith("α")) return `the perfect "${parts[3]}" should end in -α`;
-    v.perfAct = { ls: stripAccents(p).slice(0, p.length - 1) };
+    // Another augment or reduplication given with "or" (ἑάλωκα or ἥλωκα): both accepted. Another
+    // perfect (πέπεικα or πέποιθα) is only a note.
+    const core = (x: string) => bare(x).normalize("NFD").replace(/\p{M}/gu, "").replace(/^[αεηιουω]+/, "");
+    const alts = (others[3] ?? []).filter((x) => core(x) === core(parts[3])).map(parse).map((x) => stripAccents(x).slice(0, x.length - 1));
+    v.perfAct = { ls: stripAccents(p).slice(0, p.length - 1), ...(alts.length ? { alts } : {}) };
   }
   if (!isDash(parts[4])) {
     const p = parse(parts[4]);
@@ -835,9 +877,9 @@ function gVerb(item: VocabItem): ClassicalWord | string {
     v.pres = at(v.pres);
     if (v.impf) v.impf = v.impf.map(at);
     if (v.fut) v.fut.ls = at(v.fut.ls);
-    if (v.aor) (v.aor.ls = at(v.aor.ls)), (v.aor.aug = at(v.aor.aug));
+    if (v.aor) (v.aor.ls = at(v.aor.ls)), (v.aor.aug = at(v.aor.aug)), v.aor.augAlts && (v.aor.augAlts = v.aor.augAlts.map(at));
     if (v.aorPass) (v.aorPass.ls = at(v.aorPass.ls)), (v.aorPass.aug = at(v.aorPass.aug));
-    if (v.perfAct) v.perfAct.ls = at(v.perfAct.ls);
+    if (v.perfAct) (v.perfAct.ls = at(v.perfAct.ls)), v.perfAct.alts && (v.perfAct.alts = v.perfAct.alts.map(at));
     if (v.perfMp) v.perfMp.ls = at(v.perfMp.ls);
   }
   const w: ClassicalWord = { kind: "verb", slots: GRC_VERB_SLOTS, optional: new Set(), cells: new Map(), missing: new Map() };
@@ -856,21 +898,27 @@ function gVerb(item: VocabItem): ClassicalWord | string {
   };
   const alts = (cellEnd: string) => cellEnd.split("/");
   const absent = (prefix: string) => w.slots.filter((s) => s.startsWith(prefix)).forEach((s) => w.optional.add(s));
-  const row = (form: string, stem: L[], ends: string[], persons: readonly string[], rule: string, stemName: string, o: { contract?: boolean; acc?: Acc; min?: number } = {}) =>
-    persons.forEach((p, i) => put(`${form}.${p}`, alts(ends[i]).map((e) => make(stem, e, o.acc ?? "rec", { min: minFor(stem, /^(impf|plpf|perf|futp)|^aor-(act|mid|pass)-ind/.test(form)), ...o })), rule, stemName));
-  const ptc = (form: string, stem: L[], ends: string[], rule: string, stemName: string, o: { contract?: boolean } = {}) => {
-    // The masculine is recessive (or fixed); the feminine and neuter keep its syllable (Smyth 425).
-    let target = 0;
-    if (!hasAccent(ends[0])) {
-      const m = recessive(concat(stem, notation(ends[0])));
-      if (!m) return GENDERS.forEach((g) => w.missing.set(`${form}.${g}`, why(stemName)));
-      target = accentOf(m)!.pos;
+  /** One stem, or several (alternative augments or reduplications: ἑάλων/ἥλων), the usual first. */
+  const stemList = (s: L[] | L[][]): L[][] => (s.length && Array.isArray(s[0]) ? (s as L[][]) : [s as L[]]);
+  const row = (form: string, stem: L[] | L[][], ends: string[], persons: readonly string[], rule: string, stemName: string, o: { contract?: boolean; acc?: Acc; min?: number } = {}) =>
+    persons.forEach((p, i) => put(`${form}.${p}`, stemList(stem).flatMap((st) => alts(ends[i]).map((e) => make(st, e, o.acc ?? "rec", { min: minFor(st, /^(impf|plpf|perf|futp)|^aor-(act|mid|pass)-ind/.test(form)), ...o }))), rule, stemName));
+  const ptc = (form: string, stems: L[] | L[][], ends: string[], rule: string, stemName: string, o: { contract?: boolean } = {}) => {
+    const per: Made[][] = GENDERS.map(() => []);
+    for (const stem of stemList(stems)) {
+      // The masculine is recessive (or fixed); the feminine and neuter keep its syllable (Smyth 425).
+      let target = 0;
+      if (!hasAccent(ends[0])) {
+        const m = recessive(concat(stem, notation(ends[0])));
+        if (!m) return GENDERS.forEach((g) => w.missing.set(`${form}.${g}`, why(stemName)));
+        target = accentOf(m)!.pos;
+      }
+      GENDERS.forEach((_, i) => {
+        let ls: L[] | null = hasAccent(ends[i]) ? concat(stripAccents(stem), notation(ends[i])) : persistent(concat(stem, notation(ends[i])), target);
+        if (ls && o.contract) ls = contractAt(ls, stem.length - 1);
+        per[i].push({ ls, nu: false });
+      });
     }
-    GENDERS.forEach((g, i) => {
-      let ls: L[] | null = hasAccent(ends[i]) ? concat(stripAccents(stem), notation(ends[i])) : persistent(concat(stem, notation(ends[i])), target);
-      if (ls && o.contract) ls = contractAt(ls, stem.length - 1);
-      put(`${form}.${g}`, { ls, nu: false }, rule, stemName);
-    });
+    GENDERS.forEach((g, i) => put(`${form}.${g}`, per[i], rule, stemName));
   };
   const c = !!v.contract;
   const cname = v.contract ? `-${v.contract}ω contract verb` : "";
@@ -910,18 +958,47 @@ function gVerb(item: VocabItem): ClassicalWord | string {
     }
   } else if (v.dash.has(2)) absent("fut-act"), absent("fut-mid");
   // --- Aorist active and middle.
-  if (v.aor) {
+  if (v.aor?.root) {
+    // Root aorist (Smyth 682–687): the endings go straight onto the root. Its long vowel (βη-,
+    // δρᾱ-, γνω-, δῡ-) is in the indicative, imperative and infinitive; the short one (βα-, γνο-)
+    // in the optative, the participle and the 3rd plural imperative. The subjunctive contracts
+    // (βῶ, γνῶ; δύω, φύω are thematic). υ-roots have no Attic optative. No middle.
+    const r = v.aor.root;
+    const A = v.aor.ls;
+    const C = A.slice(0, -1);
+    const AGs = [v.aor.aug, ...(v.aor.augAlts ?? [])];
+    absent("aor-mid");
+    const what = `Root aorist: ${render(A)}-, no σ and no thematic vowel`;
+    row("aor-act-ind", AGs, ["ν", "ς", "", "μεν", "τε", "σαν"], PERSONS, `${what}; augmented ${AGs.map((a) => render(a)).join(" or ")}- + -ν, -ς, –, -μεν, -τε, -σαν`, "aorist");
+    const SUBJ: Record<string, string> = { η: "ῶ ῇς ῇ ῶμεν ῆτε ῶσι(ν)", α: "ῶ ᾷς ᾷ ῶμεν ᾶτε ῶσι(ν)", ω: "ῶ ῷς ῷ ῶμεν ῶτε ῶσι(ν)" };
+    if (r === "υ") row("aor-act-subj", A, T.act.subj, PERSONS, `${what} + subjunctive endings`, "aorist");
+    else row("aor-act-subj", C, SIX(SUBJ[r]), PERSONS, `${what}: the root vowel contracts with the subjunctive endings (${render(C)}ῶ, ${render(C)}${SIX(SUBJ[r])[1]})`, "aorist");
+    // βιόω: βιῴην (Smyth 687), not *βιοίην.
+    const OPT = r === "ω" ? (v.term === "βιόω" ? "ῴην ῴης ῴη ῷμεν/ῴημεν ῷτε/ῴητε ῷεν/ῴησαν" : "οίην οίης οίη οῖμεν/οίημεν οῖτε/οίητε οῖεν/οίησαν") : "αίην αίης αίη αῖμεν/αίημεν αῖτε/αίητε αῖεν/αίησαν";
+    if (r === "υ") absent("aor-act-opt");
+    else row("aor-act-opt", C, SIX(OPT), PERSONS, `${what}: the optative has the short vowel + -ιη- (${render(C)}${SIX(OPT)[0]})`, "aorist");
+    // In compounds of βαίνω the 2nd singular is also -βα (κατάβα: Smyth 687).
+    const IMP: Record<RootVowel, string[]> = { η: [v.prefix ? "ηθι/α" : "ηθι", "ητω", "ητε", "άντων"], α: ["α:θι", "α:τω", "α:τε", "άντων"], ω: ["ωθι", "ωτω", "ωτε", "όντων"], υ: ["υ:θι", "υ:τω", "υ:τε", "υ:ντων"] };
+    // A longer root (ἁλω-, βιω-) has no imperative in Attic prose: the writer gives it or drops it.
+    const simplexA = v.prefix ? parse(stripPrefix(render(A), v.prefix) ?? render(A)) : A;
+    if (nuclei(simplexA).length > 1) IMP_GRC.forEach((p) => w.missing.set(`aor-act-imp.${p}`, `the root aorist ${render(A)}- has no regular imperative in Attic prose: give forms.aor-act-imp, or leave it out with noForms`));
+    else row("aor-act-imp", C, IMP[r], IMP_GRC, `${what}: 2nd singular -θι; the 3rd plural has the short vowel`, "aorist");
+    put("aor-act-inf", make(A, "ναι", "pen"), `${what}: the infinitive -ναι is accented on the penult`, "aorist");
+    const PTC: Record<RootVowel, string[]> = { η: ["άς", "ᾶσα", "άν"], α: ["άς", "ᾶσα", "άν"], ω: ["ούς", "οῦσα", "όν"], υ: ["ύς", "ῦσα", "ύν"] };
+    ptc("aor-act-ptc", C, PTC[r], `${what}: the participle is oxytone, with the short vowel (${PTC[r].join(", ")})`, "aorist");
+  } else if (v.aor) {
     const A = v.aor.ls;
     const AG = v.aor.aug;
     const two = v.aor.second;
     const name = two ? "Second aorist" : "First aorist";
     const avs: ("act" | "mid")[] = v.aor.middle ? ["mid"] : v.deponent ? ["mid"] : ["act", "mid"];
     if (v.aor.middle || v.deponent) absent("aor-act");
+    const AGs = [AG, ...(v.aor.augAlts ?? [])];
     for (const vo of avs) {
       const what = `${name} ${vo === "act" ? "active" : "middle"}: ${render(A)}-`;
       if (two) {
         const t = T[vo === "act" ? "act" : "mp"];
-        row(`aor-${vo}-ind`, AG, vo === "act" ? T.impfAct : T.impfMp, PERSONS, `${what}, augmented ${render(AG)}-, with the imperfect's endings`, "aorist");
+        row(`aor-${vo}-ind`, AGs, vo === "act" ? T.impfAct : T.impfMp, PERSONS, `${what}, augmented ${AGs.map((a) => render(a)).join(" or ")}-, with the imperfect's endings`, "aorist");
         row(`aor-${vo}-subj`, A, t.subj, PERSONS, `${what} + subjunctive endings`, "aorist");
         row(`aor-${vo}-opt`, A, t.opt, PERSONS, `${what} + optative endings`, "aorist");
         const imp = vo === "act" ? [OXYTONE_IMP[v.term] && !v.prefix ? "έ" : "ε", "ετω", "ετε", "οντων"] : ["οῦ", "εσθω", "εσθε", "εσθων"];
@@ -930,7 +1007,7 @@ function gVerb(item: VocabItem): ClassicalWord | string {
         ptc(`aor-${vo}-ptc`, A, vo === "act" ? ["ών", "οῦσα", "όν"] : T.mp.ptc, `${what}${vo === "act" ? ": the participle is oxytone (-ών, -οῦσα, -όν)" : ""}`, "aorist");
       } else {
         const t = vo === "act" ? T.aor1 : T.aor1Mid;
-        row(`aor-${vo}-ind`, AG, t.ind, PERSONS, `${what}, augmented ${render(AG)}-`, "aorist");
+        row(`aor-${vo}-ind`, AGs, t.ind, PERSONS, `${what}, augmented ${AGs.map((a) => render(a)).join(" or ")}-`, "aorist");
         row(`aor-${vo}-subj`, A, vo === "act" ? T.act.subj : T.mp.subj, PERSONS, `${what} + subjunctive endings`, "aorist");
         row(`aor-${vo}-opt`, A, t.opt, PERSONS, `${what} + optative endings (final -αι counts as long in the optative)`, "aorist");
         row(`aor-${vo}-imp`, A, t.imp, IMP_GRC, `${what} + imperative endings${vo === "mid" ? " (2nd singular -αι, short for the accent)" : ""}`, "aorist");
@@ -941,14 +1018,16 @@ function gVerb(item: VocabItem): ClassicalWord | string {
   } else if (v.aorWhy) for (const s of w.slots.filter((x) => /^aor-(act|mid)/.test(x))) w.missing.set(s, v.aorWhy);
   else if (v.dash.has(3)) absent("aor-act"), absent("aor-mid");
   // --- Perfect and pluperfect active.
-  if (v.perfAct && !v.deponent) {
+  // A deponent's perfect in -α is active in form (γέγονα, ἑάλωκα).
+  if (v.perfAct) {
     const K = v.perfAct.ls;
-    const what = `Perfect active: the reduplicated stem ${render(K)}- (fourth principal part)`;
-    row("perf-act-ind", K, T.perfAct.ind, PERSONS, what, "perfect");
-    put("perf-act-inf", make(K, T.perfAct.inf, "fixed"), `${what}: the infinitive is accented -έναι`, "perfect");
-    ptc("perf-act-ptc", K, T.perfAct.ptc, `${what}: the participle is oxytone (-ώς, -υῖα, -ός)`, "perfect");
-    const aug = plpfStem(K, v.prefix);
-    row("plpf-act-ind", aug, T.plpfAct, PERSONS, `Pluperfect active: ${isVowel(K[0]) ? "" : "augment + "}the perfect stem ${render(aug)}-`, "perfect");
+    const Ks = [K, ...(v.perfAct.alts ?? [])];
+    const what = `Perfect active: the reduplicated stem ${Ks.map((k) => render(k)).join(" or ")}- (fourth principal part)`;
+    row("perf-act-ind", Ks, T.perfAct.ind, PERSONS, what, "perfect");
+    put("perf-act-inf", Ks.map((k) => make(k, T.perfAct.inf, "fixed")), `${what}: the infinitive is accented -έναι`, "perfect");
+    ptc("perf-act-ptc", Ks, T.perfAct.ptc, `${what}: the participle is oxytone (-ώς, -υῖα, -ός)`, "perfect");
+    const augs = Ks.map((k) => plpfStem(k, v.prefix));
+    row("plpf-act-ind", augs, T.plpfAct, PERSONS, `Pluperfect active: ${isVowel(K[0]) ? "" : "augment + "}the perfect stem ${augs.map((a) => render(a)).join(" or ")}-`, "perfect");
   } else if (v.dash.has(4) || v.deponent) absent("perf-act"), absent("plpf-act");
   // --- Perfect and pluperfect middle/passive.
   if (v.perfMp) {

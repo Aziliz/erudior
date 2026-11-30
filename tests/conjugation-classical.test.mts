@@ -937,6 +937,99 @@ assert.equal(row("grc", echo, "impf-act-ind"), "εἶχον, εἶχες, εἶ�
 assert.match(conjMissing("grc", echo, "aor-act-subj")[0].why!, /augmented/);
 assert.equal(row("grc", gr("παρέχω", "omega", "παρέχω, παρέξω, παρέσχον, παρέσχηκα, —, —", { prefix: "παρα" }), "impf-act-ind"), "παρεῖχον, παρεῖχες, παρεῖχε(ν), παρείχομεν, παρείχετε, παρεῖχον");
 assert.equal(row("grc", gr("ἐθέλω", "omega", "ἐθέλω, ἐθελήσω, ἠθέλησα, ἠθέληκα, —, —"), "impf-act-ind"), "ἤθελον, ἤθελες, ἤθελε(ν), ἠθέλομεν, ἠθέλετε, ἤθελον");
+// Root aorists under omega/contract (Smyth 682–687): long vowel in the indicative, imperative
+// and infinitive, short in the optative and participle; contracted subjunctive; no middle.
+const baino = gr("βαίνω", "omega", "βαίνω, βήσομαι, ἔβην, βέβηκα, —, —");
+paradigm("grc", baino, {
+  "aor-act-ind": "ἔβην, ἔβης, ἔβη, ἔβημεν, ἔβητε, ἔβησαν",
+  "aor-act-subj": "βῶ, βῇς, βῇ, βῶμεν, βῆτε, βῶσι(ν)",
+  "aor-act-opt": "βαίην, βαίης, βαίη, βαῖμεν, βαῖτε, βαῖεν",
+  "aor-act-imp": "βῆθι, βήτω, βῆτε, βάντων",
+  "aor-act-inf": "βῆναι",
+  "aor-act-ptc": "βάς, βᾶσα, βάν",
+  "impf-act-ind": "ἔβαινον, ἔβαινες, ἔβαινε(ν), ἐβαίνομεν, ἐβαίνετε, ἔβαινον",
+  "perf-act-ind": "βέβηκα, βέβηκας, βέβηκε(ν), βεβήκαμεν, βεβήκατε, βεβήκασι(ν)",
+});
+assert.deepEqual(cell("grc", baino, "aor-act-opt.1pl")!.forms, ["βαῖμεν", "βαίημεν"]);
+assert.deepEqual(conjMissing("grc", baino, "aor-mid-ind"), [], "a root aorist has no middle");
+assert.deepEqual(conjMissing("grc", baino, "fut-act-ind"), [], "future middle βήσομαι: no future active");
+const gignosko = gr("γιγνώσκω", "omega", "γιγνώσκω, γνώσομαι, ἔγνων, ἔγνωκα, —, ἐγνώσθην", { short: "present" });
+paradigm("grc", gignosko, {
+  "aor-act-ind": "ἔγνων, ἔγνως, ἔγνω, ἔγνωμεν, ἔγνωτε, ἔγνωσαν",
+  "aor-act-subj": "γνῶ, γνῷς, γνῷ, γνῶμεν, γνῶτε, γνῶσι(ν)",
+  "aor-act-opt": "γνοίην, γνοίης, γνοίη, γνοῖμεν, γνοῖτε, γνοῖεν",
+  "aor-act-imp": "γνῶθι, γνώτω, γνῶτε, γνόντων",
+  "aor-act-inf": "γνῶναι",
+  "aor-act-ptc": "γνούς, γνοῦσα, γνόν",
+});
+// Compounds: augment after the prefix; the subjunctive, optative, infinitive and participle keep
+// their fixed accents; the imperative is recessive back to the prefix (κατάβηθι, also κατάβα).
+const katabaino = gr("καταβαίνω", "omega", "καταβαίνω, καταβήσομαι, κατέβην, καταβέβηκα, —, —", { prefix: "κατα" });
+paradigm("grc", katabaino, {
+  "aor-act-ind": "κατέβην, κατέβης, κατέβη, κατέβημεν, κατέβητε, κατέβησαν",
+  "aor-act-subj": "καταβῶ, καταβῇς, καταβῇ, καταβῶμεν, καταβῆτε, καταβῶσι(ν)",
+  "aor-act-opt": "καταβαίην, καταβαίης, καταβαίη, καταβαῖμεν, καταβαῖτε, καταβαῖεν",
+  "aor-act-imp": "κατάβηθι, καταβήτω, κατάβητε, καταβάντων",
+  "aor-act-inf": "καταβῆναι",
+  "aor-act-ptc": "καταβάς, καταβᾶσα, καταβάν",
+  "plpf-act-ind": "κατεβεβήκη, κατεβεβήκης, κατεβεβήκει(ν), κατεβεβήκεμεν, κατεβεβήκετε, κατεβεβήκεσαν",
+});
+assert.deepEqual(cell("grc", katabaino, "aor-act-imp.2sg")!.forms, ["κατάβηθι", "κατάβα"]);
+paradigm("grc", gr("ἀναβαίνω", "omega", "ἀναβαίνω, ἀναβήσομαι, ἀνέβην, ἀναβέβηκα, —, —", { prefix: "ἀνα" }), { "aor-act-ind": "ἀνέβην, ἀνέβης, ἀνέβη, ἀνέβημεν, ἀνέβητε, ἀνέβησαν", "aor-act-inf": "ἀναβῆναι" });
+paradigm("grc", gr("συμβαίνω", "omega", "συμβαίνω, συμβήσομαι, συνέβην, συμβέβηκα, —, —", { prefix: "συμ" }), { "aor-act-ind": "συνέβην, συνέβης, συνέβη, συνέβημεν, συνέβητε, συνέβησαν", "aor-act-subj": "συμβῶ, συμβῇς, συμβῇ, συμβῶμεν, συμβῆτε, συμβῶσι(ν)", "aor-act-ptc": "συμβάς, συμβᾶσα, συμβάν" });
+paradigm("grc", gr("μεταγιγνώσκω", "omega", "μεταγιγνώσκω, μεταγνώσομαι, μετέγνων, —, —, —", { prefix: "μετα", short: "present" }), {
+  "aor-act-ind": "μετέγνων, μετέγνως, μετέγνω, μετέγνωμεν, μετέγνωτε, μετέγνωσαν",
+  "aor-act-imp": "μετάγνωθι, μεταγνώτω, μετάγνωτε, μεταγνόντων",
+  "aor-act-inf": "μεταγνῶναι",
+  "aor-act-ptc": "μεταγνούς, μεταγνοῦσα, μεταγνόν",
+});
+// ἀπέδρᾱν: ᾱ after ρ (subjunctive -δρῶ, -δρᾷς; Smyth 687).
+paradigm("grc", gr("ἀποδιδράσκω", "omega", "ἀποδιδράσκω, ἀποδράσομαι, ἀπέδραν, ἀποδέδρακα, —, —", { prefix: "ἀπο", long: "present" }), {
+  "aor-act-ind": "ἀπέδραν, ἀπέδρας, ἀπέδρα, ἀπέδραμεν, ἀπέδρατε, ἀπέδρασαν",
+  "aor-act-subj": "ἀποδρῶ, ἀποδρᾷς, ἀποδρᾷ, ἀποδρῶμεν, ἀποδρᾶτε, ἀποδρῶσι(ν)",
+  "aor-act-opt": "ἀποδραίην, ἀποδραίης, ἀποδραίη, ἀποδραῖμεν, ἀποδραῖτε, ἀποδραῖεν",
+  "aor-act-inf": "ἀποδρᾶναι",
+  "aor-act-ptc": "ἀποδράς, ἀποδρᾶσα, ἀποδράν",
+  "pres-act-ptc": "ἀποδιδράσκων, ἀποδιδράσκουσα, ἀποδιδρᾶσκον",
+});
+// ἔδῡν, ἔφῡν: long ῡ throughout, thematic subjunctive, no Attic optative.
+const dyo = gr("δύω", "omega", "δύω, δύσω, ἔδυν, δέδυκα, δέδυμαι, ἐδύθην", { long: "present future", short: "perfect" });
+paradigm("grc", dyo, {
+  "aor-act-ind": "ἔδυν, ἔδυς, ἔδυ, ἔδυμεν, ἔδυτε, ἔδυσαν",
+  "aor-act-subj": "δύω, δύῃς, δύῃ, δύωμεν, δύητε, δύωσι(ν)",
+  "aor-act-imp": "δῦθι, δύτω, δῦτε, δύντων",
+  "aor-act-inf": "δῦναι",
+  "aor-act-ptc": "δύς, δῦσα, δύν",
+});
+assert.deepEqual(conjMissing("grc", dyo, "aor-act-opt"), []);
+paradigm("grc", gr("φύω", "omega", "φύω, φύσω, ἔφυν, πέφυκα, —, —", { long: "present future", short: "perfect" }), { "aor-act-inf": "φῦναι", "aor-act-ptc": "φύς, φῦσα, φύν" });
+// ἁλίσκομαι: a deponent present with an active root aorist and perfect; ἑάλων (Smyth 431) or
+// ἥλων, both accepted when dict gives both with "or".
+const haliskomai = gr("ἁλίσκομαι", "omega", "ἁλίσκομαι, ἁλώσομαι, ἑάλων or ἥλων, ἑάλωκα or ἥλωκα, —, —");
+paradigm("grc", haliskomai, {
+  "impf-mp-ind": "ἡλισκόμην, ἡλίσκου, ἡλίσκετο, ἡλισκόμεθα, ἡλίσκεσθε, ἡλίσκοντο",
+  "aor-act-ind": "ἑάλων, ἑάλως, ἑάλω, ἑάλωμεν, ἑάλωτε, ἑάλωσαν",
+  "aor-act-subj": "ἁλῶ, ἁλῷς, ἁλῷ, ἁλῶμεν, ἁλῶτε, ἁλῶσι(ν)",
+  "aor-act-opt": "ἁλοίην, ἁλοίης, ἁλοίη, ἁλοῖμεν, ἁλοῖτε, ἁλοῖεν",
+  "aor-act-inf": "ἁλῶναι",
+  "aor-act-ptc": "ἁλούς, ἁλοῦσα, ἁλόν",
+  "perf-act-ind": "ἑάλωκα, ἑάλωκας, ἑάλωκε(ν), ἑαλώκαμεν, ἑαλώκατε, ἑαλώκασι(ν)",
+  "plpf-act-ind": "ἑαλώκη, ἑαλώκης, ἑαλώκει(ν), ἑαλώκεμεν, ἑαλώκετε, ἑαλώκεσαν",
+});
+assert.deepEqual(cell("grc", haliskomai, "aor-act-ind.1sg")!.forms, ["ἑάλων", "ἥλων"]);
+assert.deepEqual(cell("grc", haliskomai, "perf-act-inf")!.forms, ["ἑαλωκέναι", "ἡλωκέναι"]);
+assert.match(conjMissing("grc", haliskomai, "aor-act-imp")[0].why!, /no regular imperative/);
+assert.deepEqual(conjMissing("grc", haliskomai, "pres-act-ind"), [], "deponent: no present active");
+// βιόω (contract): ἐβίων, optative βιῴην (Smyth 687).
+paradigm("grc", gr("βιόω", "contract", "βιόω, βιώσομαι, ἐβίων, βεβίωκα, βεβίωμαι, —"), {
+  "aor-act-ind": "ἐβίων, ἐβίως, ἐβίω, ἐβίωμεν, ἐβίωτε, ἐβίωσαν",
+  "aor-act-subj": "βιῶ, βιῷς, βιῷ, βιῶμεν, βιῶτε, βιῶσι(ν)",
+  "aor-act-opt": "βιῴην, βιῴης, βιῴη, βιῷμεν, βιῷτε, βιῷεν",
+  "aor-act-inf": "βιῶναι",
+  "aor-act-ptc": "βιούς, βιοῦσα, βιόν",
+});
+// A deponent's active perfect (γέγονα) is generated.
+assert.equal(row("grc", gr("γίγνομαι", "omega", "γίγνομαι, γενήσομαι, ἐγενόμην, γέγονα, γεγένημαι, —", { short: "present" }), "perf-act-ind"), "γέγονα, γέγονας, γέγονε(ν), γεγόναμεν, γεγόνατε, γεγόνασι(ν)");
 // εἰμί, syncopated and irregular nouns, μέγας and πολύς: built in (Smyth 262, 278, 284, 311, 768).
 const eimi = gr("εἰμί", "irr", "εἰμί, ἔσομαι, —, —, —, —");
 paradigm("grc", eimi, {

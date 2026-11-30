@@ -927,7 +927,7 @@ A table still overrides single cells (`"pres-act-ind.1sg": "adsum/assum"`). Comp
 | `adj3` | oxytone -ης/-ες (ἀληθής), -ων/-ον (σώφρων) | `ἀληθής, -ές`; `σώφρων, -ον` |
 | `adj` | other adjectives and numerals with genders (πᾶς, ἡδύς): table only | `πᾶς, πᾶσα, πᾶν` |
 | `pron` | the article (built in: `term` ὁ, `dict` `ὁ, ἡ, τό`) and pronouns: tables | `αὐτός, αὐτή, αὐτό` |
-| `omega` | thematic ω-verbs and deponents/middles (-ομαι) | the six principal parts, `—` for a missing one: `λύω, λύσω, ἔλυσα, λέλυκα, λέλυμαι, ἐλύθην`; `βούλομαι, βουλήσομαι, —, —, βεβούλημαι, ἐβουλήθην` |
+| `omega` | thematic ω-verbs and deponents/middles (-ομαι), with a first, second or root aorist (ἔβην, ἔγνων, ἔδυν, ἑάλων) | the six principal parts, `—` for a missing one: `λύω, λύσω, ἔλυσα, λέλυκα, λέλυμαι, ἐλύθην`; `βούλομαι, βουλήσομαι, —, —, βεβούλημαι, ἐβουλήθην` |
 | `contract` | -άω, -έω, -όω verbs, written uncontracted | `τιμάω, τιμήσω, ἐτίμησα, τετίμηκα, τετίμημαι, ἐτιμήθην` |
 | `irr` | -μι verbs (δίδωμι, τίθημι, ἵστημι, εἶμι, φημί), οἶδα, suppletive verbs (ἔρχομαι): table only. εἰμί is built in. | the principal parts |
 
@@ -942,7 +942,7 @@ Accents are made by rule (Smyth), not guessed:
 - Infinitives and participles have their fixed accents (λιπεῖν, λελυκέναι, λυθῆναι, λελυμένος; participles keep the masculine's syllable).
 
 Augments are made from the present for the imperfect, and taken from `dict` for the aorist and aorist passive indicatives:
-- syllabic ἐ-, ἐρρ- before ρ;
+- syllabic ἐ-, ἐρρ- before ρ; ἑα- for ἁ- in ἑάλων;
 - temporal augment (α, ε → η, ο → ω, αι → ῃ, οι → ῳ, αυ, ευ → ηυ…);
 - εἰ- for ἔχω, ἕπομαι, ἐργάζομαι, ἐάω, ἐθίζω, ἕλκω, ἕρπω, ἑστιάω, ἑλίσσω;
 - ἐ- or ἠ- for βούλομαι, δύναμαι, μέλλω.
@@ -952,7 +952,9 @@ Reduplication comes from the perfect principal parts, and the pluperfect adds �
 Other generation rules:
 - **Future:** a future in -ῶ (μενῶ, ἐρῶ) inflects like -έω. A future in -ομαι has no active.
 - **Aorist:** an aorist in -ον is a second aorist (λιπεῖν, λιπών, λιποῦ). One in -άμην/-όμην has no active. εὑρίσκω and λαμβάνω have the oxytone imperative (εὑρέ, λαβέ).
-- **Deponents:** a -ομαι verb has no active; if its future is middle, it has no future passive either. βούλομαι and οἴομαι have the 2nd singular in -ει only.
+- **Root aorists** (Smyth 682–687): an aorist in a long vowel + -ν (ἔβην, ἀπέδρᾱν, ἔγνων, ἔδῡν, ἔφῡν, ἑάλων, ἐβίων), under `omega` or `contract`. The indicative is ἔβην, ἔβης, ἔβη, ἔβημεν, ἔβητε, ἔβησαν; the subjunctive contracts (βῶ, βῇς; γνῶ, γνῷς; ἀποδρῶ, ἀποδρᾷς; δύω, δύῃς is thematic); the optative has the short vowel (βαίην, γνοίην, ἁλοίην; βιῴην), and the υ-roots have none; the imperative is βῆθι, βήτω, βῆτε, βάντων (γνῶθι, δῦθι), with -βα also accepted in compounds of βαίνω (κατάβηθι/κατάβα); the infinitive βῆναι, γνῶναι, δῦναι; the participle βάς, γνούς, δύς. There is no root-aorist middle. A longer root (ἁλω-, βιω-) has no regular imperative: give it or leave it out with `noForms`. A deponent present with an active root aorist (ἁλίσκομαι, ἑάλων) has the active aorist only.
+- **Alternatives in `dict`:** a principal part written "X or Y" inflects X; if Y is the same aorist or perfect with another augment or reduplication (ἑάλων or ἥλων, ἑάλωκα or ἥλωκα), both are accepted.
+- **Deponents:** a -ομαι verb has no active, except a perfect in -α (γέγονα, ἑάλωκα) or a root aorist; if its future is middle, it has no future passive either. βούλομαι and οἴομαι have the 2nd singular in -ει only.
 - **Dual:** not drilled.
 
 **Quantity hints (Greek).** Where an accent depends on the length of an α, ι or υ that nothing written shows, the generator refuses those forms until the word says. Examples: πολῖτα and πολῖται, λῦε, λῦσαι, λελύσθαι. The checker names the vowel or stem. For nouns and adjectives, `forms.long` or `forms.short` gives the vowel letter: `"long": "ι"` for πολίτης, `"short": "ι"` for νεανίας. For verbs, it names the stems: `"long": "present future aorist", "short": "perfect"` for λύω, and `"short": "aorist"` for λείπω (λίπε). Lengths the accents in `dict` already show (σῶμα, ἐλπίδος, χώρα after ρ, θάλαττα with -ης) aren't asked for.
