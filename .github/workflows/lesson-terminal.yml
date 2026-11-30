@@ -1,0 +1,41 @@
+name: Verify lesson and terminal together
+on:
+  pull_request:
+    paths:
+      - 'src/App.tsx'
+      - 'src/lib/updates.ts'
+      - 'src/lib/appUpdateController.ts'
+      - 'src/pages/CourseHome.tsx'
+      - 'src/pages/LessonView.tsx'
+      - 'src/components/Vm*.tsx'
+      - 'src/components/Markdown.tsx'
+      - 'src/lib/session.ts'
+      - 'src/lib/commandTranscript.ts'
+      - 'tests/canonical-render-safety.test.mts'
+      - 'tests/mastery.test.mts'
+      - 'src/styles.css'
+      - 'tests/vm-study-browser.mjs'
+      - '.github/workflows/lesson-terminal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reader-and-console:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node --import tsx tests/mastery.test.mts && node --import tsx tests/canonical-render-safety.test.mts
+      - run: node tests/vm-study-browser.mjs
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lesson-terminal-layouts
+          path: test-results/vm-study/

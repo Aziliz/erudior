@@ -8,7 +8,11 @@ import path from "node:path";
 import { newKeyPair, publicKeyOf, sha256Hex, signBytes, verifySignature, b64 } from "../src/lib/courseSign";
 import { importValidatedCourseSnapshot } from "../src/lib/courseIntegrity";
 import { compareCourseRevisions } from "../src/lib/courseRevision";
+import { compareWithLessonMoves } from "./lib/lessonModuleMoves";
 import { validateSpreadsheetReleaseApproval, type SpreadsheetReleaseApproval } from "../src/lib/spreadsheetReleaseApproval";
+import { courseDuplicates, duplicateCourse } from "../src/lib/courseDuplicates";
+import { readPublishedPrograms } from "../src/lib/publishedPrograms";
+import { PROGRAM_CATEGORIES } from "../src/lib/studyPrograms";
 import { COURSE_PUBLIC_KEYS } from "../src/lib/courseKeys";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -59,10 +63,16 @@ if (previousCatalog && !Array.isArray(previousCatalog.courses)) throw new Error(
 // An empty catalog is permitted only for an explicitly authenticated first release.
 // The caller is responsible for fetching/verifying the prior signed catalog.
 
-// Never silently remove a previously issued course from the published catalog.
-for (const prior of previousCatalog?.courses ?? [])
-  if (!entries.some((entry) => entry.id === prior.id))
+// Only an explicitly consolidated duplicate can be withdrawn. Its successor must ship.
+for (const duplicate of courseDuplicates) {
+  const wasPublished = previousCatalog?.courses.some(entry => entry.id === duplicate.id);
+  if (entries.some(entry => entry.id === duplicate.id) || (wasPublished && !entries.some(entry => entry.id === duplicate.replacementId)))
+    throw new Error(`Publish the combined course ${duplicate.replacementId} and remove its duplicate ${duplicate.id}.`);
+}
+for (const prior of previousCatalog?.courses ?? []) {
+  if (!entries.some(entry => entry.id === prior.id) && !duplicateCourse(prior.id))
     throw new Error(`Previous course ${prior.id} is missing from the new catalog.`);
+}
 
 // Refuse ambiguous manifests before signing: two entries may not share an ID or versioned package name.
 const seenIds = new Set<string>();
@@ -130,7 +140,12 @@ for (const entry of entries) {
         throw new Error(`Course ${entry.id} changed without incrementing revision ${entry.revision}.`);
       continue;
     }
-    const issues = compareCourseRevisions(previous, course);
+    const moveFile = path.join(root, "samples", "reviews",
+      `${entry.id}.r${previousEntry.revision}-r${entry.revision}.lesson-moves.json`);
+    const issues = fs.existsSync(moveFile)
+      ? compareWithLessonMoves(previous, course, JSON.parse(fs.readFileSync(moveFile, "utf8")), digest,
+          await sha256Hex(new TextEncoder().encode(source)))
+      : compareCourseRevisions(previous, course);
     if (issues.length) throw new Error(`Revision compatibility issue in ${entry.id}: ${issues.map((i) => `${i.severity} ${i.path}: ${i.message}`).join("; ")}`);
   }
 }
@@ -138,6 +153,7 @@ for (const { courseId, sourceId, lessonId } of carriedVocabulary) {
   if (!lessonIdsByCourse.get(sourceId)?.has(lessonId))
     throw new Error(`Carried vocabulary in ${courseId} refers to unknown source lesson ${sourceId}/${lessonId}.`);
 }
+const stagedPrograms = readPublishedPrograms(JSON.parse(fs.readFileSync(path.join(root, "samples/staged-programs.json"), "utf8")), seenIds, PROGRAM_CATEGORIES);
 const key = secretKey();
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
@@ -156,7 +172,7 @@ const statesFile = `states.${statesVersion}.json`;
 fs.writeFileSync(path.join(out, statesFile), statesBytes);
 const states = { file: statesFile, version: statesVersion, bytes: statesBytes.length, sha256: await sha256Hex(new Uint8Array(statesBytes)) };
 const catalog = new TextEncoder().encode(
-  JSON.stringify({ format: "examiner-catalog", version: 1, published: new Date().toISOString(), courses: published, states }),
+  JSON.stringify({ format: "examiner-catalog", version: 1, published: new Date().toISOString(), courses: published, states, stagedPrograms }),
 );
 fs.writeFileSync(path.join(out, "catalog.json"), catalog);
 fs.writeFileSync(path.join(out, "catalog.json.sig"), signBytes(catalog, b64.decode(key)) + "\n");

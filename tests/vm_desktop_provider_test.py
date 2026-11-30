@@ -34,7 +34,7 @@ class DesktopProvider(unittest.TestCase):
                 ]
                 payload = json.dumps(
                     [
-                        (LIB / "runner.py").read_text(),
+                        (LIB / "alma_setup.py").read_text() + "\n" + (LIB / "runner.py").read_text(),
                         (LIB / "guest_probe.py").read_text(),
                         args,
                     ]
@@ -62,6 +62,25 @@ class DesktopProvider(unittest.TestCase):
                 bad = subprocess.run(cli, input=payload[:100], capture_output=True)
                 self.assertNotEqual(bad.returncode, 0)
 
+    def test_selected_kit_stream_uses_the_native_frame_and_validates_bytes(self):
+        kit = (LIB.parents[2] / "public/downloads/Erudior-AlmaLinux-10.3-Practice-Kit.zip").read_bytes()
+        source = (LIB / "alma_setup.py").read_text() + "\n" + (LIB / "runner.py").read_text()
+        with tempfile.TemporaryDirectory() as tmp:
+            def invoke(kind, data=b""):
+                frame = json.dumps([source, (LIB / "guest_probe.py").read_text(), ["_media", kind]]).encode()
+                return subprocess.run([sys.executable, "-I", "-u", "-c", (LIB / "bootstrap.py").read_text(),
+                                       str(len(frame))], input=frame + data, capture_output=True,
+                                      env={**os.environ, "XDG_DATA_HOME": tmp})
+            # The native start frame carries the offline kit without adding it to worker argv.
+            bundled = json.dumps(["print(len(bundled_practice_kit))", "guest", ["start"], list(kit)]).encode()
+            accepted = subprocess.run([sys.executable, "-I", "-u", "-c", (LIB / "bootstrap.py").read_text(),
+                                       str(len(bundled))], input=bundled, capture_output=True, check=True)
+            self.assertEqual(int(accepted.stdout), len(kit))
+            self.assertFalse(json.loads(invoke("status").stdout)["kit"])
+            self.assertTrue(json.loads(invoke("kit", kit).stdout)["kit"])
+            self.assertNotEqual(invoke("kit", kit[:12]).returncode, 0)
+            self.assertTrue(json.loads(invoke("status").stdout)["kit"])
+
     def test_frame_leaves_following_keyboard_bytes_untouched(self):
         code = "import os,sys;sys.argv.pop(1);sys.stdout.buffer.write(os.read(0,4))"
         frame = json.dumps([code, "guest", []]).encode()
@@ -87,6 +106,13 @@ class DesktopProvider(unittest.TestCase):
                 side_effect=AssertionError("ARM KVM cannot accelerate x86 guests"),
             ):
                 self.assertFalse(runner.x86_kvm())
+
+    def test_lima_software_emulation_uses_virtual_clocks(self):
+        with patch.dict(os.environ, {"ERUDIOR_VM_PROVIDER": "lima"}):
+            self.assertEqual(runner.lima_guest_clock(False), ["-icount", "shift=3,sleep=on", "-rtc", "clock=vm"])
+            self.assertEqual(runner.lima_guest_clock(True), [])
+        with patch.dict(os.environ, {"ERUDIOR_VM_PROVIDER": ""}):
+            self.assertEqual(runner.lima_guest_clock(False), [])
 
     def test_only_accelerate_when_kvm_can_create_a_vm(self):
         device = mock_open()

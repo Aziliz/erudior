@@ -2,6 +2,7 @@
 //! per-user app data directory, and reads/writes files the user picks for
 //! import/export.
 
+mod desktop_updates;
 mod portable_files;
 mod vm_lab;
 
@@ -407,8 +408,6 @@ fn data_location(app: AppHandle) -> Result<String, String> {
 }
 
 /// How this copy was installed, so the app knows whether it can update itself.
-/// Tauri's updater can replace an AppImage, a Windows install or the macOS app, but not a
-/// .deb or .rpm installed through the system package manager.
 #[tauri::command]
 fn install_kind() -> &'static str {
     if cfg!(target_os = "android") {
@@ -418,10 +417,14 @@ fn install_kind() -> &'static str {
     } else if cfg!(target_os = "macos") {
         "macos"
     } else if cfg!(target_os = "linux") {
-        if std::env::var_os("APPIMAGE").is_some() {
-            "appimage"
-        } else {
-            "linux-package"
+        use tauri::utils::{config::BundleType, platform::bundle_type};
+        // Use the same bundle marker as the native updater when selecting an
+        // installer. An unpackaged executable has no package to replace.
+        match bundle_type() {
+            Some(BundleType::Deb) => "deb",
+            Some(BundleType::Rpm) => "rpm",
+            Some(BundleType::AppImage) => "appimage",
+            _ => "linux-package",
         }
     } else {
         "other"
@@ -612,6 +615,8 @@ pub fn run() {
             portable_files::pick_portable_course,
             portable_files::export_portable_course,
             vm_lab::vm_lab,
+            vm_lab::vm_setup_media,
+            vm_lab::vm_windows_host,
             vm_lab::terminal::vm_console_open,
             vm_lab::terminal::vm_console_write,
             vm_lab::terminal::vm_console_close,
@@ -631,6 +636,9 @@ pub fn run() {
             write_text_file,
             data_location,
             install_kind,
+            desktop_updates::desktop_update_cached,
+            desktop_updates::desktop_update_download,
+            desktop_updates::desktop_update_install,
             stage_android_update,
             launch_android_installer,
             android_fetch_manifest,

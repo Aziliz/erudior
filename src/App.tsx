@@ -1,4 +1,6 @@
+import { coursePracticeScenario, lessonVmScenario } from "./lib/vmLab";
 import { flushSync } from "react-dom";
+import { reloadForNewBuild, isStaleChunkError } from "./lib/staleBuild";
 import { useTraditional } from "./components/Ruby";
 import { scriptBank, scriptCourse, scriptSession } from "./lib/zhScript";
 import { createClassroomWorkflowStore } from "./lib/classroomWorkflowStore";
@@ -24,9 +26,9 @@ import { taskFromPlan, parseInterventionTask, sameInterventionTask, type Interve
 import { validateInterventionActivities, interventionStatus, type InterventionActivity } from "./lib/interventions";
 import { startPractice } from "./lib/session";
 import { validateCourseIntegrity } from "./lib/courseIntegrity";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { registerNavigationGuard, requestNavigation, navigationPosition, newNavigationPosition, withNavigationPosition, sameNavigationPosition, restoreBlockedPop, type DisplayedHistory } from "./lib/navigationGuard";
-import type { Bank, Course, Progress } from "./lib/types";
+import type { Bank, Course, Lesson, Progress } from "./lib/types";
 import { restoreRun, runSummary, type Resumable, type RunState, type Session } from "./lib/session";
 import { formatClock } from "./lib/util";
 import * as store from "./lib/storage";
@@ -48,14 +50,15 @@ import { courseJsonLd, courseUrl, setSeo } from "./lib/seo";
 import { APP_ORIGIN, SITE_ORIGIN } from "./lib/site";
 import CourseHome, { type CourseTab } from "./pages/CourseHome";
 import LessonView from "./pages/LessonView";
+import VmStudyWorkspace from "./components/VmStudyWorkspace";
 import CourseActivityView from "./pages/CourseActivityView";
 import type { CourseActivityKind } from "./lib/courseActivities";
 import WorkView from "./pages/WorkView";
 import CardsRunner from "./pages/CardsRunner";
 import DeckEditor from "./pages/DeckEditor";
 import DrillRunner from "./pages/DrillRunner";
-import { CATALOG, catalogUpdates, hasActivity, loadCatalogCourse, prerequisites, setCatalog } from "./lib/catalog";
-import { fetchCatalog, type CatalogSource } from "./lib/courseSource";
+import { CATALOG, carryForwardLessons, catalogUpdates, hasActivity, loadCatalogCourse, prerequisites, setCatalog } from "./lib/catalog";
+import { fetchCatalog, REMOTE, type CatalogSource } from "./lib/courseSource";
 import RefView from "./pages/RefView";
 import Reader from "./pages/Reader";
 import VocabRunner, { type VocabMode } from "./pages/VocabRunner";
@@ -65,7 +68,8 @@ import { migrateVocabKeys } from "./lib/vocab";
 import CourseOverview from "./pages/CourseOverview";
 import CourseEditor from "./pages/CourseEditor";
 import SearchPage from "./pages/SearchPage";
-import { checkForUpdate, openReleasesPage, type AvailableUpdate } from "./lib/updates";
+import { AppUpdateController } from "./lib/appUpdateController";
+import { checkForUpdate, openReleasesPage } from "./lib/updates";
 import { Mark } from "./components/Mark";
 import PhoneNavigation from "./components/PhoneNavigation";
 import AppSidebar from "./components/AppSidebar";
@@ -162,7 +166,8 @@ export interface AppApi {
   classroomPeerSources?: (classId: string) => Promise<ClassroomPeerSourceOption[]>;
   learnerPrivacy?: ReturnType<typeof createLearnerPrivacyStore>;
   authorizeAcademicRecords?: (id: string) => Promise<void>;
-  catalog: { source: CatalogSource; error?: string };
+  catalog: { source: CatalogSource; error?: string; checking?: boolean };
+  refreshCatalog?: () => Promise<void>;
   banks: Bank[];
   courses: Course[];
   progress: Progress;
@@ -208,8 +213,7 @@ export interface AppApi {
   saveCourse: (course: Course, options?: { enroll?: boolean }) => Promise<void>;
   /** Add a catalog course to In progress (loads and stores it), then open it. */
   addCourse: (id: string, requestedPath?: string) => Promise<void>;
-  /** Show the app-update banner for an update found elsewhere (e.g. a manual check). */
-  notifyUpdate: (u: AvailableUpdate) => void;
+  checkAppUpdate: () => Promise<string | null>;
   /** Go back from a bank: to its course if it has one, else the library. */
   bankBack: (bank: Bank) => View;
   /** Homeschool features available (desktop app). */
@@ -290,7 +294,7 @@ export default function App() {
   const [progress, setProgressState] = useState<Progress>(store.emptyProgress());
   const progressRef = useRef(progress);
   const [ready, setReady] = useState(false);
-  const [courseOpenError, setCourseOpenError] = useState<string | null>(null);
+  const [courseOpenError, setCourseOpenError] = useState<{ message: string; reload: boolean } | null>(null);
   const courseOpening = useRef<{ view: View; profile: string | null; selection: number } | null>(null);
   const viewRef = useRef(view); viewRef.current = view;
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -305,10 +309,39 @@ export default function App() {
   const mainRef = useRef<HTMLElement>(null);
   const [resumable, setResumable] = useState<Resumable | null>(null);
   const [courseUpdates, setCourseUpdates] = useState<Course[]>([]);
+  const [catalogTried, setCatalogTried] = useState(false);
+  const [catalogChecking, setCatalogChecking] = useState(false);
+  const pendingCatalog = useRef<Promise<void> | null>(null);
+  const lastCatalogCheck = useRef(0);
+  const refreshCatalog = useCallback((): Promise<void> => {
+    if (pendingCatalog.current) return pendingCatalog.current;
+    lastCatalogCheck.current = Date.now();
+    setCatalogChecking(true);
+    const request = (async () => {
+      const result = await fetchCatalog();
+      if (result) {
+        setCatalog(result.entries);
+        setCatalogInfo({ source: result.source, error: result.error });
+      } else if (REMOTE) {
+        setCatalogInfo(previous => ({ ...previous, error: "The current signed catalog could not be loaded." }));
+      }
+      setCatalogTried(true);
+      const { courses: installed } = await store.listCourses();
+      const updates = await catalogUpdates(installed);
+      setCourseUpdates(updates.map(x => normalizeCourse(x.course)));
+    })().catch(() => {
+      setCatalogInfo(previous => ({ ...previous, error: "Could not finish checking for course updates." }));
+    }).finally(() => {
+      pendingCatalog.current = null;
+      setCatalogChecking(false);
+    });
+    pendingCatalog.current = request;
+    return request;
+  }, []);
   const courseUpdate = courseUpdates[0] ?? null;
   const dropUpdate = () => setCourseUpdates((u) => u.slice(1));
-  const [appUpdate, setAppUpdate] = useState<AvailableUpdate | null>(null);
-  const [installing, setInstalling] = useState<number | null | false>(false);
+  const [updater] = useState(() => new AppUpdateController(checkForUpdate, window.localStorage));
+  const appUpdate = useSyncExternalStore(updater.subscribe, updater.snapshot);
   const searchRef = useRef<HTMLInputElement>(null);
   const [family, setFamilyState] = useState<Family | null>(null);
   const [studentId, setStudentId] = useState<string | null>(null);
@@ -468,37 +501,54 @@ export default function App() {
         setProgressState(p);
         await reload();
         setReady(true);
-        // Quietly look for a new version of the app; offline is fine.
-        checkForUpdate().then(setAppUpdate, () => {});
         // Builds that download courses: get the signed catalog from the website (or the last
         // one saved here when offline). Bundled builds keep the catalog they shipped with.
-        const fetched = await fetchCatalog();
-        if (fetched) {
-          setCatalog(fetched.entries);
-          setCatalogInfo({ source: fetched.source, error: fetched.error });
-          if (fam) refreshStates().catch(() => {});
-        }
-        // Offer newer catalog versions of courses that are already added.
-        const { courses: installed } = await store.listCourses();
-        catalogUpdates(installed).then(
-          (u) => setCourseUpdates(u.map((x) => normalizeCourse(x.course))),
-          () => {},
-        );
+        await refreshCatalog();
+        if (fam) refreshStates().catch(() => {});
       } catch (e) {
         setLoadError(String(e));
       } finally {
         setCatalogTried(true);
       }
     })();
-  }, [reload]);
+  }, [reload, refreshCatalog]);
 
-  // Recheck on a long-running Android session and when the app regains focus.
   useEffect(() => {
-    const check = () => checkForUpdate().then((u) => { if (u) setAppUpdate(u); }, () => {});
-    const timer = window.setInterval(check, 6 * 60 * 60 * 1000);
-    window.addEventListener("focus", check);
-    return () => { window.clearInterval(timer); window.removeEventListener("focus", check); };
-  }, []);
+    if (!ready || !store.inApp || !REMOTE) return;
+    const onFocus = () => {
+      if (Date.now() - lastCatalogCheck.current >= 15 * 60_000) void refreshCatalog();
+    };
+    const onOnline = () => { void refreshCatalog(); };
+    const timer = window.setInterval(onFocus, 60 * 60_000);
+    window.addEventListener("online", onOnline);
+    window.addEventListener("focus", onFocus);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("focus", onFocus);
+    };
+  }, [ready, refreshCatalog]);
+
+  useEffect(() => {
+    if (!ready || !store.inApp) return;
+    let lastCheck = 0;
+    const check = () => {
+      lastCheck = Date.now();
+      void updater.check().catch(() => {});
+    };
+    const onFocus = () => {
+      if (Date.now() - lastCheck >= 15 * 60_000 || updater.snapshot()?.phase === "opened") check();
+    };
+    check();
+    const timer = window.setInterval(check, 6 * 60 * 60_000);
+    window.addEventListener("focus", onFocus);
+    window.addEventListener("online", check);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", onFocus);
+      window.removeEventListener("online", check);
+    };
+  }, [ready, updater]);
 
   // Homeschool students each see the courses they started (course files are shared on disk).
   const enrolled = family && studentId ? new Set(progress.enrolled ?? []) : null;
@@ -540,7 +590,6 @@ export default function App() {
   const displayedHistory = useRef<DisplayedHistory>({ url: window.location.pathname + window.location.search + window.location.hash, state: window.history.state });
   const restoringHistory = useRef(false);
   const lastPage = useRef<string | null>(null);
-  const [catalogTried, setCatalogTried] = useState(false);
   const routeCourses = (): RouteCourse[] => {
     const seen = new Map<string, RouteCourse>();
     for (const c of [...courses, ...CATALOG]) if (!seen.has(c.id)) seen.set(c.id, { id: c.id, title: c.title });
@@ -655,10 +704,12 @@ export default function App() {
   useEffect(() => { let live = true; Promise.all(courses.filter(c => c.community).map(async c => [c, await parentCourseDigest(c)] as const)).then(entries => { if (live) setReviewDigests(new Map(entries)); }).catch(() => { if (live) setReviewDigests(new Map()); }); return () => { live = false; }; }, [courses]);
 
   const enroll = useCallback(
-    async (id: string) => {
-      const p = progressRef.current;
-      if (!family || !studentId || p.enrolled?.includes(id)) return;
-      await setProgress({ ...p, enrolled: [...(p.enrolled ?? []), id] });
+    async (id: string, fromCatalog = false) => {
+      const previous = progressRef.current;
+      let p = fromCatalog ? carryForwardLessons(id, previous) : previous;
+      if (family && studentId && !p.enrolled?.includes(id))
+        p = { ...p, enrolled: [...(p.enrolled ?? []), id] };
+      if (p !== previous) await setProgress(p);
     },
     [family, studentId, setProgress],
   );
@@ -910,7 +961,7 @@ export default function App() {
         }
         if (HOMESCHOOL && JSON.stringify(await loadFamily()) !== JSON.stringify(family)) throw Error("Family assignments changed. Reopen the course.");
         if (!current()) return;
-        await enroll(id);
+        await enroll(id, true);
         if (!current()) return;
         await reload();
         if (!current()) return;
@@ -918,7 +969,16 @@ export default function App() {
         const target = linked && "courseId" in linked && linked.courseId === id ? linked : { name: "course" as const, courseId: id };
         if (requestNavigation("app", target)) setView(target);
       } catch (e) {
-        if (current()) setCourseOpenError(`Couldn't open "${entry.title}": ${String(e)}. Your existing learning records are preserved. Retry when ready.`);
+        if (!store.inApp && isStaleChunkError(e) && reloadForNewBuild()) return;
+        if (current()) {
+          const moduleUnavailable = /failed to fetch dynamically imported module|importing a module script failed|error loading dynamically imported module|loading chunk [\w-]+ failed/i.test(String(e));
+          setCourseOpenError({
+            message: moduleUnavailable
+              ? `Couldn't open "${entry.title}". Reconnect if offline, then reload the app and open the course again. Your saved learning records are kept.`
+              : `Couldn't open "${entry.title}": ${String(e)}. Your existing learning records are preserved. Retry when ready.`,
+            reload: moduleUnavailable,
+          });
+        }
       } finally { if (courseOpening.current === request) courseOpening.current = null; }
     },
     [reload, toast, assignmentBlock, courses, enroll, publicLearning, family],
@@ -1240,7 +1300,8 @@ export default function App() {
     classroomWorkflows: classroomAccess.workflows,
     classroomPeerSources: classroomAccess.peerSources,
     learnerPrivacy,
-    catalog: catalogInfo,
+    catalog: { ...catalogInfo, checking: catalogChecking },
+    refreshCatalog,
     banks: allBanks,
     courses: myCourses,
     progress,
@@ -1459,7 +1520,7 @@ export default function App() {
         await reload();
       }
     },
-    notifyUpdate: setAppUpdate,
+    checkAppUpdate: () => updater.check(true),
     bankBack: (bank) =>
       bank.courseId ? { name: "course", courseId: bank.courseId, tab: "banks" } : { name: "library" },
     homeschool: HOMESCHOOL,
@@ -1610,6 +1671,17 @@ export default function App() {
   };
   const fallback = <Library api={api} broken={broken} standalone={standalone} />;
 
+  function studyPage(course: Course, content: React.ReactNode, lesson?: Lesson) {
+    const sharedMachines = coursePracticeScenario(course);
+    if (!store.inApp || ANDROID_NATIVE || (!sharedMachines && !(lesson && lessonVmScenario(course.id, lesson)))) return content;
+    if (localLocked || gate || concealed || (family && !student)) return null;
+    const scope = JSON.stringify([studentId, progress.anonymousGeneration ?? 0, course.id]);
+    const page = view.name === "course" ? view.tab ?? "today" : pageKey(view);
+    return <VmStudyWorkspace key={scope} api={api} course={course.id} page={page} practiceScenario={sharedMachines} lessonMachines={!!lesson && !!lessonVmScenario(course.id, lesson)}>
+      {content}
+    </VmStudyWorkspace>;
+  }
+
   let body: React.ReactNode = fallback;
   let fullScreen = false;
   switch (view.name) {
@@ -1684,7 +1756,7 @@ export default function App() {
       break;
     case "course": {
       const c = courseFor(view.courseId);
-      if (c) body = <CourseHome key={c.id} api={api} course={c} tab={view.tab ?? "today"} />;
+      if (c) body = studyPage(c, <CourseHome key={c.id} api={api} course={c} tab={view.tab ?? "today"} />);
       break;
     }
     case "courseEdit": {
@@ -1697,18 +1769,18 @@ export default function App() {
     case "lesson": {
       const c = courseFor(view.courseId);
       const l = c?.lessons.find((x) => x.id === view.lessonId);
-      if (c && l) body = <LessonView key={l.id} api={api} course={c} lesson={l} />;
+      if (c && l) body = studyPage(c, <LessonView key={l.id} api={api} course={c} lesson={l} />, l);
       else body = <div className="page"><h1>Lesson unavailable</h1><p role="alert">This lesson is not in the current course. The link may be outdated.</p><button className="btn" onClick={() => api.go(c ? {name:"course",courseId:c.id,tab:"lessons"} : {name:"library"})}>Browse available lessons</button></div>;
       break;
     }
     case "courseActivity": {
       const c = courseFor(view.courseId);
-      if (c) body = <CourseActivityView key={JSON.stringify([view, c.revision, api.student?.id])} api={api} course={c} kind={view.kind} sourceId={view.sourceId} />;
+      if (c) body = studyPage(c, <CourseActivityView key={JSON.stringify([view, c.revision, api.student?.id])} api={api} course={c} kind={view.kind} sourceId={view.sourceId} />);
       break;
     }
     case "work": {
       const c = courseFor(view.courseId);
-      if (c) body = <WorkView key={view.itemId} api={api} course={c} itemId={view.itemId} />;
+      if (c) body = studyPage(c, <WorkView key={view.itemId} api={api} course={c} itemId={view.itemId} />);
       break;
     }
     case "vocab": {
@@ -1768,13 +1840,13 @@ export default function App() {
     case "read": {
       const c = courseFor(view.courseId);
       const t = c?.texts?.find((x) => x.id === view.textId);
-      if (c && t) body = <Reader key={`${c.id}/${t.id}`} api={api} course={c} text={t} />;
+      if (c && t) body = studyPage(c, <Reader key={`${c.id}/${t.id}`} api={api} course={c} text={t} />);
       break;
     }
     case "ref": {
       const c = courseFor(view.courseId);
       const r = c?.references.find((x) => x.id === view.refId);
-      if (c && r) body = <RefView api={api} course={c} sheet={r} />;
+      if (c && r) body = studyPage(c, <RefView api={api} course={c} sheet={r} />);
       break;
     }
     case "who":
@@ -2026,52 +2098,37 @@ export default function App() {
             }}>{TEMPORARY_GUEST ? "Use saved device progress" : "Start temporary session"}</button>
           </div>
         </section>}
-        {courseOpenError && <div className="notice error" role="alert">{courseOpenError} <button className="btn sm" onClick={() => setCourseOpenError(null)}>Dismiss</button></div>}
+        {courseOpenError && <div className="notice error" role="alert">{courseOpenError.message} {courseOpenError.reload && <button className="btn sm" onClick={() => window.location.reload()}>Reload app</button>} <button className="btn sm" onClick={() => setCourseOpenError(null)}>Dismiss</button></div>}
         {!fullScreen && appUpdate && (
           <div className="resume-banner update-banner" role="region" aria-label="App update">
             <div>
-              <b>Erudior {appUpdate.version} is available</b>
-              <span className="small muted">
-                {installing !== false
-                  ? (appUpdate.actionLabel
-                    ? "Preparing verified Android update… Approve installation in Android when prompted."
-                    : `Downloading${installing !== null ? ` (${installing}%)` : ""}… Erudior restarts when it's done.`)
-                  : appUpdate.canInstall
-                    ? appUpdate.guidance ?? "Install it now; your courses and progress are kept."
-                    : "Download the new .deb or .rpm from the release page and install it over this one. Your data is kept."}
+              <b>Erudior {appUpdate.release.version} update</b>
+              <span className="small muted" role="status">
+                {appUpdate.phase === "downloading" && `Downloading signed update${appUpdate.percent == null ? "…" : " (" + appUpdate.percent + "%)…"}`}
+                {appUpdate.phase === "ready" && "The signed update is saved. Install it when you’re ready to restart Erudior."}
+                {appUpdate.phase === "installing" && (appUpdate.release.kind === "android"
+                  ? "Preparing verified Android update… Approve installation in Android when prompted."
+                  : "Installing update… If your system asks, use the administrator account shown in its prompt.")}
+                {appUpdate.phase === "restarting" && "Restarting Erudior…"}
+                {appUpdate.phase === "failed" && `Update failed: ${appUpdate.message}`}
+                {appUpdate.phase === "opened" && "Android installer opened. Approve the update to finish."}
+                {appUpdate.phase === "offered" && (appUpdate.message ?? (appUpdate.release.kind === "desktop"
+                  ? "A new version is available. Download it now or choose Later." : appUpdate.release.kind === "android"
+                  ? "Android asks you to approve the installation." : "Choose the installer for your system on GitHub Releases."))}
               </span>
             </div>
-            {installing === false && (
-              <div className="row">
-                <button className="btn sm ghost" onClick={() => setAppUpdate(null)}>
-                  Later
-                </button>
-                {appUpdate.canInstall ? (
-                  <button
-                    className="btn sm primary"
-                    onClick={async () => {
-                      setInstalling(null);
-                      try {
-                        await appUpdate.install((pct) => setInstalling(pct));
-                        if (appUpdate.actionLabel) {
-                          setInstalling(false);
-                          toast("Android installer opened. Approve the update to finish.");
-                        }
-                      } catch (e) {
-                        setInstalling(false);
-                        toast(`Update failed: ${String(e)}`);
-                      }
-                    }}
-                  >
-                    {appUpdate.actionLabel ?? "Install and restart"}
-                  </button>
-                ) : (
-                  <button className="btn sm primary" onClick={() => openReleasesPage().catch(() => toast("Couldn't open the browser."))}>
-                    Open download page
-                  </button>
-                )}
-              </div>
-            )}
+            <div className="row">
+              {(["offered", "opened", "ready", "failed"].includes(appUpdate.phase) && appUpdate.retry !== "restart") &&
+                <button className="btn sm ghost" onClick={updater.dismiss}>Later</button>}
+              {appUpdate.release.kind === "external" &&
+                <button className="btn sm primary" onClick={() => openReleasesPage().catch(() => toast("Couldn't open the browser."))}>Open download page</button>}
+              {(appUpdate.release.kind === "android" && ["offered", "failed", "opened"].includes(appUpdate.phase)) &&
+                <button className="btn sm primary" onClick={updater.act}>Verify and open installer</button>}
+              {appUpdate.release.kind === "desktop" && appUpdate.phase === "offered" &&
+                <button className="btn sm primary" onClick={updater.act}>Download update</button>}
+              {appUpdate.release.kind === "desktop" && (appUpdate.phase === "ready" || appUpdate.phase === "failed") &&
+                <button className="btn sm primary" onClick={updater.act}>{appUpdate.retry === "download" ? "Retry download" : appUpdate.retry === "restart" ? "Retry restart" : appUpdate.retry === "install" ? "Retry installation" : "Install and restart now"}</button>}
+            </div>
           </div>
         )}
         {!fullScreen && courseUpdate && (view.name === "library" || (view.name === "course" && view.courseId === courseUpdate.id)) && (

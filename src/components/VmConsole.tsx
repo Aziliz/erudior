@@ -1,22 +1,28 @@
 import { Channel, invoke } from "@tauri-apps/api/core";
-import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 import type { Terminal } from "@xterm/xterm";
-import type { VmLabScenario } from "../lib/vmLab";
+import VmConsoleHeight from "./VmConsoleHeight";
+import type { VmConsoleScenario } from "../lib/vmLab";
 
 type ConsoleEvent = { kind: "output"; bytes: number[] } | { kind: "closed"; message: string };
 export type GuestRole = "client" | "server";
+
+export const VmConsoleTarget = createContext<{ target: HTMLDivElement | null; visible: boolean }>({ target: null, visible: true });
 
 interface ConsoleProps {
   role: GuestRole;
   profile: string;
   course: string;
   lesson: string;
-  scenario: VmLabScenario;
+  scenario: VmConsoleScenario;
   expected: string;
   close: () => void;
 }
 
 export default function VmConsole({ role, profile, course, lesson, scenario, expected, close }: ConsoleProps) {
+  const { target, visible } = useContext(VmConsoleTarget);
+  const screenId = useId();
   const host = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState("Connecting…");
 
@@ -89,15 +95,17 @@ export default function VmConsole({ role, profile, course, lesson, scenario, exp
       observer?.disconnect();
       terminal?.dispose();
     };
-  }, [role, profile, course, lesson, scenario, expected]);
+  }, [role, profile, course, lesson, scenario, expected, target]);
 
-  return <section aria-label={role + " serial console"}>
+  const consoleView = <section className="vm-console" aria-label={role + " serial console"}>
     <div className="row">
       <h3>{role === "client" ? "Client" : "Server"} console</h3>
       <button className="btn" onClick={close}>Close console</button>
     </div>
     <p role="status">{status}</p>
-    <div ref={host} aria-label={role + " terminal"}
-      style={{ width: "100%", height: "min(55vh, 30rem)", minHeight: "14rem", background: "#000" }} />
+    {target && <p className="small muted"><kbd>F6</kbd> switches between the reading and the terminal.</p>}
+    <div id={screenId} ref={host} className="vm-console-screen" aria-label={role + " terminal"} onKeyDown={event => event.stopPropagation()} />
+    {visible && <VmConsoleHeight screenId={screenId} />}
   </section>;
+  return target ? createPortal(consoleView, target) : consoleView;
 }

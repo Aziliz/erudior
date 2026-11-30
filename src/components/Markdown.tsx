@@ -20,6 +20,7 @@ import { protectLessonBlocks } from "../lib/lessonBlocks";
 import { hydrateTimelines } from "../lib/timeline";
 import { protectCode } from "../lib/code";
 import { rubyHtml } from "../lib/kana";
+import { copyTranscriptCommand, renderCommandTranscript } from "../lib/commandTranscript";
 import { scanLessonFences } from "../lib/lessonFences";
 import { loadKanjiStrokes, needsKanjiStrokes } from "../lib/kanjiLoad";
 import { loadHanziStrokes, needsHanziStrokes, tracedHanzi } from "../lib/hanziLoad";
@@ -66,7 +67,7 @@ export function joinCjkBreaks(html: string): string {
  * `script` "zh": a Chinese course, whose ```trace blocks trace Han characters as hanzi.
  * `pron`: the course language and its pronunciation schemes, for ```pron blocks and {pron=…} marks.
  */
-export function renderMarkdown(md: string, scope?: Record<string, number>, assign?: (l: BlockLink) => LinkInfo | undefined, script?: TraceScript, pron?: PronContext): string {
+export function renderMarkdown(md: string, scope?: Record<string, number>, assign?: (l: BlockLink) => LinkInfo | undefined, script?: TraceScript, pron?: PronContext, legacyConsole = false): string {
   // Shield ordinary fences before *any* interactive parser. A literal tutorial
   // containing nested widget fences must remain code, including longer/tilde
   // fences that the legacy widget regular expressions do not understand.
@@ -77,7 +78,8 @@ export function renderMarkdown(md: string, scope?: Record<string, number>, assig
   for (const fence of fences.reverse()) {
     const original = md.slice(fence.start, fence.end);
     const code = fence.interactive ? protectCode(original) : undefined;
-    const rendered = code ? code.restore(code.text) : marked.parse(original, { async: false }) as string;
+    const transcript = fence.closed && (fence.kind === "console" || legacyConsole && fence.kind === "text") && !fence.info ? renderCommandTranscript(fence.body) : undefined;
+    const rendered = transcript ?? (code ? code.restore(code.text) : marked.parse(original, { async: false }) as string);
     const index = inert.push(DOMPurify.sanitize(rendered)) - 1;
     md = md.slice(0, fence.start) + `\n\n${token}${index}END\n\n` + md.slice(fence.end);
   }
@@ -87,7 +89,7 @@ export function renderMarkdown(md: string, scope?: Record<string, number>, assig
   const assigns = protectAssignments(md, assign);
   md = assigns.text;
   // Pronunciation-specific text (```pron <scheme>): each body through this same pipeline.
-  const prons = protectPron(md, (body) => renderMarkdown(body, scope, assign, script, pron), pron ?? {});
+  const prons = protectPron(md, (body) => renderMarkdown(body, scope, assign, script, pron, legacyConsole), pron ?? {});
   md = prons.text;
   const sub = (field: string) => renderMarkdown(field, scope, undefined, undefined, pron);
   // Figures (```plot / ```figure blocks) and math are rendered separately and slotted
@@ -235,12 +237,14 @@ export default function Markdown({
   ttsLang,
   notes,
   html: prerendered,
+  legacyConsole = false,
   decorate = true,
   pron,
 }: {
   /** Latin and Greek courses: the pronunciation schemes (```pron blocks name them). */
   pron?: PronScheme[];
   source: string;
+  legacyConsole?: boolean;
   /**
    * Read-aloud: marks each paragraph, heading, list item, table and equation as something a
    * reader can read (data-ra), and with `buttons` adds a read button to each. `lib` is the
@@ -286,7 +290,7 @@ export default function Markdown({
   }, [needKanji, script, hanzi]);
   const readButtons = !!read?.buttons;
   const html = useMemo(() => {
-    const plain = prerendered ? source : renderMarkdown(source, scope, assignments?.info, script, { lang: foreignLang, schemes: pron });
+    const plain = prerendered ? source : renderMarkdown(source, scope, assignments?.info, script, { lang: foreignLang, schemes: pron }, legacyConsole);
     const decorated = decorate && className.includes("prose") ? decorateLesson(plain, { foreign: !!foreignLang }) : plain;
     const out = marking ? markReadUnits(decorated, readButtons) : decorated;
     if (!foreignLang) return out;
@@ -294,7 +298,7 @@ export default function Markdown({
     // Dialogues and reading texts are blockquotes in the target language, too.
     return markEmphasis(out, code);
     // kanjiReady: not read here, but the kanji pads need redrawing once the strokes have loaded.
-  }, [source, scope, foreignLang, script, className, marking, readButtons, assignments, prerendered, decorate, kanjiReady, pron]);
+  }, [source, scope, foreignLang, script, className, marking, readButtons, assignments, prerendered, legacyConsole, decorate, kanjiReady, pron]);
   const [pop, setPop] = useState<Pop | null>(null);
   const ref = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
@@ -450,6 +454,8 @@ export default function Markdown({
 
   function onClick(e: React.MouseEvent) {
     const target = e.target as Element;
+    const copy = target.closest<HTMLButtonElement>("button.command-copy");
+    if (copy) { void copyTranscriptCommand(copy); return; }
     const rb = target.closest<HTMLElement>("button.ra-btn");
     if (rb) return readButton(rb);
     // "Switch to …" in a hidden ```pron block's note.

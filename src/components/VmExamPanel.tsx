@@ -1,15 +1,17 @@
+import Markdown from "./Markdown";
+import VmProvider from "./VmProvider";
 import VmConsole, { type GuestRole } from "./VmConsole";
 import { useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import type { AppApi } from "../App";
 import { activeStudent, confirmAction, inApp } from "../lib/storage";
-import { ADMIN_EXAM, RHCSA_MOCK, VM_TASKS, latestVmReports, validVmReport, vmReportKey, type VmExamScenario, type VmLabReport, type VmTask } from "../lib/vmLab";
+import { ADMIN_EXAM, ANSIBLE_TASK, RHCE_EXAM, RHCSA_MOCK2, VM_TASKS, isRhcsaMock, latestVmReports, taskInstruction, validVmReport, vmReportKey, type VmExamScenario, type VmLabReport, type VmTask } from "../lib/vmLab";
 import { VmResult, VmSetup } from "./VmLabParts";
 
 type Phase = "new" | "prepared" | "active" | "submitted" | "complete" | "error" | "interrupted";
 type Action = "status" | "start" | "begin" | "submit" | "stop" | "retry" | "reset" | "console-client" | "console-server";
 interface State {
-  exam: {phase: Phase; id: string | null; remainingMs?: number; rubric?: VmTask[]; gradingVersion?: 2; platforms?: {client: string; server: string}; error?: string};
+  exam: {phase: Phase; id: string | null; remainingMs?: number; rubric?: VmTask[]; gradingVersion?: 2; platforms?: {client: string; server: string}; params?: Record<string, string>; error?: string};
   running: {client: boolean; server: boolean};
   password: string | null;
   report: VmLabReport | null;
@@ -20,18 +22,26 @@ const messages: Record<Phase,string> = {
   error: "Grading was interrupted. Your submission is locked and can be retried.", interrupted: "The host restarted during this attempt.",
 };
 
-export default function VmExamPanel({api, course, lesson, scenario, minutes, tasks}: {
+interface PanelProps {
   api: AppApi; course: string; lesson: string; scenario: VmExamScenario; minutes: number; tasks?: VmTask[];
-}) {
+}
+
+export default function VmExamPanel(props: PanelProps) {
+  return <section className="panel stack" aria-label="Timed practical exam">
+    <VmProvider>{provider => <Panel {...props} provider={provider} />}</VmProvider>
+  </section>;
+}
+
+function Panel({ api, course, lesson, scenario, minutes, tasks, provider }: PanelProps & { provider: string }) {
   const student = api.student?.id ?? null;
   const profile = student ? "student-" + student : "solo-" + (api.progress.anonymousGeneration ?? 0);
   const key = vmReportKey(course, lesson, scenario);
   const saved = api.progress.vmLabReports?.[key];
   const [state, setState] = useState<State | null>(null);
-  const [provider, setProvider] = useState("");
   const supported = !!provider;
   const [terminal, setTerminal] = useState<{role:GuestRole; sequence:number} | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [pendingAction, setPendingAction] = useState<Action | null>(null);
+  const busy = pendingAction !== null;
   const [error, setError] = useState("");
   const mounted = useRef(false);
   const locked = useRef(false);
@@ -40,8 +50,9 @@ export default function VmExamPanel({api, course, lesson, scenario, minutes, tas
   const latestApi = useRef(api);
   latestApi.current = api;
   const phase = state?.exam.phase ?? "new";
-  const rubric = state?.exam.rubric ?? tasks ?? [];
-  const weighted = scenario === ADMIN_EXAM || scenario === RHCSA_MOCK;
+  const rubric = state?.exam.rubric ?? tasks ?? (scenario === RHCE_EXAM ? [{id: ANSIBLE_TASK, points: 100} as VmTask] : []);
+  const weighted = scenario === RHCE_EXAM || scenario === ADMIN_EXAM || isRhcsaMock(scenario);
+  const mock = isRhcsaMock(scenario);
   const legacy = weighted && !!state?.exam.rubric && state.exam.gradingVersion !== 2;
   const rebootRoles = weighted ? [...new Set(rubric.map(t => VM_TASKS[t.id].role.toLowerCase()))].filter(r => !legacy || r === "client") : ["client"];
   const result = state?.report;
@@ -61,9 +72,7 @@ export default function VmExamPanel({api, course, lesson, scenario, minutes, tas
     let disposed = false;
     async function initialize() {
       try {
-        const kind = await invoke<string>("install_kind");
-        if (disposed || !["linux-package","appimage","windows","macos"].includes(kind)) return;
-        setProvider(kind);
+        if (!provider) return;
         const version = epoch.current;
         const data = await request("status");
         if (!disposed && current() && version === epoch.current) setState(data);
@@ -71,7 +80,7 @@ export default function VmExamPanel({api, course, lesson, scenario, minutes, tas
     }
     if (inApp) void initialize();
     return () => { disposed = true; mounted.current = false; };
-  }, [profile, course, lesson, scenario, minutes, tasks]);
+  }, [provider, profile, course, lesson, scenario, minutes, tasks]);
 
   useEffect(() => {
     if (!supported || (phase !== "active" && phase !== "submitted")) return;
@@ -106,7 +115,7 @@ export default function VmExamPanel({api, course, lesson, scenario, minutes, tas
     }
     locked.current = true;
     epoch.current++;
-    setBusy(true);
+    setPendingAction(action);
     setError("");
     try {
       if (action === "submit" && !await confirmAction(rebootRoles.length
@@ -121,21 +130,23 @@ export default function VmExamPanel({api, course, lesson, scenario, minutes, tas
         setError(String(cause));
         try { const data = await request("status"); if (current()) setState(data); } catch { /* Keep the action error. */ }
       }
-    } finally { locked.current = false; if (current()) setBusy(false); }
+    } finally { locked.current = false; if (current()) setPendingAction(null); }
   }
 
   const seconds = Math.ceil((state?.exam.remainingMs ?? 0) / 1000);
   const machines = state?.running;
-  return <section className="panel stack" aria-label="Timed practical exam">
-    <h2>{scenario === RHCSA_MOCK ? "RHCSA practice exam · RHEL 10" : "Timed Linux practical"}</h2>
+  return <>
+    <h2>{scenario === RHCE_EXAM ? "Ansible managed-state practical" : mock ? "RHCSA practice exam · RHEL 10" : "Timed Linux practical"}</h2>
     {weighted ? <>
+      {scenario === RHCE_EXAM && <Markdown source={"```console\n> ansible-inventory -i /etc/erudior-lab/inventory.ini --graph\nThe managed group contains dispatch.\n```"} />}
+      {scenario === RHCSA_MOCK2 && !rubric.length && <p>This attempt draws one task for each of the ten objective areas, with its own names, sizes and addresses. The tasks appear when you begin.</p>}
       <ol>{rubric.map(t => <li key={t.id}><strong>{VM_TASKS[t.id].role} · {VM_TASKS[t.id].title}</strong>
-        {scenario !== RHCSA_MOCK && ` · ${t.points} ${t.points === 1 ? "point" : "points"}`}<p>{VM_TASKS[t.id].instruction}</p></li>)}</ol>
+        {!mock && ` · ${t.points} ${t.points === 1 ? "point" : "points"}`}<p>{taskInstruction(t.id, state?.exam.params)}</p></li>)}</ol>
       <p>{legacy ? "This earlier attempt checks server tasks at submission only." : "Each task must work at submission and after its machine reboots to earn its points."}</p>
-      {scenario === RHCSA_MOCK && <p>Erudior practice settings are 180 minutes, 300 points and a 210-point passing target. Each of the ten objective areas is worth 30 points.</p>}
+      {mock && <p>Erudior practice settings are 180 minutes, 300 points and a 210-point passing target. Each of the ten objective areas is worth 30 points.</p>}
     </> : <p>{VM_TASKS["client-nfs"].instruction} The mount must also work after reboot.</p>}
     {supported ? <>
-      <VmSetup provider={provider} />
+      <VmSetup provider={provider} course={course} ansible={scenario === RHCE_EXAM} preparing={pendingAction === "start"} />
       {state?.exam.platforms && <p>Client · {state.exam.platforms.client}<br />Server · {state.exam.platforms.server}</p>}
       <p role="status">{messages[phase]}</p>
       {phase === "active" && <strong role="timer">{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2,"0")} remaining</strong>}
@@ -163,5 +174,5 @@ export default function VmExamPanel({api, course, lesson, scenario, minutes, tas
     </> : <p className="muted">Open this lesson in the Windows, macOS or Linux desktop app to take the {minutes}-minute practical.</p>}
     {error && <p role="alert">{error}</p>}
     {validVmReport(saved, scenario) && phase !== "active" && phase !== "submitted" && <VmResult saved={saved} scenario={scenario} />}
-  </section>;
+  </>;
 }

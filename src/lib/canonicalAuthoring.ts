@@ -1,4 +1,4 @@
-import { ADMIN_EXAM, RHCSA_MOCK, isVmLab, isVmExam, validExamMinutes, validVmTasks } from "./vmLab";
+import { ADMIN_EXAM, isRhcsaMock, isVmLab, isVmExam, validExamMinutes, validVmTasks } from "./vmLab";
 import { validateReaderMarkdownAssets, readerMarkdownParts } from './readerMarkdownAssets';
 import { moraCount, validAccent } from './kana';
 import { validateImageAsset } from "./imageAssets";
@@ -161,7 +161,7 @@ export function validateCanonicalAuthoring(raw: unknown, options: CanonicalValid
                 add(path, `accent from 0 to ${morae} (the reading's morae) required`); }
     function glossary(v: unknown, path: string) { objects(v, path, ['term', 'definition', 'aliases', 'topic'], (g, p) => { str(g.term, p + '.term', true); str(g.definition, p + '.definition', true); optionalStr(g, ['topic'], p); if (g.aliases !== undefined)
         strings(g.aliases, p + '.aliases'); }); }
-    const top = ['format', 'version', 'id', 'title', 'description', 'author', 'updated', 'revision', 'changelog', 'disclaimer', 'requires', 'modules', 'lessons', 'banks', 'decks', 'glossary', 'references', 'drills', 'language', 'vocab', 'readingList', 'texts', 'calculator', 'readAloud', 'audio', 'rubrics', 'writing', 'labs', 'activityLog', 'spreadsheetAssignments', 'documentReviews', 'branchingScenarios', 'scientificWorkspaces', 'advancedAssessments'];
+    const top = ['format', 'version', 'id', 'title', 'description', 'author', 'updated', 'revision', 'changelog', 'disclaimer', 'requires', 'modules', 'lessons', 'banks', 'decks', 'glossary', 'references', 'drills', 'language', 'vocab', 'readingList', 'texts', 'calculator', 'practiceEnvironment', 'readAloud', 'audio', 'rubrics', 'writing', 'labs', 'activityLog', 'spreadsheetAssignments', 'documentReviews', 'branchingScenarios', 'scientificWorkspaces', 'advancedAssessments'];
     if (!shape(raw, ['format', 'version', 'course'], 'payload'))
         return errors;
     if (raw.format !== 'erudior-canonical-authoring' || raw.version !== 1)
@@ -177,6 +177,8 @@ export function validateCanonicalAuthoring(raw: unknown, options: CanonicalValid
     if (c.requires !== undefined) strings(c.requires,'course.requires',true);
     if (c.revision !== undefined)
         integer(c.revision, 'course.revision', 1);
+    if (c.practiceEnvironment !== undefined && c.practiceEnvironment !== "almalinux-10.3" && c.practiceEnvironment !== "none")
+        add('course.practiceEnvironment', 'unknown practice environment');
     if (c.calculator !== undefined && !['basic', 'scientific', 'graphing', 'none'].includes(c.calculator as string))
         add('course.calculator', 'unknown calculator');
     boolean(c, ['readAloud'], 'course');
@@ -187,7 +189,7 @@ export function validateCanonicalAuthoring(raw: unknown, options: CanonicalValid
         moduleIds.add(m.id); str(m.title, p + '.title', true); boolean(m, ['honors'], p); if (m.quiz !== undefined)
         strings(m.quiz, p + '.quiz', true); });
     objects(c.lessons, 'lessons', ['id', 'module', 'title', 'honors', 'topics', 'minutes', 'body', 'drills', 'refs', 'quiz', 'vmLab', 'vmTasks', 'vmExamMinutes'], (l, p) => {
-        if (l.vmExamMinutes !== undefined && (l.vmLab === RHCSA_MOCK || !isVmExam(l.vmLab) || !validExamMinutes(l.vmExamMinutes))) add(p + '.vmExamMinutes', 'use the built-in RHCSA mock duration or 1 to 240 whole minutes for other timed exams');
+        if (l.vmExamMinutes !== undefined && (isRhcsaMock(l.vmLab) || !isVmExam(l.vmLab) || !validExamMinutes(l.vmExamMinutes))) add(p + '.vmExamMinutes', 'use the built-in RHCSA mock duration or 1 to 240 whole minutes for other timed exams');
         if (l.vmLab === ADMIN_EXAM ? !validVmTasks(l.vmTasks) : l.vmTasks !== undefined) add(p + '.vmTasks', 'select distinct built-in tasks worth 1 to 100 points');
         if (l.vmLab !== undefined && !isVmLab(l.vmLab)) add(p + '.vmLab', 'unknown VM lab scenario');
         if (validId(l.id))

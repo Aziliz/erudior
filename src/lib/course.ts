@@ -1,4 +1,4 @@
-import { ADMIN_EXAM, RHCSA_MOCK, isVmExam, readVmLab, validExamMinutes, validVmTasks } from "./vmLab";
+import { ADMIN_EXAM, isRhcsaMock, isVmExam, readVmLab, validExamMinutes, validVmTasks } from "./vmLab";
 import { courseFromCanonicalAuthoring, demoteRuntimeCourse, migrateLegacyCourseToCanonical } from "./canonicalAuthoring";
 import type { Bank, Card, Course, Deck, Drill, GlossaryEntry, LanguageInfo, Lesson, Module, PronScheme, ReadingItem, RefSheet, VocabItem } from "./types";
 import { isClassical } from "./classical";
@@ -103,7 +103,7 @@ function readCourse(raw: unknown): Course {
   const lessons: Lesson[] = arr(raw.lessons)
     .filter(isObj)
     .map((l, i) => {
-      if (l.vmExamMinutes !== undefined && (l.vmLab === RHCSA_MOCK || !isVmExam(l.vmLab) || !validExamMinutes(l.vmExamMinutes)))
+      if (l.vmExamMinutes !== undefined && (isRhcsaMock(l.vmLab) || !isVmExam(l.vmLab) || !validExamMinutes(l.vmExamMinutes)))
         throw new BankError("Use the built-in duration for the RHCSA mock. Other timed VM exams accept 1 to 240 whole minutes.");
       if (l.vmLab === ADMIN_EXAM ? !validVmTasks(l.vmTasks) : l.vmTasks !== undefined)
         throw new BankError("Select distinct built-in tasks with 1 to 100 points for a multi-task exam.");
@@ -314,6 +314,7 @@ function readCourse(raw: unknown): Course {
     ...(texts.length ? { texts } : {}),
     ...(["basic", "scientific", "graphing", "none"].includes(str(raw.calculator)) ? { calculator: str(raw.calculator) as Course["calculator"] } : {}),
     ...(community(raw.community) ? { community: community(raw.community)! } : {}),
+    ...(raw.practiceEnvironment === "almalinux-10.3" || raw.practiceEnvironment === "none" ? { practiceEnvironment: raw.practiceEnvironment } : {}),
     ...(raw.readAloud === true ? { readAloud: true } : {}),
     ...(audioLib(raw.audio) ? { audio: audioLib(raw.audio)! } : {}),
     ...normalizeWork(raw),

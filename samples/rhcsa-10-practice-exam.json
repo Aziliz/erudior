@@ -17,5 +17,6 @@
       "body": "Complete ten administration tasks on the client and server. The machines share an isolated network. You may use the documentation installed in the guests. Your result shows which objective areas need further practice.",
       "vmLab": "rhcsa-rhel10-practice-v1"
     }
-  ]
+  ],
+  "disclaimer": "Red Hat®, Red Hat Enterprise Linux®, RHCSA, RHCE®, RHCA®, OpenShift® and Ansible® are trademarks or registered trademarks of Red Hat, Inc. in the United States and other countries. AlmaLinux is a trademark of the AlmaLinux OS Foundation. Erudior is not affiliated with, sponsored by or endorsed by Red Hat. This is independent study material, not official or authorized Red Hat training, and only Red Hat awards Red Hat certifications. Practice uses AlmaLinux, which is compatible with Red Hat Enterprise Linux; check Red Hat's current exam pages for objectives and versions before booking."
 }

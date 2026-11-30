@@ -5053,7 +5053,7 @@
   "order": 103,
   "title": "German B2",
   "description": "The fourth step in German, from B1 to CEFR level B2, the level of the Goethe-Zertifikat B2. Lessons cover reporting what others said with the Konjunktiv I, the passive and its alternatives (sein + zu, sich lassen, -bar), extended participial attributes, the nominal style of formal texts, Funktionsverbgefüge, modal particles, subjective modal verbs, complex connectors such as indem, je nachdem and insofern als, the Futur II, word formation, and writing and speaking at B2: forum posts that argue a case, formal messages at work, presentations and discussions. About 1,000 new words build on the roughly 2,400 core words of German A1 to B1 for about 3,400 in all, and a reading list suggests novels, news and podcasts at this level. Unlocks when German B1 is complete.",
-  "revision": 2,
+  "revision": 3,
   "subject": "Languages",
   "level": [
    "High School",
@@ -5066,7 +5066,7 @@
   "lessons": 30,
   "honors": 16,
   "questions": 794,
-  "cards": 0,
+  "cards": 6,
   "drills": 0,
   "words": 4315,
   "carried": 3048,
@@ -5230,7 +5230,7 @@
   "order": 104,
   "title": "German C1",
   "description": "The fifth step in German, from B2 to CEFR level C1, the level of the Goethe-Zertifikat C1. Lessons cover modal verbs in every tense and their subjective use about the past, the Konjunktiv II of the past with modal verbs and the passive, the Konjunktiv I in academic and legal reporting, focus and modal particles, advanced nominal style, Funktionsverbgefüge and participial constructions, every alternative to the passive, the word es and other pointing words, text cohesion, idioms, register and advanced word formation, and the texts of law, economics, science, politics and culture. Writing and speaking reach C1: summaries, graph descriptions, the Erörterung, forum posts and half-formal messages, talks and discussions, and mediation, with a look at regional German and literature. About 1,000 new words build on the roughly 3,400 core words of German A1 to B2 for about 4,400 in all, and a reading list suggests books, newspapers and podcasts at this level. Unlocks when German B2 is complete.",
-  "revision": 2,
+  "revision": 3,
   "subject": "Languages",
   "level": [
    "High School",
@@ -5243,7 +5243,7 @@
   "lessons": 30,
   "honors": 16,
   "questions": 792,
-  "cards": 0,
+  "cards": 6,
   "drills": 0,
   "words": 5597,
   "carried": 4315,
@@ -5407,7 +5407,7 @@
   "order": 105,
   "title": "German C2",
   "description": "The sixth and last step in German, from C1 to CEFR level C2, the level of the Goethe-Zertifikat C2: Großes Deutsches Sprachdiplom. Lessons cover precise word choice among near-synonyms and their connotations, deliberate shifts of register from Amtsdeutsch to salopp, the Konjunktiv and modality in their subtle uses, verbs with genitive objects, rewriting between nominal and verbal style, complex periods and fine word order, productive word formation and verb prefixes, argument and rhetoric, academic and journalistic writing, idioms, proverbs, collocations, humour, irony and metaphor, and the specialist German of law, medicine, finance, science and administration. Literary German is read across the periods in public-domain texts, with older German, contemporary language change, mediation at C2 and the Goethe C2 exam. About 1,000 new words build on the roughly 4,450 core words of German A1 to C1 for about 5,450 in all, and a reading list suggests books, newspapers and podcasts at this level. Unlocks when German C1 is complete.",
-  "revision": 1,
+  "revision": 2,
   "subject": "Languages",
   "level": [
    "High School",
@@ -5420,7 +5420,7 @@
   "lessons": 30,
   "honors": 16,
   "questions": 793,
-  "cards": 0,
+  "cards": 6,
   "drills": 0,
   "words": 6895,
   "carried": 5597,
@@ -6820,7 +6820,7 @@
   "order": 115,
   "title": "French A1",
   "description": "French from your first word to CEFR level A1, the level of the DELF A1. Grammar lessons cover sounds, spelling and accents, liaison and elision, greetings, être and avoir, numbers (with soixante-dix and quatre-vingts), gender and the three articles (definite, indefinite, partitive), adjective agreement, the present tense of regular and key irregular verbs, negation, three ways to ask a question, the near future with aller, reflexive verbs for your daily routine, the time and the date, the imperative for directions, and the passé composé with avoir and être. About 675 everyday words are learned through typed vocabulary reviews with pronunciation, conjugation drills practise the present, the imperative and the passé composé, optional honors lessons explore French culture and the French-speaking world, and a reading list points to graded readers and free resources you can try on your own. The standard is the French of France; Belgian, Swiss and Québec usage is noted where it differs.",
-  "revision": 1,
+  "revision": 2,
   "subject": "Languages",
   "level": [
    "High School",
@@ -7816,7 +7816,7 @@
   "order": 120,
   "title": "Japanese: Hiragana and Katakana",
   "description": "Read and write Japanese's two syllabaries from scratch: all 46 hiragana and 46 katakana, their voiced forms, combinations, small っ and long vowels, the sounds used in loanwords, the particles は, へ and を, punctuation and vertical text, and your first words and greetings. Every kana is traced stroke by stroke, heard with your device's Japanese voice and drilled with typed review cards, and every word shows its pitch accent. This course comes before Japanese N5.",
-  "revision": 2,
+  "revision": 3,
   "subject": "Languages",
   "level": [
    "High School",
@@ -7829,7 +7829,7 @@
   "lessons": 15,
   "honors": 3,
   "questions": 339,
-  "cards": 0,
+  "cards": 7,
   "drills": 0,
   "words": 286,
   "lessonIds": [
@@ -9751,12 +9751,12 @@
   ]
  },
  {
-  "id": "rhcsa-rhel10-study",
-  "file": "rhcsa-10-study.json",
-  "order": 134,
-  "title": "RHCSA preparation • RHEL 10 lessons and quizzes",
-  "description": "Study the ten RHEL 10 administration areas, work through command examples, and check your understanding with 28 questions. The desktop practical course adds local VM labs.",
-  "revision": 1,
+  "id": "rhcsa-rhel10-administration",
+  "file": "rhcsa-10-administration.json",
+  "order": 135,
+  "title": "Zero to RHCSA on RHEL 10",
+  "description": "Begin with your first AlmaLinux login and build toward independent RHEL 10 administration. Practice in a live terminal beside each reading, solve shift assignments, and test your work on a two-machine RHCSA practice exam.",
+  "revision": 10,
   "subject": "Information technology",
   "level": [
    "Professional"
@@ -9764,248 +9764,1694 @@
   "type": [
    "Exam prep"
   ],
-  "platform": "study",
-  "lessons": 16,
-  "questions": 28,
-  "cards": 0,
+  "lessons": 80,
+  "questions": 125,
+  "cards": 8,
   "drills": 0,
   "lessonIds": [
+   "install-workbench",
+   "first-prompt",
    "first-session",
-   "shell-evidence",
+   "shell-words",
+   "offline-manual",
+   "path-walk",
+   "links-and-names",
+   "edit-help",
+   "streams",
+   "log-patterns",
+   "archive-restore",
+   "permission-model",
+   "first-shift",
+   "identity",
+   "login-identities",
    "account-policy",
+   "directory-access",
+   "shell-evidence",
+   "shared-directory",
+   "operator-lab",
+   "network-model",
+   "address-plan",
+   "network-path",
+   "resolver-lab",
+   "network-lab",
+   "software-model",
+   "rpm-transaction",
    "rpm-flatpak",
-   "script-contract",
+   "flatpak-shelf",
+   "repo-lab",
+   "processes",
+   "process-snapshot",
    "operations",
-   "boot-targets",
+   "journal-case",
+   "tuning-lab",
+   "unit-lifecycle",
+   "service-account-access",
+   "scheduling-model",
+   "timer-workshop",
+   "schedules-time",
+   "clock-evidence",
+   "service-lab",
+   "cron-lab",
+   "service-shift",
+   "script-input",
+   "script-contract",
+   "incident-script",
+   "script-lab",
+   "storage-map",
+   "partition-workbench",
    "lvm-workshop",
    "swap-workshop",
+   "storage-checkpoint",
+   "swap-lab",
+   "storage-lab",
+   "mount-case",
+   "mount-receipt",
    "mount-identities",
-   "unit-lifecycle",
-   "schedules-time",
-   "network-path",
+   "nfs-reasoning",
+   "practice-console",
+   "nfs-lab",
+   "kernel-entries",
+   "boot-targets",
+   "boot-repair",
+   "root-recovery",
    "ssh-firewall",
+   "firewall-path",
+   "web-case",
+   "access-diagnosis",
    "selinux-context",
-   "after-action"
+   "selinux-lab",
+   "web-port-lab",
+   "ssh-lab",
+   "rehearsal-handoff",
+   "rehearsal-maintenance",
+   "alternate-practical",
+   "practice-exam",
+   "practice-exam-v2",
+   "after-action",
+   "container-lifecycle"
   ],
   "outline": [
    {
-    "title": "Start here • Study on the web",
+    "title": "Start here: meet your AlmaLinux machines",
     "lessons": [
-     "Plan your RHEL 10 study sessions"
+     "Meet Linux and install your first practice machine",
+     "Read a prompt and recover from a typing mistake",
+     "Choose your workspace and identify both machines"
     ]
    },
    {
-    "title": "Shell tools and shared files",
+    "title": "Learn how Bash reads commands and how to find help",
     "lessons": [
-     "Find evidence and build a shared directory"
+     "Predict what Bash will pass to a command",
+     "Find the right manual when you forget an option"
     ]
    },
    {
-    "title": "Local accounts and delegated access",
+    "title": "Work with paths, text, links and backups",
     "lessons": [
-     "Onboard an operator without losing existing access"
+     "Find your way through a Linux filesystem",
+     "Recover from a renamed file using links and inodes",
+     "Edit a configuration and find help offline",
+     "Follow data through a pipeline",
+     "Read a log without counting the wrong records",
+     "Deliver a backup another operator can really restore",
+     "Predict who can read, change or enter a path",
+     "Independent shift: restore an operator's handoff"
     ]
    },
    {
-    "title": "Software and repository management",
+    "title": "Manage identities, privileges and shared files",
     "lessons": [
-     "Choose and verify a software source"
+     "Understand a login, a group and a privileged command",
+     "See what changes when you become another user",
+     "Onboard an operator without losing existing access",
+     "Predict who can create, read or remove a file",
+     "Find evidence and build a shared directory",
+     "Lab • Hand off a team workspace",
+     "Lab • Add a client operator"
     ]
    },
    {
-    "title": "Shell scripts that other users can run",
+    "title": "Connect the client and server by address and name",
     "lessons": [
-     "Turn a shell command into a testable tool"
+     "Follow one connection from client to service",
+     "Read an address, a route and a connection profile",
+     "Trace a request from name to interface to listener",
+     "Lab • Make the file server discoverable",
+     "Lab • Configure a second interface and the hostname"
     ]
    },
    {
-    "title": "Running systems, boot and performance",
+    "title": "Manage signed RPM and Flatpak software",
     "lessons": [
+     "Follow software from a trusted source to an installed file",
+     "Install and remove a signed package from the lab DVD",
+     "Choose and verify a software source",
+     "Install from a signed Flatpak remote without Internet access",
+     "Lab • Bring an offline RPM source online"
+    ]
+   },
+   {
+    "title": "Observe running work, logs and performance",
+    "lessons": [
+     "Tell a process, a shell job and a service apart",
+     "Distinguish a busy CPU from memory pressure",
      "Follow a slowdown from process to journal",
-     "Practice a one-time boot change and restore normal startup"
+     "Read a failure in the journal and preserve its evidence",
+     "Lab • Apply a persistent performance profile"
     ]
    },
    {
-    "title": "Local storage, LVM and swap",
-    "lessons": [
-     "Build and extend a disposable LVM volume",
-     "Activate swap and make it return at startup"
-    ]
-   },
-   {
-    "title": "Local and network file systems",
-    "lessons": [
-     "Mount the right filesystem and prove what is serving a path"
-    ]
-   },
-   {
-    "title": "Services, scheduled work and time",
+    "title": "Operate services, schedules and time",
     "lessons": [
      "Make a service leave evidence on every boot",
-     "Choose a scheduler and verify its work"
+     "Repair a boot job that only root can run",
+     "Choose when a job should run and how to prove it ran",
+     "Build a scheduled service and prove it actually ran",
+     "Choose a scheduler and verify its work",
+     "Decide whether a server's clock can be trusted",
+     "Lab • Restore a startup service",
+     "Lab • Schedule a recurring job",
+     "Independent shift: diagnose a service that missed its schedule"
     ]
    },
    {
-    "title": "IP networking and name resolution",
+    "title": "Turn repeatable work into Bash scripts",
     "lessons": [
-     "Trace a request from name to interface to listener"
+     "Build a decision from arguments and exit statuses",
+     "Turn a shell command into a testable tool",
+     "Write a read-only inventory script and test its contract",
+     "Lab • Deliver an executable classifier"
     ]
    },
    {
-    "title": "Access controls, firewalls and SELinux",
+    "title": "Provision disks, logical volumes and swap",
+    "lessons": [
+     "Trace a file down to the disk that holds it",
+     "Draw a partition table before changing a disk",
+     "Build and extend a disposable LVM volume",
+     "Activate swap and make it return at startup",
+     "Add capacity without disturbing existing data",
+     "Lab • Add persistent swap capacity",
+     "Lab • Build persistent storage on a new disk"
+    ]
+   },
+   {
+    "title": "Mount local storage and deliver remote files",
+    "lessons": [
+     "Explain why a file disappears under a mount",
+     "Prove which filesystem contains a user's report",
+     "Mount the right filesystem and prove what is serving a path",
+     "Build a manual NFS client before automating access",
+     "Workshop: trigger a network mount from the client",
+     "Lab • Recover a share on demand"
+    ]
+   },
+   {
+    "title": "Follow the boot chain and recover a practice guest",
+    "lessons": [
+     "Read the running kernel and the next boot entry",
+     "Practice a one-time boot change and restore normal startup",
+     "Repair a failed mount from the guest console",
+     "Recover root access by interrupting the boot"
+    ]
+   },
+   {
+    "title": "Secure and troubleshoot network services",
     "lessons": [
      "Control who can connect and what they can reach",
-     "Diagnose a denial while keeping access controls intact"
+     "Test a listener and its firewall rule separately",
+     "Bring up a small web service and locate a failed request",
+     "Diagnose access from the account that needs it",
+     "Diagnose a denial while keeping access controls intact",
+     "Lab • Repair a web document label",
+     "Lab • Serve web content on a custom port",
+     "Lab • Key-based SSH login between the machines"
     ]
    },
    {
-    "title": "Review and next steps",
+    "title": "Rehearse, sit the practical and review the evidence",
     "lessons": [
-     "Review results and transfer each skill"
+     "Rehearsal • Hand off a working file service",
+     "Rehearsal • Bring a branch server back into service",
+     "Independent practical: provision a branch archive",
+     "Final • RHCSA practice exam for RHEL 10",
+     "Randomized RHCSA practice exam",
+     "Read your result and plan a targeted retake"
+    ]
+   },
+   {
+    "title": "Optional extension after exam review: containers and image mode",
+    "lessons": [
+     "Optional workshop: keep data when a container is replaced"
+    ]
+   }
+  ],
+  "aliases": [
+   "rhcsa-rhel10-study",
+   "rhcsa-preparation-rhel-10-lessons-and-quizzes",
+   "rhcsa-preparation-system-administration-on-rhel-10"
+  ],
+  "disclaimer": "Red Hat®, Red Hat Enterprise Linux®, RHCSA, RHCE®, RHCA®, OpenShift® and Ansible® are trademarks or registered trademarks of Red Hat, Inc. in the United States and other countries. AlmaLinux is a trademark of the AlmaLinux OS Foundation. Erudior is not affiliated with, sponsored by or endorsed by Red Hat. This is independent study material, not official or authorized Red Hat training, and only Red Hat awards Red Hat certifications. Practice uses AlmaLinux, which is compatible with Red Hat Enterprise Linux; check Red Hat's current exam pages for objectives and versions before booking."
+ },
+ {
+  "id": "rhce-ansible-alma10",
+  "file": "rhce-ansible-alma10.json",
+  "order": 137,
+  "title": "RHCE in Ansible on AlmaLinux 10",
+  "description": "Prepare for EX294 after RHCSA with two AlmaLinux 10 guests. Build and recover repeatable automation for services, security, storage and scheduled backups. Includes original two-host practicals, graded knowledge checks, spaced-repetition cards and reviewer-scored work orders.",
+  "revision": 6,
+  "subject": "Information technology",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Exam prep"
+  ],
+  "lessons": 41,
+  "questions": 152,
+  "cards": 82,
+  "drills": 0,
+  "lessonIds": [
+   "define-the-work",
+   "trust-and-privilege",
+   "select-the-target",
+   "deploy-the-notice",
+   "morning-handoff",
+   "version-the-project",
+   "inspect-the-runtime",
+   "run-from-a-clone",
+   "editor-container",
+   "promote-beta",
+   "resolve-desk-policy",
+   "observe-and-validate",
+   "loop-over-channels",
+   "reconcile-pager",
+   "rotate-pager-duty",
+   "declare-web-repos",
+   "install-web-package",
+   "trace-web-service",
+   "handle-web-changes",
+   "promote-web-service",
+   "collector-identity",
+   "collector-template",
+   "collector-vault",
+   "collector-converge",
+   "collector-handoff",
+   "trace-private-http",
+   "bind-private-http",
+   "apply-private-firewall",
+   "handoff-private-firewall",
+   "author-role",
+   "install-role",
+   "install-collection",
+   "reject-candidate",
+   "release-handoff",
+   "disk-identity",
+   "persist-storage",
+   "archive-restore",
+   "schedule-worker",
+   "evidence-handoff",
+   "final-build",
+   "final-repair"
+  ],
+  "outline": [
+   {
+    "title": "Control node, access and inventory",
+    "lessons": [
+     "Translate a support ticket into a testable state",
+     "Prove who is on each end of SSH",
+     "Select the right machines before running a task"
+    ]
+   },
+   {
+    "title": "A repeatable change and its evidence",
+    "lessons": [
+     "Deploy the shift notice and repair drift",
+     "Independent practical: the morning handoff"
+    ]
+   },
+   {
+    "title": "Git, Navigator and the development container",
+    "lessons": [
+     "Hand a reproducible project to a teammate",
+     "Identify the Ansible runtime that will execute your play",
+     "Prove a fresh checkout can deploy the release",
+     "Author and run an inspection play in VS Code",
+     "Independent practical: promote a tested revision"
+    ]
+   },
+   {
+    "title": "One playbook for two different hosts",
+    "lessons": [
+     "Give two managed hosts different policies",
+     "Separate requested policy from observed state",
+     "Deploy and repair a list of files",
+     "Make both branches reach the requested state",
+     "Independent practical: rotate duty across two desks"
+    ]
+   },
+   {
+    "title": "Deploy and operate a local web service",
+    "lessons": [
+     "Define trusted software sources for dispatch",
+     "Install a package from the approved repositories",
+     "Trace a request through systemd and Apache",
+     "Reload Apache when its configuration changes",
+     "Independent practical: promote and recover the status service"
+    ]
+   },
+   {
+    "title": "Manage service identities, templates and encrypted credentials",
+    "lessons": [
+     "Give a service account read-only access",
+     "Render a policy and reject a broken candidate",
+     "Deploy a credential without exposing it in a diff",
+     "Repair permission drift and rotate just the credential",
+     "Independent practical: hand the collector to the evening shift"
+    ]
+   },
+   {
+    "title": "Publish and maintain a private HTTP service",
+    "lessons": [
+     "Trace the route from the client to the green page",
+     "Add one private listener while keeping the firewall closed",
+     "Apply and verify a zone-scoped firewall policy",
+     "Independent practical: reopen the private dispatch desk"
+    ]
+   },
+   {
+    "title": "Release reusable automation and recover from failure",
+    "lessons": [
+     "Author one duty-record role for two desks",
+     "Install a standalone role in a clean project",
+     "Build, install and inspect an offline collection",
+     "Reject a bad candidate and preserve the active record",
+     "Independent practical: deliver a versioned duty collection"
+    ]
+   },
+   {
+    "title": "Provision storage, archive records and schedule recovery",
+    "lessons": [
+     "Identify the authorized disk before writing",
+     "Mount the evidence volume and prove it survives a reboot",
+     "Archive a single record and prove it can be restored",
+     "Schedule the archive and inspect the worker result",
+     "Independent practical: recover the evidence desk"
+    ]
+   },
+   {
+    "title": "Independent two-host final practicals",
+    "lessons": [
+     "Final practical A: build the replacement desks",
+     "Final practical B: recover the evidence desk"
+    ]
+   }
+  ],
+  "disclaimer": "Red Hat®, Red Hat Enterprise Linux®, RHCSA, RHCE®, RHCA®, OpenShift® and Ansible® are trademarks or registered trademarks of Red Hat, Inc. in the United States and other countries. AlmaLinux is a trademark of the AlmaLinux OS Foundation. Erudior is not affiliated with, sponsored by or endorsed by Red Hat. This is independent study material, not official or authorized Red Hat training, and only Red Hat awards Red Hat certifications. Practice uses AlmaLinux, which is compatible with Red Hat Enterprise Linux; check Red Hat's current exam pages for objectives and versions before booking."
+ },
+ {
+  "id": "rhce-enterprise-linux",
+  "file": "rhce-enterprise-linux.json",
+  "order": 138,
+  "title": "RHCE Enterprise Linux",
+  "description": "Prepare for EX342 after RHCSA. Diagnose and restore AlmaLinux 10 hosts through controlled incidents covering boot, encrypted storage, RPM, networking, applications, PAM and crash evidence. Includes independent practicals and a two-host final.",
+  "revision": 4,
+  "subject": "Information technology",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Exam prep"
+  ],
+  "lessons": 21,
+  "questions": 63,
+  "cards": 42,
+  "drills": 0,
+  "lessonIds": [
+   "baseline",
+   "forward",
+   "integrity",
+   "unit",
+   "boot",
+   "hardware",
+   "ext",
+   "lvm",
+   "luks",
+   "resolve",
+   "rpmdb",
+   "layers",
+   "capture",
+   "libraries",
+   "memory",
+   "labels",
+   "account",
+   "pam",
+   "dump",
+   "handoff",
+   "final"
+  ],
+  "outline": [
+   {
+    "title": "Observe, bound and reproduce",
+    "lessons": [
+     "Build a record another shift can reproduce",
+     "Follow one message from producer to collector",
+     "Separate approved changes from unexplained drift"
+    ]
+   },
+   {
+    "title": "Recover boot and service availability",
+    "lessons": [
+     "Read the failed dependency before changing the service",
+     "Choose a recovery boundary at the console",
+     "Distinguish device presence from driver and configuration"
+    ]
+   },
+   {
+    "title": "Recover files, volumes and encrypted data",
+    "lessons": [
+     "Read a damaged copy before repairing it",
+     "Recover access across the LVM layers",
+     "Recover the record with the authorized key"
+    ]
+   },
+   {
+    "title": "Repair software transactions and provenance",
+    "lessons": [
+     "Distinguish a missing provider from a broken database",
+     "Verify the package record and repair an isolated database copy"
+    ]
+   },
+   {
+    "title": "Diagnose a broken network path",
+    "lessons": [
+     "Work from the client request toward the listener",
+     "Use a narrow trace to discriminate between causes"
+    ]
+   },
+   {
+    "title": "Debug application failures without relaxing controls",
+    "lessons": [
+     "Find the library the loader actually needs",
+     "Test a growth hypothesis under fixed input",
+     "Restore a service's intended SELinux access"
+    ]
+   },
+   {
+    "title": "Diagnose identity, admission and account policy",
+    "lessons": [
+     "Separate identity lookup from account eligibility",
+     "Repair a dedicated PAM policy stack"
+    ]
+   },
+   {
+    "title": "Prepare and preserve third-party diagnostics",
+    "lessons": [
+     "Prepare a crash capture and validate the result",
+     "Select, redact and verify a support bundle"
+    ]
+   },
+   {
+    "title": "Independent duty shift",
+    "lessons": [
+     "Restore the east desk and produce a defensible handoff"
+    ]
+   }
+  ],
+  "disclaimer": "Red Hat®, Red Hat Enterprise Linux®, RHCSA, RHCE®, RHCA®, OpenShift® and Ansible® are trademarks or registered trademarks of Red Hat, Inc. in the United States and other countries. AlmaLinux is a trademark of the AlmaLinux OS Foundation. Erudior is not affiliated with, sponsored by or endorsed by Red Hat. This is independent study material, not official or authorized Red Hat training, and only Red Hat awards Red Hat certifications. Practice uses AlmaLinux, which is compatible with Red Hat Enterprise Linux; check Red Hat's current exam pages for objectives and versions before booking."
+ },
+ {
+  "id": "rhce-openshift-administration",
+  "file": "rhce-openshift-administration.json",
+  "order": 139,
+  "title": "RHCE in OpenShift: From Project Administration to Cluster Operations",
+  "description": "Prepare for EX280 and EX380 on OpenShift 4.22. Build a notice service, hand off a governed project, then restore data, place workloads and trace incidents on a multi-worker practice cluster. Each stage ends with an independent practical.",
+  "revision": 4,
+  "subject": "Information technology",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Exam prep"
+  ],
+  "lessons": 22,
+  "questions": 46,
+  "cards": 44,
+  "drills": 0,
+  "lessonIds": [
+   "scope",
+   "desired",
+   "render",
+   "ingress",
+   "isolation",
+   "budgets",
+   "tenancy",
+   "self-service",
+   "project-final",
+   "providers",
+   "directory",
+   "credentials",
+   "access-trial",
+   "backup",
+   "restore",
+   "pool",
+   "schedule",
+   "storage-trial",
+   "gitops",
+   "metrics",
+   "logs",
+   "platform-final"
+  ],
+  "outline": [
+   {
+    "title": "EX280 · Read and change a live project",
+    "lessons": [
+     "Establish the bench and read cluster health",
+     "Read a rollout from spec to running bytes",
+     "Render overlays, templates and Helm releases"
+    ]
+   },
+   {
+    "title": "EX280 · Publish and isolate the notice service",
+    "lessons": [
+     "Locate a failed request across route, service and pod",
+     "Prove one allowed client and one denied client",
+     "Budget a tenant and produce bounded batch work"
+    ]
+   },
+   {
+    "title": "EX280 · Delegate a project, then hand it over",
+    "lessons": [
+     "Separate identity, permission and workload admission",
+     "Maintain project templates and an operator lifecycle",
+     "Stage A practical — hand off a governed bulletin"
+    ]
+   },
+   {
+    "title": "EX380 · Integrate identities and reconcile access",
+    "lessons": [
+     "Change identity providers without losing the recovery session",
+     "Reconcile group membership, including removals",
+     "Prove which credentials a kubeconfig is using",
+     "Independent practical — reconcile the night shift"
+    ]
+   },
+   {
+    "title": "EX380 · Move data and place resilient workloads",
+    "lessons": [
+     "Prepare a backup that contains application data",
+     "Restore a snapshot into an isolated namespace",
+     "Roll a configuration to an identified worker pool",
+     "Separate admission, placement and voluntary disruption",
+     "Independent practical — prove a second copy exists"
+    ]
+   },
+   {
+    "title": "EX380 · Reconcile delivery and investigate incidents",
+    "lessons": [
+     "Promote a release by reconciling a reviewed commit",
+     "Follow an alert from expression to test receiver",
+     "Trace an event through Vector, Loki and an external sink",
+     "Stage B practical — recover the archive shift"
+    ]
+   }
+  ],
+  "disclaimer": "Red Hat®, Red Hat Enterprise Linux®, RHCSA, RHCE®, RHCA®, OpenShift® and Ansible® are trademarks or registered trademarks of Red Hat, Inc. in the United States and other countries. AlmaLinux is a trademark of the AlmaLinux OS Foundation. Erudior is not affiliated with, sponsored by or endorsed by Red Hat. This is independent study material, not official or authorized Red Hat training, and only Red Hat awards Red Hat certifications. Practice uses AlmaLinux, which is compatible with Red Hat Enterprise Linux; check Red Hat's current exam pages for objectives and versions before booking."
+ },
+ {
+  "id": "rhce-cloud-native-applications",
+  "file": "rhce-cloud-native-applications.json",
+  "order": 140,
+  "title": "RHCE in Cloud-native Applications",
+  "description": "Prepare for EX188 and EX288 by building Shiftboard with rootless Podman, deploying it on OpenShift, and proving a release can be promoted, rejected and rolled back. Includes a portable source kit and two independent stage finals.",
+  "revision": 4,
+  "subject": "Information technology",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Exam prep"
+  ],
+  "lessons": 22,
+  "questions": 66,
+  "cards": 44,
+  "drills": 0,
+  "lessonIds": [
+   "contract",
+   "image-build",
+   "registry",
+   "mount-run",
+   "pod-stack",
+   "triage",
+   "local-final",
+   "projects",
+   "binary",
+   "deployment",
+   "boundaries",
+   "source-build",
+   "builder-image",
+   "hooks",
+   "promotion",
+   "template",
+   "overlay",
+   "chart",
+   "registry-access",
+   "pipeline",
+   "operator",
+   "cluster-final"
+  ],
+  "outline": [
+   {
+    "title": "Build and distribute a Podman image",
+    "lessons": [
+     "Start from the customer-visible contract",
+     "Choose what goes into the image",
+     "Deliver a pullable image and an offline copy"
+    ]
+   },
+   {
+    "title": "Operate and recover a rootless two-container service",
+    "lessons": [
+     "Wire inputs to an unprivileged process",
+     "Separate the service from its observer",
+     "Find the first failed boundary",
+     "Independent practical A — deliver a replacement workstation"
+    ]
+   },
+   {
+    "title": "Deploy the same application into two OpenShift projects",
+    "lessons": [
+     "Establish two project boundaries",
+     "Build inside the cluster and identify the output",
+     "Make the desired image serve real data",
+     "Prove an image and a setting crossed the right boundary"
+    ]
+   },
+   {
+    "title": "Build from source and promote a verified digest",
+    "lessons": [
+     "Build the reviewed Git revision",
+     "Package a reusable source-validation builder",
+     "Make a bad candidate fail before promotion",
+     "Promote and roll back an image without rebuilding it"
+    ]
+   },
+   {
+    "title": "Package independent releases with templates, Kustomize and Helm",
+    "lessons": [
+     "Parameterize two cooperating containers",
+     "Use a Kustomize overlay without changing the base",
+     "Use Helm to upgrade and reverse a customer release"
+    ]
+   },
+   {
+    "title": "Verify delivery with the registry, Tekton and an installed operator",
+    "lessons": [
+     "Choose a supported access path to the internal registry",
+     "Turn an acceptance claim into a Tekton run",
+     "Consume an installed operator through its API",
+     "Independent practical B — promote a reviewed application"
+    ]
+   }
+  ],
+  "disclaimer": "Red Hat®, Red Hat Enterprise Linux®, RHCSA, RHCE®, RHCA®, OpenShift® and Ansible® are trademarks or registered trademarks of Red Hat, Inc. in the United States and other countries. AlmaLinux is a trademark of the AlmaLinux OS Foundation. Erudior is not affiliated with, sponsored by or endorsed by Red Hat. This is independent study material, not official or authorized Red Hat training, and only Red Hat awards Red Hat certifications. Practice uses AlmaLinux, which is compatible with Red Hat Enterprise Linux; check Red Hat's current exam pages for objectives and versions before booking."
+ },
+ {
+  "id": "auto-shop",
+  "file": "math/auto-shop.json",
+  "order": 201,
+  "title": "Workshop Measurement and Vehicle Service",
+  "description": "Use a real vehicle to compare tire constructions, wheel offsets and bearing designs, then document a cold tire service and fitment check. Includes a parts atlas and an assessed modification workshop.",
+  "revision": 2,
+  "subject": "Automotive Mechanics",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 8,
+  "questions": 16,
+  "cards": 12,
+  "drills": 0,
+  "lessonIds": [
+   "shop-1",
+   "cmp-wheels-tires",
+   "shop-2",
+   "case-design",
+   "shop-3",
+   "parts-and-modifications",
+   "case-test",
+   "shop-4"
+  ],
+  "outline": [
+   {
+    "title": "Theory — Reference conditions",
+    "lessons": [
+     "Which pressure belongs on the work order?",
+     "Tire construction, wheel offset, hubs and bearings"
+    ]
+   },
+   {
+    "title": "Design — Service planning",
+    "lessons": [
+     "Design a four-wheel service card",
+     "Decide whether two measurements really disagree"
+    ]
+   },
+   {
+    "title": "Implementation — Service procedure",
+    "lessons": [
+     "Make and verify a cold pressure adjustment",
+     "From hub face to tire envelope",
+     "Separate instrument error from a changing part"
+    ]
+   },
+   {
+    "title": "Verification — Verification",
+    "lessons": [
+     "Hand off a service record another mechanic can use"
     ]
    }
   ]
  },
  {
-  "id": "rhcsa-rhel10-administration",
-  "file": "rhcsa-10-administration.json",
-  "order": 135,
-  "title": "RHCSA preparation • System administration on RHEL 10",
-  "description": "Study RHEL 10 administration on Windows, macOS or Linux with two local virtual machines, ten graded labs, two rehearsals and a reboot-verified final practical.",
-  "revision": 1,
-  "subject": "Information technology",
+  "id": "auto-maintenance",
+  "file": "math/auto-maintenance.json",
+  "order": 202,
+  "title": "Preventive Maintenance and Shop Operations",
+  "description": "Identify fluid approvals, filter designs and belt drives. Plan and carry out a scheduled service using the exact donor requirements and record the waste transfer. Includes a parts atlas and an assessed modification workshop.",
+  "revision": 2,
+  "subject": "Automotive Mechanics",
   "level": [
    "Professional"
   ],
   "type": [
-   "Exam prep"
+   "Course"
   ],
-  "platform": "desktop",
-  "lessons": 30,
-  "questions": 28,
-  "cards": 0,
+  "lessons": 8,
+  "questions": 16,
+  "cards": 12,
   "drills": 0,
+  "requires": [
+   "auto-shop"
+  ],
   "lessonIds": [
-   "first-session",
-   "practice-console",
-   "shell-evidence",
-   "shared-directory",
-   "account-policy",
-   "operator-lab",
-   "rpm-flatpak",
-   "repo-lab",
-   "script-contract",
-   "script-lab",
-   "operations",
-   "boot-targets",
-   "tuning-lab",
-   "lvm-workshop",
-   "swap-workshop",
-   "swap-lab",
-   "mount-identities",
-   "nfs-lab",
-   "unit-lifecycle",
-   "schedules-time",
-   "service-lab",
-   "network-path",
-   "resolver-lab",
-   "ssh-firewall",
-   "selinux-context",
-   "selinux-lab",
-   "rehearsal-handoff",
-   "rehearsal-maintenance",
-   "practice-exam",
-   "after-action"
+   "maintenance-1",
+   "cmp-fluids-filters",
+   "maintenance-2",
+   "case-design",
+   "maintenance-3",
+   "parts-and-modifications",
+   "case-test",
+   "maintenance-4"
   ],
   "outline": [
    {
-    "title": "Start here • Working with the two machines",
+    "title": "Theory — Maintenance theory",
     "lessons": [
-     "Set up your workspace and take a baseline",
-     "Practice consoles and an on-demand mount"
+     "Select a service interval and the correct fluid",
+     "Fluids, filters, belts and the service interval"
     ]
    },
    {
-    "title": "Shell tools and shared files",
+    "title": "Design — Service design",
     "lessons": [
-     "Find evidence and build a shared directory",
-     "Lab • Hand off a team workspace"
+     "Write the estimate and get authorization",
+     "Size a service plan for actual duty"
     ]
    },
    {
-    "title": "Local accounts and delegated access",
+    "title": "Implementation — Scheduled service",
     "lessons": [
-     "Onboard an operator without losing existing access",
-     "Lab • Add a client operator"
+     "Change the oil and filter and inspect the vehicle",
+     "Remote filter access versus added interfaces",
+     "Distinguish a fresh leak from residue after service"
     ]
    },
    {
-    "title": "Software and repository management",
+    "title": "Verification — Verification and waste",
     "lessons": [
-     "Choose and verify a software source",
-     "Lab • Bring an offline RPM source online"
+     "Close the repair order and send waste to its destination"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "auto-electrical",
+  "file": "math/auto-electrical.json",
+  "order": 203,
+  "title": "Automotive Electrical Systems and Diagnosis",
+  "description": "Compare starters, alternators, converters, batteries, relays and networked controls. Build a protected harness, measure a fault and verify the repair. Includes a parts atlas and an assessed modification workshop.",
+  "revision": 2,
+  "subject": "Automotive Mechanics",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 9,
+  "questions": 18,
+  "cards": 13,
+  "drills": 0,
+  "requires": [
+   "auto-shop"
+  ],
+  "lessonIds": [
+   "electrical-1",
+   "cmp-starting-charging",
+   "cmp-controls-network",
+   "electrical-2",
+   "case-design",
+   "electrical-3",
+   "parts-and-modifications",
+   "case-test",
+   "electrical-4"
+  ],
+  "outline": [
+   {
+    "title": "Theory — Circuit theory",
+    "lessons": [
+     "Follow the complete current path",
+     "Starter circuits, alternators, batteries and converters"
     ]
    },
    {
-    "title": "Shell scripts that other users can run",
+    "title": "Design — Harness design",
     "lessons": [
-     "Turn a shell command into a testable tool",
-     "Lab • Deliver an executable classifier"
+     "Switches, relays, solid-state drivers, CAN and LIN",
+     "Place protection and service test points",
+     "Budget voltage drop on the supply and return"
     ]
    },
    {
-    "title": "Running systems, boot and performance",
+    "title": "Implementation — Wiring practice",
     "lessons": [
-     "Follow a slowdown from process to journal",
-     "Practice a one-time boot change and restore normal startup",
-     "Lab • Apply a persistent performance profile"
+     "Assemble and fault-find a 12 V trainer",
+     "From accessory load to a serviceable harness",
+     "Find a hidden connection loss with the lamp operating"
     ]
    },
    {
-    "title": "Local storage, LVM and swap",
+    "title": "Verification — Diagnostic verification",
     "lessons": [
-     "Build and extend a disposable LVM volume",
-     "Activate swap and make it return at startup",
-     "Lab • Add persistent swap capacity"
+     "Verify a repair at the original load"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "auto-powertrain",
+  "file": "math/auto-powertrain.json",
+  "order": 204,
+  "title": "Engine and Drivetrain Service",
+  "description": "Compare four-, six-, eight- and twelve-cylinder engines, bank layouts, induction and injection. Measure an actual teaching engine and verify its assembly. Includes a parts atlas and an assessed modification workshop.",
+  "revision": 2,
+  "subject": "Automotive Mechanics",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 10,
+  "questions": 20,
+  "cards": 14,
+  "drills": 0,
+  "requires": [
+   "auto-shop",
+   "auto-electrical"
+  ],
+  "lessonIds": [
+   "powertrain-1",
+   "cmp-cylinder-count",
+   "cmp-bank-layout",
+   "cmp-induction",
+   "powertrain-2",
+   "case-design",
+   "powertrain-3",
+   "parts-and-modifications",
+   "case-test",
+   "powertrain-4"
+  ],
+  "outline": [
+   {
+    "title": "Theory — Mechanical theory",
+    "lessons": [
+     "Track torque from piston to axle",
+     "Four, six, eight and twelve cylinders at equal displacement",
+     "Inline, V and horizontally opposed engines",
+     "Air, boost and fuel delivery"
     ]
    },
    {
-    "title": "Local and network file systems",
+    "title": "Design — Inspection design",
     "lessons": [
-     "Mount the right filesystem and prove what is serving a path",
-     "Lab • Recover a share on demand"
+     "Specify the measurement before teardown",
+     "Compare cylinder count at the same total displacement"
     ]
    },
    {
-    "title": "Services, scheduled work and time",
+    "title": "Implementation — Bench service",
     "lessons": [
-     "Make a service leave evidence on every boot",
-     "Choose a scheduler and verify its work",
-     "Lab • Restore a startup service"
+     "Disassemble, measure and reassemble a trainer",
+     "Measure the restriction you intend to change",
+     "Separate valve timing from ring and valve sealing"
     ]
    },
    {
-    "title": "IP networking and name resolution",
+    "title": "Verification — Mechanical verification",
     "lessons": [
-     "Trace a request from name to interface to listener",
-     "Lab • Make the file server discoverable"
+     "Check timing and interpret the hand-turn result"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "auto-drives",
+  "file": "math/auto-drives.json",
+  "order": 205,
+  "title": "Transmissions, Clutches and Final Drives",
+  "description": "Trace manual, conventional automatic, automated manual, dual-clutch, pulley CVT and power-split drives. Compare final drives and axle joints, then assemble and measure a gear trainer. Includes a parts atlas and an assessed modification workshop.",
+  "revision": 2,
+  "subject": "Automotive Mechanics",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 12,
+  "questions": 24,
+  "cards": 16,
+  "drills": 0,
+  "requires": [
+   "auto-powertrain"
+  ],
+  "lessonIds": [
+   "drives-1",
+   "cmp-manual-automatic",
+   "cmp-planetary",
+   "cmp-dct-amt",
+   "cmp-cvt-ecvt",
+   "cmp-differentials",
+   "drives-2",
+   "case-design",
+   "drives-3",
+   "parts-and-modifications",
+   "case-test",
+   "drives-4"
+  ],
+  "outline": [
+   {
+    "title": "Theory — Power flow",
+    "lessons": [
+     "Follow a selected ratio",
+     "Manual clutch or torque converter at launch",
+     "Planetary gearsets, valve bodies and shift diagnosis"
     ]
    },
    {
-    "title": "Access controls, firewalls and SELinux",
+    "title": "Design — Gearbox design",
     "lessons": [
-     "Control who can connect and what they can reach",
-     "Diagnose a denial while keeping access controls intact",
-     "Lab • Repair a web document label"
+     "Single-clutch automated manuals and dual-clutch gearboxes",
+     "Belt and chain CVTs versus power-split hybrid drives",
+     "Transaxles, transfer cases, differentials and axle joints",
+     "Choose a serviceable drive ratio",
+     "Predict road speed and torque for two gearboxes"
     ]
    },
    {
-    "title": "Two-machine rehearsals and final practical",
+    "title": "Implementation — Bench assembly",
     "lessons": [
-     "Rehearsal • Hand off a working file service",
-     "Rehearsal • Bring a branch server back into service",
-     "Final • RHCSA practice exam for RHEL 10",
-     "Read your result and plan a targeted retake"
+     "Set up a hand-driven gear pair",
+     "Predict the gearing change before ordering a differential",
+     "Tell a ratio error from clutch or converter slip"
+    ]
+   },
+   {
+    "title": "Verification — Transmission diagnostics",
+    "lessons": [
+     "Separate a ratio error from slip"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "auto-brakes",
+  "file": "math/auto-brakes.json",
+  "order": 206,
+  "title": "Brake, Steering and Suspension Service",
+  "description": "Compare disc and drum brakes, calipers, master cylinders, steering gears and assist systems. Inspect a physical wheel end and document its measured condition. Includes a parts atlas and an assessed modification workshop.",
+  "revision": 2,
+  "subject": "Automotive Mechanics",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 9,
+  "questions": 18,
+  "cards": 13,
+  "drills": 0,
+  "requires": [
+   "auto-shop"
+  ],
+  "lessonIds": [
+   "brakes-1",
+   "cmp-friction-hydraulics",
+   "cmp-steering",
+   "brakes-2",
+   "case-design",
+   "brakes-3",
+   "parts-and-modifications",
+   "case-test",
+   "brakes-4"
+  ],
+  "outline": [
+   {
+    "title": "Theory — Wheel-end theory",
+    "lessons": [
+     "Follow brake force and track a loose wheel",
+     "Disc and drum brakes, master cylinders and brake assist"
+    ]
+   },
+   {
+    "title": "Design — Inspection layout",
+    "lessons": [
+     "Steering gears, column, linkage and assist",
+     "Design a rotor measurement map",
+     "Separate hydraulic force from brake torque"
+    ]
+   },
+   {
+    "title": "Implementation — Wheel-end service",
+    "lessons": [
+     "Inspect a known-clean training corner",
+     "Measure repeatability before changing brake hardware",
+     "Find the source of rotor runout on a bench hub"
+    ]
+   },
+   {
+    "title": "Verification — Return to service",
+    "lessons": [
+     "Verify a correction and record remaining limits"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "auto-climate",
+  "file": "math/auto-climate.json",
+  "order": 207,
+  "title": "Cooling, Cabin HVAC and Refrigerant Practice",
+  "description": "Trace coolant and refrigerant loops, compare pumps, expansion devices and cabin heat sources, then construct and test an air-distribution prototype. Includes a parts atlas and an assessed modification workshop.",
+  "revision": 2,
+  "subject": "Automotive Mechanics",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 9,
+  "questions": 18,
+  "cards": 13,
+  "drills": 0,
+  "requires": [
+   "auto-electrical",
+   "auto-powertrain"
+  ],
+  "lessonIds": [
+   "climate-1",
+   "cmp-engine-cooling",
+   "cmp-hvac-types",
+   "climate-2",
+   "case-design",
+   "climate-3",
+   "parts-and-modifications",
+   "case-test",
+   "climate-4"
+  ],
+  "outline": [
+   {
+    "title": "Theory — Heat transfer",
+    "lessons": [
+     "Follow heat from engine and cabin to outside air",
+     "Coolant flow, radiator airflow and oil or charge coolers"
+    ]
+   },
+   {
+    "title": "Design — Airflow design",
+    "lessons": [
+     "Heater cores, expansion devices, compressors and heat pumps",
+     "Route two ducts and provide service access",
+     "Trace a heat shortfall through coolant and cabin air"
+    ]
+   },
+   {
+    "title": "Implementation — Physical installation",
+    "lessons": [
+     "Build a blower and defrost mock-up",
+     "Separate cooling at idle from cooling at speed",
+     "Use a duct pressure map to distinguish blockage from leakage"
+    ]
+   },
+   {
+    "title": "Verification — Performance checks",
+    "lessons": [
+     "Distinguish an airflow improvement from an A/C repair"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "auto-diagnostics",
+  "file": "math/auto-diagnostics.json",
+  "order": 208,
+  "title": "Engine Performance, Emissions and Hybrid Diagnostics",
+  "description": "Distinguish fuel delivery, ignition and air-metering faults. Map gasoline and diesel emissions controls, diagnose a trainer and verify its restored function. Includes a parts atlas and an assessed modification workshop.",
+  "revision": 2,
+  "subject": "Automotive Mechanics",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 9,
+  "questions": 18,
+  "cards": 13,
+  "drills": 0,
+  "requires": [
+   "auto-electrical",
+   "auto-powertrain"
+  ],
+  "lessonIds": [
+   "diagnostics-1",
+   "cmp-engine-controls",
+   "cmp-aftertreatment",
+   "diagnostics-2",
+   "case-design",
+   "diagnostics-3",
+   "parts-and-modifications",
+   "case-test",
+   "diagnostics-4"
+  ],
+  "outline": [
+   {
+    "title": "Theory — Operating theory",
+    "lessons": [
+     "Read fuel control in context",
+     "Fuel delivery, ignition and air metering"
+    ]
+   },
+   {
+    "title": "Design — Diagnostic design",
+    "lessons": [
+     "Oxygen feedback, catalysts, EGR, EVAP, DPF and SCR",
+     "Design a scan capture that can separate causes",
+     "Distinguish unmetered air from a fuel-delivery shortfall"
+    ]
+   },
+   {
+    "title": "Implementation — Trainer diagnostics",
+    "lessons": [
+     "Introduce and recover a known sensor fault",
+     "Separate an acoustic improvement from an emissions change",
+     "Read a fault timeline before replacing the named sensor"
+    ]
+   },
+   {
+    "title": "Verification — Hybrid and emissions verification",
+    "lessons": [
+     "Separate low-voltage diagnosis from traction work"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "auto-electrified",
+  "file": "math/auto-electrified.json",
+  "order": 209,
+  "title": "Electrified Vehicles, ABS and Driver Assistance",
+  "description": "Compare hybrid and battery-electric power paths, wheel-speed sensors, stability control, restraints and driver assistance. Test a protected sensor fixture and plan model-specific calibration. Includes a parts atlas and an assessed modification workshop.",
+  "revision": 2,
+  "subject": "Automotive Mechanics",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 9,
+  "questions": 18,
+  "cards": 13,
+  "drills": 0,
+  "requires": [
+   "auto-electrical",
+   "auto-brakes",
+   "auto-diagnostics"
+  ],
+  "lessonIds": [
+   "electrified-1",
+   "cmp-hybrid-topologies",
+   "cmp-safety-sensors",
+   "electrified-2",
+   "case-design",
+   "electrified-3",
+   "parts-and-modifications",
+   "case-test",
+   "electrified-4"
+  ],
+  "outline": [
+   {
+    "title": "Theory — Electronic chassis theory",
+    "lessons": [
+     "Read wheel speed and blend brake demands",
+     "Series, parallel, power-split and battery-electric propulsion"
+    ]
+   },
+   {
+    "title": "Design — System design",
+    "lessons": [
+     "Wheel-speed sensors, stability control, restraints and ADAS",
+     "Design a sensor fixture and set an intervention boundary",
+     "Interpret regenerative and friction braking together"
+    ]
+   },
+   {
+    "title": "Implementation — Instrumented implementation",
+    "lessons": [
+     "Build a low-voltage wheel-speed trainer",
+     "Measure efficiency without hiding the operating conditions",
+     "Resolve a wheel-speed mismatch before requesting calibration"
+    ]
+   },
+   {
+    "title": "Verification — Calibration verification",
+    "lessons": [
+     "Identify the calibration and referral decision"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "auto-welding",
+  "file": "math/auto-welding.json",
+  "order": 209.5,
+  "title": "Automotive Welding and Weld Inspection",
+  "description": "Choose a joining process, draw a steel joint, set up a MIG welder and practice on matched coupons. Fabricate a removable shop organizer, measure distortion and destructively test a plug weld before transferring the evidence to chassis design.",
+  "revision": 2,
+  "subject": "Automotive Mechanics",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 10,
+  "questions": 20,
+  "cards": 10,
+  "drills": 0,
+  "requires": [
+   "auto-shop"
+  ],
+  "lessonIds": [
+   "bay",
+   "process",
+   "layout",
+   "setup",
+   "case-design",
+   "stringer",
+   "joints",
+   "case-test",
+   "tray",
+   "inspect"
+  ],
+  "outline": [
+   {
+    "title": "Theory — Hot work and welding processes",
+    "lessons": [
+     "Clear the bay before striking an arc",
+     "Read the material and choose a joining process"
+    ]
+   },
+   {
+    "title": "Design — Joint drawings and setup",
+    "lessons": [
+     "Draw a joint that can be made and inspected",
+     "Set up the wire path and a representative test coupon",
+     "Design a representative test for an offset lap joint"
+    ]
+   },
+   {
+    "title": "Implementation — GMAW bead and joint practice",
+    "lessons": [
+     "Run repeatable beads on bare mild steel",
+     "Make fillet and plug welds that reveal the interface",
+     "Read a fracture surface and trace the process change"
+    ]
+   },
+   {
+    "title": "Verification — Build, inspect and test",
+    "lessons": [
+     "Fixture, tack and weld a removable shop organizer",
+     "Test the weld and hand off the evidence"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "auto-fabrication",
+  "file": "math/auto-fabrication.json",
+  "order": 210,
+  "title": "Chassis Design, Welding and Fabrication",
+  "description": "Compare unibody, ladder-frame and spaceframe structures, choose materials and joints, then fabricate and inspect a structural teaching bay. Includes a parts atlas and an assessed modification workshop.",
+  "revision": 2,
+  "subject": "Automotive Mechanics",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 9,
+  "questions": 18,
+  "cards": 13,
+  "drills": 0,
+  "requires": [
+   "auto-shop",
+   "auto-brakes"
+  ],
+  "lessonIds": [
+   "fabrication-1",
+   "cmp-frame-types",
+   "cmp-joints-materials",
+   "fabrication-2",
+   "case-design",
+   "fabrication-3",
+   "parts-and-modifications",
+   "case-test",
+   "fabrication-4"
+  ],
+  "outline": [
+   {
+    "title": "Theory — Structure theory",
+    "lessons": [
+     "Trace a load through a frame bay",
+     "Body-on-frame, unibody and triangulated spaceframes"
+    ]
+   },
+   {
+    "title": "Design — Fixture design",
+    "lessons": [
+     "Steel, aluminum, composites and their joints",
+     "Dimension from datums and plan inspection access",
+     "Design a fixture that locates without overconstraining"
+    ]
+   },
+   {
+    "title": "Implementation — Fabrication",
+    "lessons": [
+     "Make a jig and a representative welded bay",
+     "Make a drawing someone else can inspect",
+     "Map tack-stage drift and released-frame error"
+    ]
+   },
+   {
+    "title": "Verification — Structural inspection",
+    "lessons": [
+     "Document an as-built bay"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "auto-engine-build",
+  "file": "math/auto-engine-build.json",
+  "order": 211,
+  "title": "Scratch-Built Engines and Precision Machining",
+  "description": "Compare blocks, pistons, rings, bearings, valvetrains and lubrication architectures. Machine and assemble an original bench engine and document its witnessed run. Includes a parts atlas and an assessed modification workshop.",
+  "revision": 2,
+  "subject": "Automotive Mechanics",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 10,
+  "questions": 20,
+  "cards": 14,
+  "drills": 0,
+  "requires": [
+   "auto-powertrain",
+   "auto-fabrication"
+  ],
+  "lessonIds": [
+   "engine-build-1",
+   "cmp-rotating-assembly",
+   "cmp-valvetrain",
+   "cmp-oil-systems",
+   "engine-build-2",
+   "case-design",
+   "engine-build-3",
+   "parts-and-modifications",
+   "case-test",
+   "engine-build-4"
+  ],
+  "outline": [
+   {
+    "title": "Theory — Engine design theory",
+    "lessons": [
+     "Relate swept volume to breathing and heat",
+     "Blocks, bores, pistons, rings, rods and crankshafts",
+     "Cylinder heads, valvetrains and timing drives"
+    ]
+   },
+   {
+    "title": "Design — Machining design",
+    "lessons": [
+     "Oil pumps, filtration and wet versus dry sumps",
+     "Define fits, datums and make-or-buy choices",
+     "Allocate rod-bearing clearance across its tolerances"
+    ]
+   },
+   {
+    "title": "Implementation — Engine manufacture",
+    "lessons": [
+     "Produce and assemble the single-cylinder engine",
+     "Measure the actual compression geometry",
+     "Map taper and out-of-round before choosing a machining operation"
+    ]
+   },
+   {
+    "title": "Verification — Engine testing",
+    "lessons": [
+     "Demonstrate a controlled run and inspect the result"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "auto-suspension-build",
+  "file": "math/auto-suspension-build.json",
+  "order": 212,
+  "title": "Suspension Geometry, Design and Fabrication",
+  "description": "Compare five wheel-guidance layouts, springs, dampers and roll control. Design and fabricate a suspension corner, then measure wheel travel, camber and toe. Includes a parts atlas and an assessed modification workshop.",
+  "revision": 2,
+  "subject": "Automotive Mechanics",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 9,
+  "questions": 18,
+  "cards": 13,
+  "drills": 0,
+  "requires": [
+   "auto-brakes",
+   "auto-fabrication"
+  ],
+  "lessonIds": [
+   "suspension-build-1",
+   "cmp-suspension-families",
+   "cmp-spring-damper",
+   "suspension-build-2",
+   "case-design",
+   "suspension-build-3",
+   "parts-and-modifications",
+   "case-test",
+   "suspension-build-4"
+  ],
+  "outline": [
+   {
+    "title": "Theory — Suspension theory",
+    "lessons": [
+     "Predict wheel motion from link constraints",
+     "Strut, double wishbone, multilink, twist beam and live axle"
+    ]
+   },
+   {
+    "title": "Design — Geometry design",
+    "lessons": [
+     "Springs, dampers, anti-roll bars and compliant joints",
+     "Lay out and review the hard points",
+     "Turn spring position into wheel rate and travel margin"
+    ]
+   },
+   {
+    "title": "Implementation — Fabrication and assembly",
+    "lessons": [
+     "Build an unloaded front corner fixture",
+     "Separate spring rate from installed wheel rate",
+     "Measure bump steer separately from lateral wheel movement"
+    ]
+   },
+   {
+    "title": "Verification — Validation",
+    "lessons": [
+     "Plot the measured curve and evaluate a revision"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "auto-body",
+  "file": "math/auto-body.json",
+  "order": 213,
+  "title": "Bodywork, Occupant Packaging and Refinishing",
+  "description": "Compare panel joints, glazing, closures, lamps and restraint layouts. Form and fit an original panel and validate occupant controls, access and visibility. Includes a parts atlas and an assessed modification workshop.",
+  "revision": 2,
+  "subject": "Automotive Mechanics",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 9,
+  "questions": 18,
+  "cards": 13,
+  "drills": 0,
+  "requires": [
+   "auto-fabrication",
+   "auto-climate"
+  ],
+  "lessonIds": [
+   "body-1",
+   "cmp-closure-glazing",
+   "cmp-lighting-occupants",
+   "body-2",
+   "case-design",
+   "body-3",
+   "parts-and-modifications",
+   "case-test",
+   "body-4"
+  ],
+  "outline": [
+   {
+    "title": "Theory — Occupant packaging",
+    "lessons": [
+     "Lay out the car around the driver",
+     "Doors, closures, glass, weather sealing and visibility"
+    ]
+   },
+   {
+    "title": "Design — Body design",
+    "lessons": [
+     "Lighting optics, seats, restraints and occupant controls",
+     "Turn an exterior shape into a buildable panel",
+     "Budget the closure gap before forming the panel"
+    ]
+   },
+   {
+    "title": "Implementation — Panel manufacture",
+    "lessons": [
+     "Form and fit a removable skin",
+     "Size a removable speaker adapter without fouling the glass",
+     "Trace a water leak without confusing the entry and exit points"
+    ]
+   },
+   {
+    "title": "Verification — Fit and finish inspection",
+    "lessons": [
+     "Check latching, sealing and maintenance"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "auto-capstone",
+  "file": "math/auto-capstone.json",
+  "order": 214,
+  "title": "Capstone: Build and Commission Your Own Car",
+  "description": "Fabricate and assemble your own complete car. Defend component choices, reconcile the actual bill of materials, and demonstrate starting, moving, steering, braking, holding and shutdown. Includes a parts atlas and an assessed modification workshop.",
+  "revision": 2,
+  "subject": "Automotive Mechanics",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 8,
+  "questions": 16,
+  "cards": 12,
+  "drills": 0,
+  "requires": [
+   "auto-diagnostics",
+   "auto-drives",
+   "auto-climate",
+   "auto-engine-build",
+   "auto-suspension-build",
+   "auto-body",
+   "auto-maintenance",
+   "auto-electrified"
+  ],
+  "lessonIds": [
+   "capstone-1",
+   "cmp-as-built",
+   "capstone-2",
+   "case-design",
+   "capstone-3",
+   "parts-and-modifications",
+   "case-test",
+   "capstone-4"
+  ],
+  "outline": [
+   {
+    "title": "Theory — Vehicle requirements",
+    "lessons": [
+     "Write requirements that survive the whole build"
+    ]
+   },
+   {
+    "title": "Design — Vehicle design release",
+    "lessons": [
+     "Defend every major component choice on the car you build",
+     "Coordinate the systems before materials are cut",
+     "Trace one design change across the entire car"
+    ]
+   },
+   {
+    "title": "Implementation — Full-size construction",
+    "lessons": [
+     "Build the complete car and retain the evidence",
+     "Close an as-built discrepancy one position at a time",
+     "Close a failed commissioning check and repeat dependent tests"
+    ]
+   },
+   {
+    "title": "Verification — Commissioning and handoff",
+    "lessons": [
+     "Prove the car can start, move, steer and stop"
     ]
    }
   ]

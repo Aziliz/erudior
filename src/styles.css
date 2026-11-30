@@ -8475,3 +8475,67 @@ em[lang="grc"],
     display: inline !important;
   }
 }
+/* Reading and serial input each keep their own visible, scrollable area. */
+.vm-console-screen { width: 100%; height: calc(var(--vm-terminal-percent, 55) * 1vh); background: #000; }
+.vm-console-grip {
+  height: 24px; display: grid; place-items: center; flex: none;
+  cursor: ns-resize; touch-action: none; user-select: none;
+}
+.vm-console-grip::after {
+  content: ""; width: 3rem; height: 4px; border-radius: 2px; background: var(--ink-3);
+}
+.vm-console-grip:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.vm-console-grip:hover::after, .vm-console-grip:focus-visible::after { background: var(--ink); }
+@media screen {
+  .main:has(> .vm-study) { display: flex; flex-direction: column; }
+  .main:has(> .vm-study) > :not(.vm-study) { flex: none; }
+  .vm-study {
+    flex: 1 0 0%; min-height: min(60vh, 25rem);
+    display: grid; grid-template: "tools" auto "reader" minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .vm-study-tools { grid-area: tools; display: flex; justify-content: flex-end; padding: .45rem 2.5%; border-bottom: 1px solid var(--rule); }
+  .vm-study-reader { grid-area: reader; }
+  .vm-study-reader, .vm-study-machines { min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+  .vm-study-machines { display: none; container-type: size; grid-area: machines; padding: .85rem; border-left: 1px solid var(--rule); background: var(--surface); }
+  .vm-study-open, .vm-study:has(.vm-study-console-slot:not([hidden]) > .vm-console) {
+    grid-template: "tools tools" auto "reader machines" minmax(0, 1fr) / minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  .vm-study-open > .vm-study-machines, .vm-study-machines:has(.vm-study-console-slot:not([hidden]) > .vm-console) { display: block; }
+  .vm-study-machines .vm-console-screen { height: calc(var(--vm-terminal-percent, 55) * 1cqh); }
+  .vm-study-machines .panel { margin: 0; }
+  .vm-study-console-slot:not(:empty) { margin-bottom: .8rem; }
+  .vm-console > .row { justify-content: space-between; }
+  .vm-console > p { margin: .35rem 0; }
+}
+@media screen and (max-width: 900px) {
+  .vm-study-open, .vm-study:has(.vm-study-console-slot:not([hidden]) > .vm-console) {
+    grid-template: "tools" auto "reader" minmax(0, 1fr) "machines" minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .vm-study-machines { padding: .5rem 2.5%; border-left: 0; border-top: 1px solid var(--rule); }
+  .vm-study:has(.vm-study-console-slot:not([hidden]) > .vm-console) {
+    grid-template-rows: auto minmax(0, 1fr) calc(var(--vm-terminal-percent, 55) * 1%);
+  }
+  .vm-study-machines .vm-console { display: flex; flex-direction: column; min-height: 8rem; height: 100cqh; }
+  .vm-study-machines .vm-console-grip { order: -1; }
+  .vm-study-machines .vm-console-screen { flex: 1 0 3rem; min-height: 0; height: auto; }
+}
+
+.command-step { margin: 1rem 0; }
+.command-step .row { align-items: center; gap: .7rem; }
+.command-step pre { margin: .4rem 0 .75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.command-line::before { content: "> "; user-select: none; color: var(--muted); }
+
+.objective-review { max-width: 62rem; }
+.objective-review fieldset { min-width: 0; border: 1px solid var(--field); border-radius: var(--r-sm); padding: 1rem; margin: .75rem 0; }
+.objective-review .row { flex-wrap: wrap; gap: .6rem; }
+.objective-fields label:not(.row) { display: grid; gap: .25rem; margin: .65rem 0; }
+.objective-fields input:not([type=checkbox]), .objective-fields textarea, .objective-fields select { box-sizing: border-box; width: 100%; max-width: 48rem; }
+.objective-fields form { margin-bottom: 1rem; }
+.objective-list { padding-inline-start: 1.3rem; }
+.objective-list li { margin-block: .5rem; }
+.objective-list li span { display: block; overflow-wrap: anywhere; }
+.objective-list button { white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
+
+.review-comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .75rem; }
+.review-comparison > * { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.review-comparison > p, .review-comparison > :last-child { grid-column: 1 / -1; }
