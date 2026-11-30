@@ -5,7 +5,7 @@
  "title": "Chinese HSK 2",
  "description": "The second step in Mandarin Chinese, from HSK 1 to the new HSK 2 (HSK 3.0). Grammar lessons cover comparisons with 比, the complements of result, direction, degree and quantity, 得 and 地, 过 for experiences and 着 for states, 是…的, 因为…所以 and 虽然…但是, 还是 questions, 快要…了, 已经, 就, verb and adjective reduplication and 让. The 200 new words of the level (500 in all) are learned through typed review cards and the 125 new characters (371 in all) through notecards, words and tracing, with pinyin you can turn off and a switch to traditional characters. The last lessons practise reading notices and messages, listening, writing short notes and the exam format. Requires Chinese HSK 1.",
  "author": "Erudior",
- "revision": 1,
+ "revision": 2,
  "modules": [
   {
    "id": "zh2-m1",

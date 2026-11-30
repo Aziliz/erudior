@@ -5,7 +5,7 @@
  "title": "Chinese HSK 4",
  "description": "The fourth step in Mandarin Chinese, from HSK 3 to the new HSK 4 (HSK 3.0), the first of the intermediate levels. Grammar lessons cover 连…都, 即使…也, 尽管…但是, 不管…都, 既然…就, 不是…而是, 一方面…另一方面, 不仅…还, the extended 把 sentence, 叫 and 让 passives, A 不如 B, double negatives, rhetorical 难道…吗, written-style words such as 由, 将, 与 and 此, and numbers with 倍, 来, 左右 and percentages. Topics follow a final university year into first jobs: classes and graduation, the doctor, shopping and renting, job interviews and the office, journeys and hotels, family and feelings, the media, nature and the environment. The 1,000 new words (2,000 in all) are learned through typed review cards and the 441 new characters (1,096 in all) through notecards, words and tracing, with pinyin you can turn off and a switch to traditional characters. Readings grow to about 350 characters, and the last lessons practise the writing and speaking tasks and the exam format. Requires Chinese HSK 3.",
  "author": "Erudior",
- "revision": 1,
+ "revision": 2,
  "modules": [
   {
    "id": "zh4-m1",

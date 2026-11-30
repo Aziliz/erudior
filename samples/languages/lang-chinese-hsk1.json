@@ -5,7 +5,7 @@
  "title": "Chinese HSK 1",
  "description": "Mandarin Chinese from your first sentences to the new HSK 1 (HSK 3.0, in force from July 2026). Grammar lessons cover 是 and 有, questions with 吗, 呢 and question words, numbers, dates and time, measure words, position words, 在 and 正在, the modal verbs 会, 能, 想, 要 and 可以, serial verbs, double objects and 了 for completed actions and change. All 300 words of the level (25 of them from the pinyin course) are learned through typed review cards with tone numbers, and all 246 characters are learned through notecards, inside words and by tracing them stroke by stroke, with pinyin you can turn off and a switch to traditional characters. The last lessons practise reading signs and menus, listening and the exam format. Requires Chinese: Pinyin and Tones.",
  "author": "Erudior",
- "revision": 1,
+ "revision": 2,
  "modules": [
   {
    "id": "zh1-m1",

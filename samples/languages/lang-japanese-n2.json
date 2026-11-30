@@ -5,7 +5,7 @@
  "title": "Japanese N2",
  "description": "The fourth step in Japanese, from N3 to JLPT N2. Grammar lessons cover concession and contrast (ものの, にもかかわらず, とはいえ, 反面), time and occasion (に先立って, に際して, 次第, 上で, 以来, つつ), reasons and grounds (からには, 以上, ばかりに, だけに, に基づいて, に応じて, をめぐって), possibility and judgement (かねない, かねる, ざるを得ない, っこない, に越したことはない, ないことには), scope and emphasis (はもとより, に限らず, を問わず, どころか, ずにはいられない, ものなら, とか), and the written forms of newspapers, columns and essays, with a long reading in every lesson and exam practice at the end. About 2,300 new words build on the 3,700 from the earlier courses for about 6,000 in all, learned through typed vocabulary reviews with pitch accent, conjugation drills and sentence building; 390 new kanji (about 1,040 in all) are learned through notecards, tracing and inside words, with furigana you can turn off. Requires Japanese N3.",
  "author": "Erudior",
- "revision": 1,
+ "revision": 2,
  "changelog": "First release.",
  "modules": [
   {

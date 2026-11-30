@@ -3815,7 +3815,7 @@
   "order": 16,
   "title": "Biology",
   "description": "High school biology for one full credit, written for learners studying on their own: the chemistry of life, cells and membranes, photosynthesis and respiration, cell division, Mendelian and molecular genetics, biotechnology, evolution and population genetics, the diversity of life, human body systems and homeostasis, and ecology, with the math biologists use (probability, Hardy-Weinberg, chi-square, population growth). Optional honors material goes further: 22 honors lessons inside the modules and three honors modules (research and biostatistics; development, stem cells and the genome; behavior, disease and conservation).",
-  "revision": 3,
+  "revision": 4,
   "subject": "Science",
   "level": [
    "High School"
@@ -5230,7 +5230,7 @@
   "order": 104,
   "title": "German C1",
   "description": "The fifth step in German, from B2 to CEFR level C1, the level of the Goethe-Zertifikat C1. Lessons cover modal verbs in every tense and their subjective use about the past, the Konjunktiv II of the past with modal verbs and the passive, the Konjunktiv I in academic and legal reporting, focus and modal particles, advanced nominal style, Funktionsverbgefüge and participial constructions, every alternative to the passive, the word es and other pointing words, text cohesion, idioms, register and advanced word formation, and the texts of law, economics, science, politics and culture. Writing and speaking reach C1: summaries, graph descriptions, the Erörterung, forum posts and half-formal messages, talks and discussions, and mediation, with a look at regional German and literature. About 1,000 new words build on the roughly 3,400 core words of German A1 to B2 for about 4,400 in all, and a reading list suggests books, newspapers and podcasts at this level. Unlocks when German B2 is complete.",
-  "revision": 3,
+  "revision": 4,
   "subject": "Languages",
   "level": [
    "High School",
@@ -5407,7 +5407,7 @@
   "order": 105,
   "title": "German C2",
   "description": "The sixth and last step in German, from C1 to CEFR level C2, the level of the Goethe-Zertifikat C2: Großes Deutsches Sprachdiplom. Lessons cover precise word choice among near-synonyms and their connotations, deliberate shifts of register from Amtsdeutsch to salopp, the Konjunktiv and modality in their subtle uses, verbs with genitive objects, rewriting between nominal and verbal style, complex periods and fine word order, productive word formation and verb prefixes, argument and rhetoric, academic and journalistic writing, idioms, proverbs, collocations, humour, irony and metaphor, and the specialist German of law, medicine, finance, science and administration. Literary German is read across the periods in public-domain texts, with older German, contemporary language change, mediation at C2 and the Goethe C2 exam. About 1,000 new words build on the roughly 4,450 core words of German A1 to C1 for about 5,450 in all, and a reading list suggests books, newspapers and podcasts at this level. Unlocks when German C1 is complete.",
-  "revision": 2,
+  "revision": 3,
   "subject": "Languages",
   "level": [
    "High School",
@@ -7154,7 +7154,7 @@
   "order": 117,
   "title": "French B1",
   "description": "The third step in French, from A2 to CEFR level B1, the level of the DELF B1. Lessons cover telling stories with the passé composé, imparfait and plus-que-parfait, time clauses, the gérondif and the participe présent, the subjonctif présent after necessity, wishes, feelings, doubt and conjunctions such as pour que, avant que and bien que, si-clauses of all three types, the conditionnel passé, the futur antérieur, the relative pronouns dont, ce qui, ce que and lequel, auquel, duquel, the passive, two pronouns together and faire + infinitive, reported speech with tense changes, cause, consequence, concession and opposition, giving and defending an opinion, formal letters and essays, and the DELF B1. About 600 new words build on the 1,302 core words of French A1 and A2 for about 1,900 in all. Conjugation drills add the subjonctif présent and the plus-que-parfait to the A1 and A2 forms, optional honors lessons explore French literature, the history of the language, the French-speaking world and French inventions, and a reading list suggests graded readers and free resources for this level. The standard is the French of France. Unlocks when French A2 is complete.",
-  "revision": 1,
+  "revision": 2,
   "subject": "Languages",
   "level": [
    "High School",
@@ -8386,7 +8386,7 @@
   "order": 124,
   "title": "Japanese N2",
   "description": "The fourth step in Japanese, from N3 to JLPT N2. Grammar lessons cover concession and contrast (ものの, にもかかわらず, とはいえ, 反面), time and occasion (に先立って, に際して, 次第, 上で, 以来, つつ), reasons and grounds (からには, 以上, ばかりに, だけに, に基づいて, に応じて, をめぐって), possibility and judgement (かねない, かねる, ざるを得ない, っこない, に越したことはない, ないことには), scope and emphasis (はもとより, に限らず, を問わず, どころか, ずにはいられない, ものなら, とか), and the written forms of newspapers, columns and essays, with a long reading in every lesson and exam practice at the end. About 2,300 new words build on the 3,700 from the earlier courses for about 6,000 in all, learned through typed vocabulary reviews with pitch accent, conjugation drills and sentence building; 390 new kanji (about 1,040 in all) are learned through notecards, tracing and inside words, with furigana you can turn off. Requires Japanese N3.",
-  "revision": 1,
+  "revision": 2,
   "subject": "Languages",
   "level": [
    "High School",
@@ -8796,7 +8796,7 @@
   "order": 131,
   "title": "Chinese HSK 1",
   "description": "Mandarin Chinese from your first sentences to the new HSK 1 (HSK 3.0, in force from July 2026). Grammar lessons cover 是 and 有, questions with 吗, 呢 and question words, numbers, dates and time, measure words, position words, 在 and 正在, the modal verbs 会, 能, 想, 要 and 可以, serial verbs, double objects and 了 for completed actions and change. All 300 words of the level (25 of them from the pinyin course) are learned through typed review cards with tone numbers, and all 246 characters are learned through notecards, inside words and by tracing them stroke by stroke, with pinyin you can turn off and a switch to traditional characters. The last lessons practise reading signs and menus, listening and the exam format. Requires Chinese: Pinyin and Tones.",
-  "revision": 1,
+  "revision": 2,
   "subject": "Languages",
   "level": [
    "High School",
@@ -8956,7 +8956,7 @@
   "order": 132,
   "title": "Chinese HSK 2",
   "description": "The second step in Mandarin Chinese, from HSK 1 to the new HSK 2 (HSK 3.0). Grammar lessons cover comparisons with 比, the complements of result, direction, degree and quantity, 得 and 地, 过 for experiences and 着 for states, 是…的, 因为…所以 and 虽然…但是, 还是 questions, 快要…了, 已经, 就, verb and adjective reduplication and 让. The 200 new words of the level (500 in all) are learned through typed review cards and the 125 new characters (371 in all) through notecards, words and tracing, with pinyin you can turn off and a switch to traditional characters. The last lessons practise reading notices and messages, listening, writing short notes and the exam format. Requires Chinese HSK 1.",
-  "revision": 1,
+  "revision": 2,
   "subject": "Languages",
   "level": [
    "High School",
@@ -9276,7 +9276,7 @@
   "order": 134,
   "title": "Chinese HSK 4",
   "description": "The fourth step in Mandarin Chinese, from HSK 3 to the new HSK 4 (HSK 3.0), the first of the intermediate levels. Grammar lessons cover 连…都, 即使…也, 尽管…但是, 不管…都, 既然…就, 不是…而是, 一方面…另一方面, 不仅…还, the extended 把 sentence, 叫 and 让 passives, A 不如 B, double negatives, rhetorical 难道…吗, written-style words such as 由, 将, 与 and 此, and numbers with 倍, 来, 左右 and percentages. Topics follow a final university year into first jobs: classes and graduation, the doctor, shopping and renting, job interviews and the office, journeys and hotels, family and feelings, the media, nature and the environment. The 1,000 new words (2,000 in all) are learned through typed review cards and the 441 new characters (1,096 in all) through notecards, words and tracing, with pinyin you can turn off and a switch to traditional characters. Readings grow to about 350 characters, and the last lessons practise the writing and speaking tasks and the exam format. Requires Chinese HSK 3.",
-  "revision": 1,
+  "revision": 2,
   "subject": "Languages",
   "level": [
    "High School",
