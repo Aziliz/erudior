@@ -244,7 +244,9 @@ const LA_CONSONANT_ADJ = ["vetus", "dīves", "pauper", "prīnceps", "particeps",
 /** One-ending adjectives the i-stem rules fit without a second look: -x, -ns, -rs (A&G 117, 121). */
 const LA_ONE_ENDING_ISTEM = /(x|ns|rs)$/;
 /** No comparison (A&G 131). */
-const LA_NO_COMPARISON = ["omnis", "cūnctus", "tōtus", "sōlus", "ūnus", "nūllus", "ūllus", "medius", "mortuus", "aureus", "argenteus", "ferreus", "meus", "tuus", "suus", "noster", "vester"];
+const LA_NO_COMPARISON = ["cēterus", "omnis", "cūnctus", "tōtus", "sōlus", "ūnus", "nūllus", "ūllus", "medius", "mortuus", "aureus", "argenteus", "ferreus", "meus", "tuus", "suus", "noster", "vester"];
+/** Adjectives whose masculine nominative (and so vocative) singular isn't in use: cēterus (L&S; A&G 113 n.). */
+const LA_NO_NOM_SG_M = ["cēterus"];
 /** Irregular comparison (A&G 129). */
 const LA_COMPARISON: Record<string, [string, string, string]> = {
   bonus: ["melior", "melius", "optimus"],
@@ -327,6 +329,8 @@ function laAdj(item: VocabItem): ClassicalWord | string {
     if (term === "meus") set("sg.voc.m", "mī", "meus has the vocative mī (A&G 145)");
     else if (m.endsWith("us")) set("sg.voc.m", stem + "e", `masculine vocative: -us → -e (${stem}e)`);
     else set("sg.voc.m", m, "masculine vocative: the nominative");
+    // cēterus: the dictionary form is a citation form only; cētera, cēterum and the plural are used.
+    if (LA_NO_NOM_SG_M.includes(term)) for (const s of ["sg.nom.m", "sg.voc.m"]) w.cells.delete(s), w.optional.add(s);
     const pm = ["ī", "ōrum", "īs", "ōs", "īs", "ī"];
     const pf = ["ae", "ārum", "īs", "ās", "īs", "ae"];
     const pn = ["a", "ōrum", "īs", "a", "īs", "a"];

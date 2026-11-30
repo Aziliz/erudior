@@ -190,6 +190,14 @@ paradigm("la", la("facilis", "adj3", "facilis, -e"), { superlative: "facillimus,
 assert.match(conjWordProblem("la", la("ūnus", "adj12", "ūnus, -a, -um"))!, /pronominal/);
 assert.match(conjWordProblem("la", la("vetus", "adj3", "vetus, veteris"))!, /consonant-stem/);
 // -quus is a consonant + -us: aequus, antīquus, propinquus compare normally (A&G 124, 128).
+// cēterus: no masculine nominative (or vocative) singular in use and no comparison (L&S; A&G 113).
+const ceterus = la("cēterus", "adj12", "cēterus, -a, -um");
+paradigm("la", ceterus, { "sg.nom": "—, cētera, cēterum", "sg.gen": "cēterī, cēterae, cēterī", "sg.voc": "—, cētera, cēterum", "pl.nom": "cēterī, cēterae, cētera", comparative: "—, —, —" });
+assert.deepEqual(conjMissing("la", ceterus, "adj-nom"), []);
+assert.deepEqual(conjMissing("la", ceterus, "comparative"), []);
+assert(!promptsFor(course("la", [ceterus], ["adj-nom"]), ceterus, "adj-nom").some((p) => p.person === "sg.nom.m"), "no prompt for *cēterus");
+assert.equal(conjWordProblem("la", la("cēterus", "adj12", "cēterus, -a, -um", { "sg.nom.m": "—", "sg.voc": "—, —, —" })), undefined, "the writer's old table still works");
+assert.equal(conjWordProblem("la", word("cēterus", "adj12", "cēterus, -a, -um", undefined, { noForms: ["adj-voc"] })), undefined);
 paradigm("la", la("aequus", "adj12", "aequus, -a, -um"), { comparative: "aequior, aequior, aequius", superlative: "aequissimus, aequissima, aequissimum" });
 paradigm("la", la("antīquus", "adj12", "antīquus, -a, -um"), { comparative: "antīquior, antīquior, antīquius", superlative: "antīquissimus, antīquissima, antīquissimum" });
 paradigm("la", la("propinquus", "adj12", "propinquus, -a, -um"), { comparative: "propinquior, propinquior, propinquius" });
