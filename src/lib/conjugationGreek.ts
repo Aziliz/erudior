@@ -723,6 +723,8 @@ interface GVerb {
   fut?: { ls: L[]; contract: boolean; middle: boolean };
   aor?: { ls: L[]; aug: L[]; second: boolean; middle: boolean; root?: RootVowel; augAlts?: L[][] };
   aorWhy?: string;
+  /** Why the aorists' forms without the augment aren't made (an augment that can't be seen). */
+  unaugWhy?: string;
   /** The aorist voices the refused aorist has (the others don't exist). */
   aorWhyVoices?: ("act" | "mid")[];
   perfAct?: { ls: L[]; alts?: L[][] };
@@ -806,8 +808,8 @@ function gVerbSimplex(cls: string, parts: string[], f: NonNullable<VocabItem["fo
   pres = mark(pres, "present");
   const v: GVerb = { term, deponent, contract, pres, long, short, dash: new Set(), prefix };
   // ὑπ-ισχνέομαι without forms.prefix: ὑπεσχόμην looks like ῡ- + ὑπεσχ- (the augment of ι, υ doesn't
-  // show), which would make *ὑπέσχωμαι. An aorist with no visible augment on a verb that starts like
-  // a compound is refused until forms.prefix (or "—") says.
+  // show), which would make *ὑπέσχωμαι. The aorist outside the indicative (which is dict's own form)
+  // is refused until forms.prefix (or "—") says.
   const looksCompound = !prefix && !isDash(f.prefix) && COMPOUND_LOOK.test(bare(term));
   const compoundWhy = (part: string) => `"${term}" starts like a compound and its aorist ${part} shows no augment at the start: give forms.prefix (the prefix as written in the present, e.g. "ὑπ"), or "prefix": "—" if it isn't a compound`;
   parts.forEach((p, i) => isDash(p) && v.dash.add(i + 1));
@@ -848,10 +850,9 @@ function gVerbSimplex(cls: string, parts: string[], f: NonNullable<VocabItem["fo
     };
     const sh = shape(bare(parts[2]));
     if (!sh) return `the aorist "${parts[2]}" should end in -α, -ον, -άμην, -όμην, or a long vowel + -ν for a root aorist (ἔβην, ἔγνων); -μι aorists need a table`;
-    const { aug, un: un0 } = stems(parts[2]);
-    const un = looksCompound && un0 && bare(un0) === bare(aug) ? null : un0;
-    if (looksCompound && !un) (v.aorWhy = compoundWhy(parts[2])), (v.aorWhyVoices = sh.root ? ["act"] : sh.middle || deponent ? ["mid"] : ["act", "mid"]);
-    else if (!un) (v.aorWhy = `the aorist ${parts[2]} isn't the augmented stem of ${term}: give the aorist forms (and the imperfect)`), (v.aorWhyVoices = sh.root ? ["act"] : sh.middle || deponent ? ["mid"] : ["act", "mid"]);
+    const { aug, un } = stems(parts[2]);
+    if (looksCompound && un && bare(un) === bare(aug)) v.unaugWhy = compoundWhy(parts[2]);
+    if (!un) (v.aorWhy = `the aorist ${parts[2]} isn't the augmented stem of ${term}: give the aorist forms (and the imperfect)`), (v.aorWhyVoices = sh.root ? ["act"] : sh.middle || deponent ? ["mid"] : ["act", "mid"]);
     else {
       // Another augment given with "or" (ἑάλων or ἥλων): the same stem, both accepted in the indicative.
       const augAlts: L[][] = [];
@@ -885,10 +886,9 @@ function gVerbSimplex(cls: string, parts: string[], f: NonNullable<VocabItem["fo
     const p = parse(parts[5]);
     if (!bare(p).endsWith("ην")) return `the aorist passive "${parts[5]}" should end in -ην`;
     const aug = stripAccents(p).slice(0, p.length - 2);
-    const un0 = unaugment(aug, stripAccents(p1), term);
-    const un = looksCompound && un0 && bare(un0) === bare(aug) ? null : un0;
-    if (looksCompound && !un) v.aorPassWhy = compoundWhy(parts[5]);
-    else if (!un) v.aorPassWhy = `the aorist passive ${parts[5]} isn't the augmented stem of ${term}: give its forms`;
+    const un = unaugment(aug, stripAccents(p1), term);
+    if (looksCompound && un && bare(un) === bare(aug)) v.unaugWhy ??= compoundWhy(parts[5]);
+    if (!un) v.aorPassWhy = `the aorist passive ${parts[5]} isn't the augmented stem of ${term}: give its forms`;
     else v.aorPass = { ls: un, aug, second: !bare(un).endsWith("θ") };
   }
   // The imperfect's augment: checked against the aorist's where there is one (ει-verbs are known).
@@ -1136,6 +1136,9 @@ function gVerb(item: VocabItem): ClassicalWord | string {
     }
   } else if (v.aorPassWhy) for (const s of w.slots.filter((x) => /^(aor|fut)-pass/.test(x))) w.missing.set(s, v.aorPassWhy);
   else if (v.dash.has(6)) absent("aor-pass"), absent("fut-pass");
+  if (v.unaugWhy)
+    for (const s of w.slots.filter((x) => /^aor-(act|mid|pass)-(subj|opt|imp|inf|ptc)|^fut-pass/.test(x)))
+      if (w.cells.has(s)) w.cells.delete(s), w.missing.set(s, v.unaugWhy);
   return w;
 }
 
