@@ -634,6 +634,8 @@ function unaugment(part: L[], present: L[], term: string): L[] | null {
 // ἐν- before a vowel. The accent doesn't go back past the augment or the prefix's last syllable.
 
 const NO_ELISION = ["περι", "προ"];
+/** Verbs that start like a compound (the checker asks for forms.prefix). */
+const COMPOUND_LOOK = /^(ἀπο|ἀπ|ἀφ|ἐπι|ἐπ|ἐφ|κατα|κατ|καθ|μετα|μετ|μεθ|παρα|παρ|ἀνα|δια|ὑπο|ὑπ|ὑφ|ἀντι|ἀμφι|περι|προσ|προ|συν|συλ|συμ|συγ|ἐκ|ἐξ|εἰσ|ὑπερ|ἐμ|ἐγ)/;
 /** Elided or aspirated prefixes, as written before a vowel, and their full form before a consonant. */
 const FULL_PREFIX: Record<string, string> = { ἀπ: "ἀπο", ἀφ: "ἀπο", ἐπ: "ἐπι", ἐφ: "ἐπι", κατ: "κατα", καθ: "κατα", μετ: "μετα", μεθ: "μετα", παρ: "παρα", ὑπ: "ὑπο", ὑφ: "ὑπο", ἀντ: "ἀντι", ἀνθ: "ἀντι", ἀμφ: "ἀμφι", δι: "δια", ἀν: "ἀνα", ἐξ: "ἐκ" };
 /** The prefix before a consonant (ὑπ- of ὑπισχνέομαι is ὑπο- in ὑπόσχωμαι). */
@@ -747,7 +749,8 @@ function gVerbData(item: VocabItem): GVerb | string {
   if (parts.length !== 6) return `dict "${item.dict}" needs all six principal parts, with — for a part the verb lacks (it has ${parts.length})`;
   if (parts[0] !== term) return `the term "${item.term}" should be the first principal part in dict ("${parts[0]}")`;
   const f = item.forms ?? {};
-  let prefix = f.prefix ? nfc(f.prefix).replace(/-$/, "") : undefined;
+  // forms.prefix "—": not a compound (silences the checker's "may be a compound" warning).
+  let prefix = f.prefix && !isDash(f.prefix) ? nfc(f.prefix).replace(/-$/, "") : undefined;
   // συν before σ + consonant is συ- (συ-σκευάζω, συ-στρατεύω; Smyth 91): "συσ" there means συ + σ-.
   if (prefix && bare(prefix) === "συσ" && /^συσ[^σαεηιουω]/.test(bare(term))) prefix = "συ";
   let others = dictAlts(item);
@@ -802,6 +805,11 @@ function gVerbSimplex(cls: string, parts: string[], f: NonNullable<VocabItem["fo
   const mark = (ls: L[], name: Stem["name"]) => (long.includes(name) ? markLengths(ls, "L") : short.includes(name) ? markLengths(ls, "S") : ls);
   pres = mark(pres, "present");
   const v: GVerb = { term, deponent, contract, pres, long, short, dash: new Set(), prefix };
+  // ὑπ-ισχνέομαι without forms.prefix: ὑπεσχόμην looks like ῡ- + ὑπεσχ- (the augment of ι, υ doesn't
+  // show), which would make *ὑπέσχωμαι. An aorist with no visible augment on a verb that starts like
+  // a compound is refused until forms.prefix (or "—") says.
+  const looksCompound = !prefix && !isDash(f.prefix) && COMPOUND_LOOK.test(bare(term));
+  const compoundWhy = (part: string) => `"${term}" starts like a compound and its aorist ${part} shows no augment at the start: give forms.prefix (the prefix as written in the present, e.g. "ὑπ"), or "prefix": "—" if it isn't a compound`;
   parts.forEach((p, i) => isDash(p) && v.dash.add(i + 1));
   // Future.
   if (!isDash(parts[1])) {
@@ -840,8 +848,10 @@ function gVerbSimplex(cls: string, parts: string[], f: NonNullable<VocabItem["fo
     };
     const sh = shape(bare(parts[2]));
     if (!sh) return `the aorist "${parts[2]}" should end in -α, -ον, -άμην, -όμην, or a long vowel + -ν for a root aorist (ἔβην, ἔγνων); -μι aorists need a table`;
-    const { aug, un } = stems(parts[2]);
-    if (!un) (v.aorWhy = `the aorist ${parts[2]} isn't the augmented stem of ${term}: give the aorist forms (and the imperfect)`), (v.aorWhyVoices = sh.root ? ["act"] : sh.middle || deponent ? ["mid"] : ["act", "mid"]);
+    const { aug, un: un0 } = stems(parts[2]);
+    const un = looksCompound && un0 && bare(un0) === bare(aug) ? null : un0;
+    if (looksCompound && !un) (v.aorWhy = compoundWhy(parts[2])), (v.aorWhyVoices = sh.root ? ["act"] : sh.middle || deponent ? ["mid"] : ["act", "mid"]);
+    else if (!un) (v.aorWhy = `the aorist ${parts[2]} isn't the augmented stem of ${term}: give the aorist forms (and the imperfect)`), (v.aorWhyVoices = sh.root ? ["act"] : sh.middle || deponent ? ["mid"] : ["act", "mid"]);
     else {
       // Another augment given with "or" (ἑάλων or ἥλων): the same stem, both accepted in the indicative.
       const augAlts: L[][] = [];
@@ -875,8 +885,10 @@ function gVerbSimplex(cls: string, parts: string[], f: NonNullable<VocabItem["fo
     const p = parse(parts[5]);
     if (!bare(p).endsWith("ην")) return `the aorist passive "${parts[5]}" should end in -ην`;
     const aug = stripAccents(p).slice(0, p.length - 2);
-    const un = unaugment(aug, stripAccents(p1), term);
-    if (!un) v.aorPassWhy = `the aorist passive ${parts[5]} isn't the augmented stem of ${term}: give its forms`;
+    const un0 = unaugment(aug, stripAccents(p1), term);
+    const un = looksCompound && un0 && bare(un0) === bare(aug) ? null : un0;
+    if (looksCompound && !un) v.aorPassWhy = compoundWhy(parts[5]);
+    else if (!un) v.aorPassWhy = `the aorist passive ${parts[5]} isn't the augmented stem of ${term}: give its forms`;
     else v.aorPass = { ls: un, aug, second: !bare(un).endsWith("θ") };
   }
   // The imperfect's augment: checked against the aorist's where there is one (ει-verbs are known).
@@ -1235,8 +1247,13 @@ export function grcWordWarnings(item: VocabItem): string[] {
   const out: string[] = [];
   const term = nfc(item.term);
   const cls = item.conj ?? "";
-  if ((cls === "omega" || cls === "contract") && !item.forms?.prefix && /^(ἀπο|ἀπ|ἀφ|ἐπι|ἐπ|ἐφ|κατα|κατ|καθ|μετα|μετ|μεθ|παρα|παρ|ἀνα|δια|ὑπο|ὑπ|ὑφ|ἀντι|ἀμφι|περι|προσ|προ|συν|συλ|συμ|συγ|ἐκ|ἐξ|εἰσ|ὑπερ|ἐμ|ἐγ)/.test(bare(term)))
-    out.push(`"${term}" may be a compound: the augment goes after the prefix (ἀπέλυον). If the aorist shows that, the augmented forms are refused; give them as tables`);
+  // A compound's aorist keeps the prefix's letters in front (ἀπ-έλυσα); an augment at the start
+  // (ἀπατάω, ἠπάτησα; παιδεύω, ἐπαίδευσα) shows the verb isn't one. forms.prefix "—" says so too.
+  const letters = (x: string) => bare(x).normalize("NFD").replace(/\p{M}/gu, "");
+  const augmentedParts = dictParts(item).filter((p, i) => (i === 2 || i === 5) && !isDash(p));
+  const augmentFirst = augmentedParts.some((p) => letters(p).slice(0, 2) !== letters(term).slice(0, 2));
+  if ((cls === "omega" || cls === "contract") && !item.forms?.prefix && !augmentFirst && COMPOUND_LOOK.test(bare(term)))
+    out.push(`"${term}" may be a compound: the augment goes after the prefix (ἀπέλυον). Give forms.prefix (the augmented forms are refused or wrong without it), or "prefix": "—" if it isn't one`);
   if (cls === "decl1" && term === "δεσπότης" && !item.forms?.["sg.voc"] && !item.forms?.sg) out.push(`δεσπότης has the vocative δέσποτα: give forms "sg.voc"`);
   if (cls === "decl2" && term === "ἀδελφός" && !item.forms?.["sg.voc"] && !item.forms?.sg) out.push(`ἀδελφός has the vocative ἄδελφε: give forms "sg.voc"`);
   // πατήρ, μήτηρ, θυγάτηρ, ἀνήρ, γυνή and ναῦς are built in (GRC_NOUN_TABLES).

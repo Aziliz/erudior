@@ -983,6 +983,21 @@ for (const p of ["συσ", "συ"])
     "aor-pass-ind": "συνεσκευάσθην, συνεσκευάσθης, συνεσκευάσθη, συνεσκευάσθημεν, συνεσκευάσθητε, συνεσκευάσθησαν",
   });
 paradigm("grc", gr("συσσῴζω", "omega", "συσσῴζω, συσσώσω, συνέσωσα, συσσέσωκα, —, —", { prefix: "συσ" }), { "aor-act-ind": "συνέσωσα, συνέσωσας, συνέσωσε(ν), συνεσώσαμεν, συνεσώσατε, συνέσωσαν", "aor-act-imp": "σύσσωσον, συσσωσάτω, συσσώσατε, συσσωσάντων" });
+// "May be a compound" warnings: not when the aorist is augmented at the start (ἀπατάω, ἠπάτησα;
+// καθαίρω, ἐκάθηρα), nor with forms.prefix "—" (μεθύω has no aorist to tell).
+const apatao = gr("ἀπατάω", "contract", "ἀπατάω, ἀπατήσω, ἠπάτησα, ἠπάτηκα, ἠπάτημαι, ἠπατήθην");
+assert.deepEqual(conjWordWarnings("grc", apatao), []);
+assert.equal(row("grc", apatao, "aor-act-ind"), "ἠπάτησα, ἠπάτησας, ἠπάτησε(ν), ἠπατήσαμεν, ἠπατήσατε, ἠπάτησαν");
+assert.deepEqual(conjWordWarnings("grc", gr("καθαίρω", "omega", "καθαίρω, καθαρῶ, ἐκάθηρα, κεκάθαρκα, κεκάθαρμαι, ἐκαθάρθην")), []);
+assert.match(conjWordWarnings("grc", gr("μεθύω", "omega", "μεθύω, —, —, —, —, —"))[0], /may be a compound/);
+const methyo = gr("μεθύω", "omega", "μεθύω, —, —, —, —, —", { prefix: "—", long: "present" });
+assert.deepEqual(conjWordWarnings("grc", methyo), []);
+assert.equal(row("grc", methyo, "impf-act-ind"), "ἐμέθυον, ἐμέθυες, ἐμέθυε(ν), ἐμεθύομεν, ἐμεθύετε, ἐμέθυον");
+assert.match(conjWordWarnings("grc", gr("ἀπολύω", "omega", "ἀπολύω, ἀπολύσω, ἀπέλυσα, ἀπολέλυκα, ἀπολέλυμαι, ἀπελύθην"))[0], /forms\.prefix/);
+// Without forms.prefix, ὑπ-εσχόμην shows no augment (ι, υ augment invisibly): refused, not made *ὑπέσχωμαι.
+const hyNoPrefix = gr("ὑπισχνέομαι", "contract", "ὑπισχνέομαι, ὑποσχήσομαι, ὑπεσχόμην, —, ὑπέσχημαι, —");
+assert.match(conjMissing("grc", hyNoPrefix, "aor-mid-subj")[0].why!, /forms\.prefix/);
+assert.deepEqual(conjMissing("grc", hyNoPrefix, "aor-act-ind"), []);
 // Irregular augments: ἔχω → εἶχον (Smyth 431); ἐθέλω → ἤθελον. An aorist in ἐ + consonant from
 // another stem (ἔσχον, ἔφαγον) is the syllabic augment; ἔσχον's optative σχοίην and imperative σχές
 // need a table.

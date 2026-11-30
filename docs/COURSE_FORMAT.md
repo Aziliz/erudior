@@ -968,7 +968,7 @@ Other generation rules:
 - the augment is only in the indicative: the other aorist forms have the prefix on the unaugmented stem (ὑπεσχόμην, but ὑπόσχωμαι, ὑπόσχοιτο, ὑπόσχου, ὑποσχέσθαι, ὑποσχόμενος);
 - a prefix given as written before a vowel is written in full before a consonant: `"ὑπ"` for ὑπισχνέομαι makes ὑποσχήσομαι and ὑπόσχωμαι, `"ἀπ"`/`"ἀφ"`, `"κατ"`/`"καθ"`, `"ἐπ"`, `"μετ"`, `"παρ"`, `"ἀν"`, `"δι"` likewise. Where a part could be read either way (ἀν-άξω or ἀνα-ξω), the vowel the simplex starts with decides.
 
-Without the prefix, a compound's aorist doesn't match its present, so its aorist and imperfect are refused.
+Without the prefix, a compound's aorist doesn't match its present, so its aorist and imperfect are refused; one whose augment can't be seen (ὑπ-εσχόμην beside ὑπ-ισχνέομαι: ι and υ augment to the same letter) is refused too, rather than made wrong. The checker warns about a verb that starts like a compound (ἀπο-, κατα-, ὑπ-…) unless it has `forms.prefix` or its aorist shows the augment at the start (ἀπατάω, ἠπάτησα; καθαίρω, ἐκάθηρα). A verb that only looks like one and has no aorist to show it (μεθύω) takes `"prefix": "—"`, which says it isn't a compound.
 
 **Greek words that need a table:**
 - -μι verbs, οἶδα, ἔρχομαι and other suppletive verbs (`irr`);
