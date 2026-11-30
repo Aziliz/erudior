@@ -3272,7 +3272,7 @@
       ]
     }
   ],
-  "revision": 9,
+  "revision": 10,
   "references": [
     {
       "id": "manual-pair",
@@ -3404,7 +3404,7 @@
       "definition": "A packaged starting filesystem and configuration from which a container can be created."
     }
   ],
-  "changelog": "Adds study cards for applying and distinguishing concepts from the lessons. Clarifies two review questions and adds a typed file-permissions check.",
+  "changelog": "Revision 10: adds a notice that this course is independent of Red Hat and that Red Hat names are its trademarks. Adds study cards for applying and distinguishing concepts from the lessons. Clarifies two review questions and adds a typed file-permissions check.",
   "decks": [
     {
       "id": "rhcsa-rhel10-administration-concepts",
@@ -3460,5 +3460,6 @@
         }
       ]
     }
-  ]
+  ],
+  "disclaimer": "Red Hat®, Red Hat Enterprise Linux®, RHCSA, RHCE®, RHCA®, OpenShift® and Ansible® are trademarks or registered trademarks of Red Hat, Inc. in the United States and other countries. AlmaLinux is a trademark of the AlmaLinux OS Foundation. Erudior is not affiliated with, sponsored by or endorsed by Red Hat. This is independent study material, not official or authorized Red Hat training, and only Red Hat awards Red Hat certifications. Practice uses AlmaLinux, which is compatible with Red Hat Enterprise Linux; check Red Hat's current exam pages for objectives and versions before booking."
 }

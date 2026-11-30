@@ -1,12 +1,12 @@
 {
   "format": "examiner-course",
   "version": 1,
-  "revision": 3,
+  "revision": 4,
   "id": "rhce-cloud-native-applications",
   "title": "RHCE in Cloud-native Applications",
   "description": "Prepare for EX188 and EX288 by building Shiftboard with rootless Podman, deploying it on OpenShift, and proving a release can be promoted, rejected and rolled back. Includes a portable source kit and two independent stage finals.",
   "calculator": "none",
-  "changelog": "The desktop practice terminal is enabled. Each guided page puts its inputs and sample output in one terminal transcript. The course uses the shared AlmaLinux 10.3 kit.",
+  "changelog": "Revision 4: adds a notice that this course is independent of Red Hat and that Red Hat names are its trademarks. The desktop practice terminal is enabled. Each guided page puts its inputs and sample output in one terminal transcript. The course uses the shared AlmaLinux 10.3 kit.",
   "modules": [
     {
       "id": "image",
@@ -3094,5 +3094,6 @@
       "rubric": "cluster-final-rubric"
     }
   ],
-  "practiceEnvironment": "almalinux-10.3"
+  "practiceEnvironment": "almalinux-10.3",
+  "disclaimer": "Red Hat®, Red Hat Enterprise Linux®, RHCSA, RHCE®, RHCA®, OpenShift® and Ansible® are trademarks or registered trademarks of Red Hat, Inc. in the United States and other countries. AlmaLinux is a trademark of the AlmaLinux OS Foundation. Erudior is not affiliated with, sponsored by or endorsed by Red Hat. This is independent study material, not official or authorized Red Hat training, and only Red Hat awards Red Hat certifications. Practice uses AlmaLinux, which is compatible with Red Hat Enterprise Linux; check Red Hat's current exam pages for objectives and versions before booking."
 }

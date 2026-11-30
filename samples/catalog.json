@@ -9756,7 +9756,7 @@
   "order": 135,
   "title": "Zero to RHCSA on RHEL 10",
   "description": "Begin with your first AlmaLinux login and build toward independent RHEL 10 administration. Practice in a live terminal beside each reading, solve shift assignments, and test your work on a two-machine RHCSA practice exam.",
-  "revision": 9,
+  "revision": 10,
   "subject": "Information technology",
   "level": [
    "Professional"
@@ -10011,7 +10011,8 @@
    "rhcsa-rhel10-study",
    "rhcsa-preparation-rhel-10-lessons-and-quizzes",
    "rhcsa-preparation-system-administration-on-rhel-10"
-  ]
+  ],
+  "disclaimer": "Red Hat®, Red Hat Enterprise Linux®, RHCSA, RHCE®, RHCA®, OpenShift® and Ansible® are trademarks or registered trademarks of Red Hat, Inc. in the United States and other countries. AlmaLinux is a trademark of the AlmaLinux OS Foundation. Erudior is not affiliated with, sponsored by or endorsed by Red Hat. This is independent study material, not official or authorized Red Hat training, and only Red Hat awards Red Hat certifications. Practice uses AlmaLinux, which is compatible with Red Hat Enterprise Linux; check Red Hat's current exam pages for objectives and versions before booking."
  },
  {
   "id": "rhce-ansible-alma10",
@@ -10019,7 +10020,7 @@
   "order": 137,
   "title": "RHCE in Ansible on AlmaLinux 10",
   "description": "Prepare for EX294 after RHCSA with two AlmaLinux 10 guests. Build and recover repeatable automation for services, security, storage and scheduled backups. Includes original two-host practicals, graded knowledge checks, spaced-repetition cards and reviewer-scored work orders.",
-  "revision": 4,
+  "revision": 6,
   "subject": "Information technology",
   "level": [
    "Professional"
@@ -10166,7 +10167,8 @@
      "Final practical B: recover the evidence desk"
     ]
    }
-  ]
+  ],
+  "disclaimer": "Red Hat®, Red Hat Enterprise Linux®, RHCSA, RHCE®, RHCA®, OpenShift® and Ansible® are trademarks or registered trademarks of Red Hat, Inc. in the United States and other countries. AlmaLinux is a trademark of the AlmaLinux OS Foundation. Erudior is not affiliated with, sponsored by or endorsed by Red Hat. This is independent study material, not official or authorized Red Hat training, and only Red Hat awards Red Hat certifications. Practice uses AlmaLinux, which is compatible with Red Hat Enterprise Linux; check Red Hat's current exam pages for objectives and versions before booking."
  },
  {
   "id": "rhce-enterprise-linux",
@@ -10174,7 +10176,7 @@
   "order": 138,
   "title": "RHCE Enterprise Linux",
   "description": "Prepare for EX342 after RHCSA. Diagnose and restore AlmaLinux 10 hosts through controlled incidents covering boot, encrypted storage, RPM, networking, applications, PAM and crash evidence. Includes independent practicals and a two-host final.",
-  "revision": 3,
+  "revision": 4,
   "subject": "Information technology",
   "level": [
    "Professional"
@@ -10276,7 +10278,8 @@
      "Restore the east desk and produce a defensible handoff"
     ]
    }
-  ]
+  ],
+  "disclaimer": "Red Hat®, Red Hat Enterprise Linux®, RHCSA, RHCE®, RHCA®, OpenShift® and Ansible® are trademarks or registered trademarks of Red Hat, Inc. in the United States and other countries. AlmaLinux is a trademark of the AlmaLinux OS Foundation. Erudior is not affiliated with, sponsored by or endorsed by Red Hat. This is independent study material, not official or authorized Red Hat training, and only Red Hat awards Red Hat certifications. Practice uses AlmaLinux, which is compatible with Red Hat Enterprise Linux; check Red Hat's current exam pages for objectives and versions before booking."
  },
  {
   "id": "rhce-openshift-administration",
@@ -10284,7 +10287,7 @@
   "order": 139,
   "title": "RHCE in OpenShift: From Project Administration to Cluster Operations",
   "description": "Prepare for EX280 and EX380 on OpenShift 4.22. Build a notice service, hand off a governed project, then restore data, place workloads and trace incidents on a multi-worker practice cluster. Each stage ends with an independent practical.",
-  "revision": 3,
+  "revision": 4,
   "subject": "Information technology",
   "level": [
    "Professional"
@@ -10373,7 +10376,8 @@
      "Stage B practical — recover the archive shift"
     ]
    }
-  ]
+  ],
+  "disclaimer": "Red Hat®, Red Hat Enterprise Linux®, RHCSA, RHCE®, RHCA®, OpenShift® and Ansible® are trademarks or registered trademarks of Red Hat, Inc. in the United States and other countries. AlmaLinux is a trademark of the AlmaLinux OS Foundation. Erudior is not affiliated with, sponsored by or endorsed by Red Hat. This is independent study material, not official or authorized Red Hat training, and only Red Hat awards Red Hat certifications. Practice uses AlmaLinux, which is compatible with Red Hat Enterprise Linux; check Red Hat's current exam pages for objectives and versions before booking."
  },
  {
   "id": "rhce-cloud-native-applications",
@@ -10381,7 +10385,7 @@
   "order": 140,
   "title": "RHCE in Cloud-native Applications",
   "description": "Prepare for EX188 and EX288 by building Shiftboard with rootless Podman, deploying it on OpenShift, and proving a release can be promoted, rejected and rolled back. Includes a portable source kit and two independent stage finals.",
-  "revision": 3,
+  "revision": 4,
   "subject": "Information technology",
   "level": [
    "Professional"
@@ -10470,7 +10474,8 @@
      "Independent practical B — promote a reviewed application"
     ]
    }
-  ]
+  ],
+  "disclaimer": "Red Hat®, Red Hat Enterprise Linux®, RHCSA, RHCE®, RHCA®, OpenShift® and Ansible® are trademarks or registered trademarks of Red Hat, Inc. in the United States and other countries. AlmaLinux is a trademark of the AlmaLinux OS Foundation. Erudior is not affiliated with, sponsored by or endorsed by Red Hat. This is independent study material, not official or authorized Red Hat training, and only Red Hat awards Red Hat certifications. Practice uses AlmaLinux, which is compatible with Red Hat Enterprise Linux; check Red Hat's current exam pages for objectives and versions before booking."
  },
  {
   "id": "auto-shop",
