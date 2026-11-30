@@ -3938,7 +3938,7 @@
      "choices": [
       "a cause in the past",
       "a purpose",
-      "{'a condition': 'if you leave at six'}",
+      "a condition: if you leave at six",
       "a contrast"
      ],
      "answer": [
@@ -4555,7 +4555,7 @@
       "le col",
       "un panorama",
       "nous",
-      "{'nothing': 'it never agrees'}"
+      "nothing: it never agrees"
      ],
      "answer": [
       2

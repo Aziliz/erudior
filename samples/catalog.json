@@ -10225,6 +10225,1180 @@
   ]
  },
  {
+  "id": "lang-latin-1",
+  "file": "languages/lang-latin-1.json",
+  "order": 140,
+  "title": "Latin I",
+  "description": "Classical Latin from the alphabet to reading simple prose, the first of four Latin reading courses. Lessons teach both pronunciations, restored classical and ecclesiastical, with a switch to choose between them; all five noun declensions and their cases; adjectives, numbers and the main pronouns (personal, is, hic, ille, the relative and the interrogative); and every verb of the present system: the present, imperfect and future, active and passive, in all four conjugations, with sum, possum, eō, ferō, volō and nōlō. Every lesson has an original Latin reading, from a Roman family's day on their farm to Aeneas, Romulus, the early heroes of Rome, Ovid's myths and the city itself, and points to the English words that come from its Latin. About 500 words are learned through typed vocabulary reviews with their full dictionary entries, inflection drills practise noun, adjective, pronoun and verb forms, and a reading list points to free texts, readers and dictionaries.",
+  "revision": 1,
+  "subject": "Languages",
+  "level": [
+   "High School",
+   "College"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 24,
+  "honors": 16,
+  "questions": 603,
+  "cards": 388,
+  "drills": 0,
+  "words": 651,
+  "lessonIds": [
+   "la1-sounds",
+   "la1-accent-sum",
+   "la1-present",
+   "la1-first-declension",
+   "la1-second-declension",
+   "la1-neuters-adjectives",
+   "la1-imperfect-future",
+   "la1-prepositions",
+   "la1-third-conjugation",
+   "la1-io-fourth",
+   "la1-third-declension",
+   "la1-possum-volo",
+   "la1-pronouns",
+   "la1-i-stems",
+   "la1-third-adjectives",
+   "la1-numbers-time-place",
+   "la1-fourth-declension",
+   "la1-fifth-declension",
+   "la1-eo-fero",
+   "la1-hic-ille",
+   "la1-present-passive",
+   "la1-passive-tenses",
+   "la1-relative",
+   "la1-review"
+  ],
+  "honorsLessonIds": [
+   "la1-m1-h-latin-in-english",
+   "la1-m1-h-roman-house",
+   "la1-m2-h-roman-names",
+   "la1-m2-h-olympian-gods",
+   "la1-m3-h-trojan-war",
+   "la1-m3-h-latin-after-rome",
+   "la1-m4-h-early-republic",
+   "la1-m4-h-italy-geography",
+   "la1-m5-h-echo-narcissus",
+   "la1-m5-h-food-clothing",
+   "la1-m6-h-walk-through-rome",
+   "la1-m6-h-pompeii",
+   "la1-h-sententiae",
+   "la1-h-inscriptions",
+   "la1-h-church-latin",
+   "la1-h-hannibal"
+  ],
+  "honorsModuleIds": [
+   "la1-h1"
+  ],
+  "outline": [
+   {
+    "title": "Prīma verba (first words and sounds)",
+    "lessons": [
+     "Letters and sounds: the two pronunciations",
+     "Syllables, the accent and the verb \"to be\"",
+     "Verbs: the present tense, infinitive and imperative (1st and 2nd conjugations)",
+     "Nouns and cases: the first declension"
+    ],
+    "honors": [
+     "Honors: Latin in English — roots, prefixes and mottoes",
+     "Honors: The Roman house and household"
+    ]
+   },
+   {
+    "title": "In vīllā (life on a Roman farm)",
+    "lessons": [
+     "The second declension: masculine nouns and the vocative",
+     "Neuter nouns and adjectives of the first and second declensions",
+     "Past and future: the imperfect and future tenses (1st and 2nd conjugations)",
+     "Prepositions and the uses of the ablative"
+    ],
+    "honors": [
+     "Honors: Roman names, epitaphs and the vocative",
+     "Honors: The Olympian gods"
+    ]
+   },
+   {
+    "title": "Ab urbe conditā (the founding of Rome)",
+    "lessons": [
+     "The third conjugation, and stories in the present",
+     "Third -iō and fourth conjugations",
+     "The third declension (consonant stems)",
+     "Possum, volō, nōlō and the complementary infinitive"
+    ],
+    "honors": [
+     "Honors: The Trojan War and the wanderings of Aeneas",
+     "Honors: Latin after Rome — Church, schools and science"
+    ]
+   },
+   {
+    "title": "Rēgēs et hērōēs (kings and heroes)",
+    "lessons": [
+     "Personal and reflexive pronouns; is, ea, id",
+     "Third-declension i-stems",
+     "Adjectives of the third declension, and adverbs",
+     "Numbers, time and place"
+    ],
+    "honors": [
+     "Honors: The Republic begins — consuls, senate and people",
+     "Honors: Italy and Mare Nostrum"
+    ]
+   },
+   {
+    "title": "Fābulae antīquae (myths of gods and mortals)",
+    "lessons": [
+     "The fourth declension",
+     "The fifth declension, and all five together",
+     "Going and carrying: eō, ferō and their compounds",
+     "This and that: hic and ille"
+    ],
+    "honors": [
+     "Honors: Echo and Narcissus — how metamorphosis myths explain the world",
+     "Honors: Dinner, food and clothes"
+    ]
+   },
+   {
+    "title": "Rōma urbs (the city of Rome)",
+    "lessons": [
+     "The passive voice: the present passive",
+     "The imperfect and future passive",
+     "The relative pronoun and questions with quis and quī",
+     "Reading Latin, the National Latin Exam, and review"
+    ],
+    "honors": [
+     "Honors: A walk through ancient Rome",
+     "Honors: Pompeii and Vesuvius"
+    ]
+   },
+   {
+    "title": "Honors: Vōcēs Rōmānae (reading real Latin)",
+    "lessons": [],
+    "honors": [
+     "Sententiae: wisdom in a line",
+     "Inscriptions and graffiti: Latin on stone and walls",
+     "The Latin of the Church and the Middle Ages",
+     "Hannibal ad portās: a capstone story"
+    ],
+    "isHonors": true
+   }
+  ]
+ },
+ {
+  "id": "lang-latin-2",
+  "file": "languages/lang-latin-2.json",
+  "order": 141,
+  "title": "Latin II",
+  "description": "The second of four Latin reading courses, completing the grammar of the first college year. Lessons review both pronunciations, restored classical and ecclesiastical, with a switch to choose between them, and teach the whole perfect system, active and passive; the participles and the ablative absolute; deponent and semi-deponent verbs and fīō; the comparison of adjectives and adverbs, ordinals and larger numbers; all six infinitives and indirect statement; ipse, īdem, iste and the indefinite pronouns; the subjunctive in all four tenses, with commands and wishes, purpose and result clauses, indirect commands and questions, cum clauses and the sequence of tenses; the gerund, the gerundive and the passive periphrastic; and the Roman calendar. Every lesson has a Latin reading, from original stories of the Punic Wars, Marius and Sulla, Pompey, Cicero, Caesar and Augustus to lightly adapted Eutropius, with myths of Theseus, Perseus, Jason and Hercules; the honors lessons read real Latin: Phaedrus' fables, Gellius' Androclus, the Vulgate and Eutropius, Suetonius and the Res Gestae. About 500 new words, bringing Latin I and II to about a thousand, are learned through typed vocabulary reviews with their full dictionary entries, inflection drills add every new verb and adjective form, and a reading list points to free texts, readers and dictionaries.",
+  "revision": 1,
+  "subject": "Languages",
+  "level": [
+   "High School",
+   "College"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 24,
+  "honors": 20,
+  "questions": 633,
+  "cards": 431,
+  "drills": 0,
+  "words": 1339,
+  "carried": 651,
+  "requires": [
+   "lang-latin-1"
+  ],
+  "lessonIds": [
+   "la2-perfect-active",
+   "la2-perfect-stems",
+   "la2-pluperfect",
+   "la2-future-perfect",
+   "la2-perfect-passive",
+   "la2-perfect-participle",
+   "la2-active-participles",
+   "la2-ablative-absolute",
+   "la2-deponents",
+   "la2-special-verbs",
+   "la2-comparison",
+   "la2-comparison-numbers",
+   "la2-infinitives",
+   "la2-indirect-statement",
+   "la2-ipse-idem-iste",
+   "la2-indefinites",
+   "la2-present-subjunctive",
+   "la2-purpose-clauses",
+   "la2-result-indirect-command",
+   "la2-sequence-of-tenses",
+   "la2-indirect-questions",
+   "la2-cum-clauses",
+   "la2-gerund-gerundive",
+   "la2-calendar-review"
+  ],
+  "honorsLessonIds": [
+   "la2-m1-h-pyrrhus",
+   "la2-m1-h-theseus",
+   "la2-m1-h-archimedes",
+   "la2-m2-h-cornelia",
+   "la2-m2-h-soldiers-life",
+   "la2-m2-h-jason-medea",
+   "la2-m3-h-ciceros-letters",
+   "la2-m3-h-perseus",
+   "la2-m3-h-weddings-funerals",
+   "la2-m4-h-caesar-suetonius",
+   "la2-m4-h-hercules",
+   "la2-m5-h-religion",
+   "la2-m5-h-roman-law",
+   "la2-m5-h-ovid",
+   "la2-m6-h-res-gestae",
+   "la2-m6-h-emperors",
+   "la2-h-phaedrus",
+   "la2-h-gellius",
+   "la2-h-vulgate",
+   "la2-h-eutropius"
+  ],
+  "honorsModuleIds": [
+   "la2-h1"
+  ],
+  "outline": [
+   {
+    "title": "Rēs gestae (Rome against Carthage)",
+    "lessons": [
+     "The perfect tense: what happened (1st and 2nd conjugations)",
+     "Perfect stems of the 3rd and 4th conjugations, and irregular perfects",
+     "The pluperfect: what had happened",
+     "The future perfect, and the six active tenses"
+    ],
+    "honors": [
+     "Honors: Pyrrhus and Fabricius",
+     "Honors: Theseus and the Minotaur",
+     "Honors: Archimedes and the siege of Syracuse"
+    ]
+   },
+   {
+    "title": "Mīlitēs Rōmānī (soldiers and civil strife)",
+    "lessons": [
+     "The perfect passive system",
+     "The perfect passive participle",
+     "Present and future active participles",
+     "The ablative absolute, and more uses of the ablative"
+    ],
+    "honors": [
+     "Honors: Cornelia and the women of the Republic",
+     "Honors: A soldier's life and the triumph",
+     "Honors: Jason, Medea and the Golden Fleece"
+    ]
+   },
+   {
+    "title": "Virī illūstrēs (Pompey, Cicero and Crassus)",
+    "lessons": [
+     "Deponent verbs",
+     "Semi-deponents, fīō, and verbs with the dative or ablative",
+     "Comparison of adjectives",
+     "Adverbs compared, other irregular comparisons, and numbers"
+    ],
+    "honors": [
+     "Honors: Cicero's letters",
+     "Honors: Perseus and Andromeda",
+     "Honors: Weddings and funerals"
+    ]
+   },
+   {
+    "title": "Gāius Iūlius Caesar (the rise of Caesar)",
+    "lessons": [
+     "The six infinitives",
+     "Indirect statement",
+     "Ipse, īdem, iste, and the connecting relative",
+     "Indefinite pronouns: someone, a certain, each, anyone"
+    ],
+    "honors": [
+     "Honors: Caesar in Suetonius",
+     "Honors: Hercules and his labors"
+    ]
+   },
+   {
+    "title": "Īdūs Mārtiae (the Ides of March and after)",
+    "lessons": [
+     "The subjunctive mood: the present subjunctive",
+     "The imperfect subjunctive and purpose clauses",
+     "Result clauses and indirect commands",
+     "The perfect and pluperfect subjunctive, and the sequence of tenses"
+    ],
+    "honors": [
+     "Honors: Priests, augurs and the gods of the state",
+     "Honors: Roman law and the courts",
+     "Honors: Ovid's transformations"
+    ]
+   },
+   {
+    "title": "Augustus et prīncipēs (Augustus and the first emperors)",
+    "lessons": [
+     "Indirect questions",
+     "*Cum* clauses; \"although\" and \"even if\"",
+     "The gerund, the gerundive and the passive periphrastic",
+     "The Roman calendar, and reading with the whole grammar"
+    ],
+    "honors": [
+     "Honors: The Res Gestae of Augustus",
+     "Honors: The emperors in Suetonius"
+    ]
+   },
+   {
+    "title": "Honors: Auctōrēs (reading real authors)",
+    "lessons": [],
+    "honors": [
+     "Phaedrus: fables in verse",
+     "Aulus Gellius: Androclus and the lion",
+     "The Vulgate: Genesis and the Gospel of Luke",
+     "Eutropius: Rome's history in brief, a capstone"
+    ],
+    "isHonors": true
+   }
+  ]
+ },
+ {
+  "id": "lang-latin-3",
+  "file": "languages/lang-latin-3.json",
+  "order": 142,
+  "title": "Latin III",
+  "description": "The third of four Latin reading courses, the first to read the Romans in their own words. Lessons review both pronunciations, restored classical and ecclesiastical, with a switch to choose between them, and teach the syntax that authentic prose needs and Latin I and II left for later: conditional sentences of every kind, relative clauses of characteristic and purpose, temporal clauses of anticipation, the supine in -ū, subordinate clauses in indirect statement and implied indirect discourse, quīn and quōminus, clauses of fearing and proviso, causal, concessive and comparative clauses, the future imperative, the potential subjunctive, the historical infinitive, impersonal verbs and the genitive of value, the older and shorter verb forms of Livy and Sallust, and the figures of Roman oratory. Every lesson reads an unadapted passage with notes: Cornelius Nepos' Hannibal, Caesar on Gaul, Britain and the revolt of Ambiorix, Cicero against Catiline and for the poet Archias, the letters of Cicero and of Pliny on the eruption of Vesuvius, Livy and Sallust, Seneca's letters, Cicero on friendship and Suetonius' Titus; the honors lessons add Pullo and Vorenus, the Druids, Verres, Pliny's ghost story and his letters to Trajan, Mucius Scaevola and Cannae, Tacitus' Calgacus, Petronius' feast and werewolf, Einhard's Charlemagne and the Latin of the Renaissance. Passages are macronized in the first two modules and shown as editions print them from the third. About 435 new words, bringing Latin I to III to about 1,470, are learned through typed vocabulary reviews with their full dictionary entries, inflection drills add the future imperative, and a reading list points to free texts, commentaries and dictionaries.",
+  "revision": 1,
+  "subject": "Languages",
+  "level": [
+   "High School",
+   "College"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 24,
+  "honors": 22,
+  "questions": 638,
+  "cards": 268,
+  "drills": 0,
+  "words": 1936,
+  "carried": 1339,
+  "requires": [
+   "lang-latin-2"
+  ],
+  "lessonIds": [
+   "la3-conditions",
+   "la3-contrary-to-fact",
+   "la3-relative-characteristic",
+   "la3-temporal-clauses",
+   "la3-caesar-supine",
+   "la3-oratio-obliqua",
+   "la3-quin-quominus",
+   "la3-indirect-discourse",
+   "la3-figures-of-speech",
+   "la3-fearing-clauses",
+   "la3-proviso-clauses",
+   "la3-causal-clauses",
+   "la3-future-imperative",
+   "la3-implied-indirect",
+   "la3-comparison-clauses",
+   "la3-concessive-clauses",
+   "la3-potential-subjunctive",
+   "la3-historical-infinitive",
+   "la3-impersonal-passive",
+   "la3-archaic-forms",
+   "la3-genitive-value",
+   "la3-correlatives",
+   "la3-impersonal-verbs",
+   "la3-review"
+  ],
+  "honorsLessonIds": [
+   "la3-m1-h-cato",
+   "la3-m1-h-atticus",
+   "la3-m1-h-eutropius",
+   "la3-m2-h-pullo-vorenus",
+   "la3-m2-h-druids",
+   "la3-m2-h-germans",
+   "la3-m3-h-verres",
+   "la3-m3-h-caelio",
+   "la3-m3-h-peroration",
+   "la3-m4-h-escape",
+   "la3-m4-h-ghosts",
+   "la3-m4-h-trajan",
+   "la3-m5-h-mucius",
+   "la3-m5-h-cannae",
+   "la3-m5-h-caesar-cato",
+   "la3-m6-h-baths",
+   "la3-m6-h-calgacus",
+   "la3-m6-h-augustus",
+   "la3-h-cena",
+   "la3-h-werewolf",
+   "la3-h-einhard",
+   "la3-h-utopia"
+  ],
+  "honorsModuleIds": [
+   "la3-h1"
+  ],
+  "outline": [
+   {
+    "title": "Ad fontēs (Nepos: Hannibal)",
+    "lessons": [
+     "Reading real Latin; conditional sentences (simple and future)",
+     "Contrary-to-fact and mixed conditions",
+     "Relative clauses of characteristic and purpose",
+     "Clauses of time: dum, dōnec, quoad, antequam and priusquam"
+    ],
+    "honors": [
+     "Honors: Nepos' life of Cato the Elder",
+     "Honors: Atticus, Cicero's friend",
+     "Honors: sight reading with Eutropius, the Second Punic War"
+    ]
+   },
+   {
+    "title": "Commentāriī (Caesar in Gaul and Britain)",
+    "lessons": [
+     "Caesar's Gaul; the supine",
+     "Ōrātiō oblīqua: subordinate clauses in indirect statement",
+     "Quīn and quōminus; Caesar lands in Britain",
+     "Indirect discourse II: commands, questions and conditions; Ambiorix"
+    ],
+    "honors": [
+     "Honors: Pullo and Vorenus",
+     "Honors: Caesar on the Druids",
+     "Honors: the Germans and the Hercynian forest"
+    ]
+   },
+   {
+    "title": "Ōrātor (Cicero against Catiline and for Archias)",
+    "lessons": [
+     "Cicero's First Catilinarian; figures of speech I",
+     "Clauses of fearing",
+     "Proviso clauses; figures of speech II",
+     "Causal clauses; Cicero defends the poet Archias"
+    ],
+    "honors": [
+     "Honors: Verres and the Roman citizen",
+     "Honors: Appius Claudius speaks (Prō Caeliō)",
+     "Honors: the end of the First Catilinarian"
+    ]
+   },
+   {
+    "title": "Epistulae (the letters of Cicero and Pliny)",
+    "lessons": [
+     "Letters: the future imperative and the epistolary tenses",
+     "Pliny on Vesuvius I: implied indirect discourse",
+     "Pliny on Vesuvius II: clauses of comparison",
+     "Pliny on Vesuvius III: concessive clauses"
+    ],
+    "honors": [
+     "Honors: the escape from Misenum",
+     "Honors: a haunted house in Athens",
+     "Honors: Pliny writes to Trajan"
+    ]
+   },
+   {
+    "title": "Historiae (Livy and Sallust)",
+    "lessons": [
+     "Livy's preface: the potential subjunctive",
+     "Horatius at the bridge: the historical infinitive",
+     "Livy's Hannibal: the impersonal passive",
+     "Sallust's Catiline: older and shorter forms"
+    ],
+    "honors": [
+     "Honors: Mucius Scaevola",
+     "Honors: after Cannae",
+     "Honors: Sallust's Caesar and Cato"
+    ]
+   },
+   {
+    "title": "Philosophia et vītae (Seneca, Cicero and Suetonius)",
+    "lessons": [
+     "Seneca on time: the genitive of value and other genitives",
+     "Seneca on slavery: correlatives",
+     "Cicero on friendship: impersonal verbs of feeling and interest",
+     "Suetonius' Titus; reading Latin prose: review"
+    ],
+    "honors": [
+     "Honors: Seneca lives over a bathhouse",
+     "Honors: Calgacus' speech (Tacitus, Agricola)",
+     "Honors: Augustus up close (Suetonius)"
+    ]
+   },
+   {
+    "title": "Honors: Post Rōmam (Petronius, medieval and Renaissance Latin)",
+    "lessons": [],
+    "honors": [
+     "Petronius: Trimalchio at the baths",
+     "Petronius: the werewolf (Niceros' story)",
+     "Einhard's Charlemagne",
+     "Thomas More's Utopia: gold, chamber pots and ambassadors"
+    ],
+    "isHonors": true
+   }
+  ]
+ },
+ {
+  "id": "lang-latin-4",
+  "file": "languages/lang-latin-4.json",
+  "order": 143,
+  "title": "Latin IV",
+  "description": "The last of four Latin reading courses, the course of Roman poetry. Lessons teach how Latin verse is built and heard: quantity, the dactylic hexameter, elision, caesura and reading meter aloud in both pronunciations, restored classical and ecclesiastical, with a switch to choose between them; then the elegiac couplet, Catullus' hendecasyllables and the Alcaic, Sapphic and Asclepiadean stanzas of Horace. Every lesson reads unadapted verse with notes: Vergil's Eclogues and Georgics; the Aeneid passages of the AP Latin syllabus from Books 1, 2, 4, 6, 7, 11 and 12, from the storm and Queen Dido to Laocoön, Dido's anger, the meeting with Anchises, Camilla and the death of Turnus; Catullus, Ovid's Metamorphoses and Amores, Horace's Odes and Martial's epigrams. Alongside them come the poets' syntax and style: the Greek accusative and Greek case forms, the dative of direction, poetic plurals, older forms such as ollī and the infinitive in -ier, and the figures that AP and National Latin Exam questions name, from synchysis and enjambment to zeugma, hendiadys and the transferred epithet. The honors lessons add Hector's ghost, Creusa, the underworld, the shield of Aeneas, Pyramus and Thisbe, Ovid in exile, Cleopatra and Sulpicia, Lucretius, the hymns and Goliardic songs of the Middle Ages and the epigrams of John Owen. Passages appear as editions print them, without macrons from the second module on, and every scansion exercise and note marks the quantities. About 417 new words, bringing Latin I to IV to about 1,880, are learned through typed vocabulary reviews with their full dictionary entries; inflection drills carry every form of Latin I to III; and a reading list points to free texts, commentaries and dictionaries.",
+  "revision": 1,
+  "subject": "Languages",
+  "level": [
+   "High School",
+   "College"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 24,
+  "honors": 22,
+  "questions": 628,
+  "cards": 286,
+  "drills": 0,
+  "words": 2465,
+  "carried": 1936,
+  "requires": [
+   "lang-latin-3"
+  ],
+  "lessonIds": [
+   "la4-quantity",
+   "la4-hexameter",
+   "la4-elision",
+   "la4-caesura",
+   "la4-epic-proem",
+   "la4-simile",
+   "la4-greek-accusative",
+   "la4-greek-forms",
+   "la4-word-order",
+   "la4-metonymy",
+   "la4-half-lines",
+   "la4-allusion",
+   "la4-ecphrasis",
+   "la4-narrative-tenses",
+   "la4-archaic-forms",
+   "la4-aeneid-ending",
+   "la4-hendecasyllables",
+   "la4-elegiac-couplet",
+   "la4-metamorphoses",
+   "la4-elegy",
+   "la4-alcaic",
+   "la4-sapphic",
+   "la4-asclepiad",
+   "la4-epigram-review"
+  ],
+  "honorsLessonIds": [
+   "la4-m1-h-eclogue",
+   "la4-m1-h-labor",
+   "la4-m1-h-orpheus",
+   "la4-m2-h-lacrimae",
+   "la4-m2-h-hector",
+   "la4-m2-h-creusa",
+   "la4-m3-h-dido",
+   "la4-m3-h-underworld",
+   "la4-m3-h-charon",
+   "la4-m4-h-shield",
+   "la4-m4-h-nisus",
+   "la4-m4-h-camilla",
+   "la4-m5-h-choliambic",
+   "la4-m5-h-pyramus",
+   "la4-m5-h-tristia",
+   "la4-m6-h-cleopatra",
+   "la4-m6-h-bandusia",
+   "la4-m6-h-sulpicia",
+   "la4-h-lucretius",
+   "la4-h-hymns",
+   "la4-h-goliards",
+   "la4-h-neo-latin"
+  ],
+  "honorsModuleIds": [
+   "la4-h1"
+  ],
+  "outline": [
+   {
+    "title": "Numerī (meter: Vergil's Eclogues and Georgics)",
+    "lessons": [
+     "Reading verse; quantity of syllables",
+     "The dactylic hexameter",
+     "Elision and the meeting of vowels",
+     "Caesura, diaeresis and reading the hexameter aloud"
+    ],
+    "honors": [
+     "Honors: the Fourth Eclogue",
+     "Honors: Jupiter and hard work",
+     "Honors: Orpheus' song in the underworld"
+    ]
+   },
+   {
+    "title": "Arma virumque (Aeneid 1 and 2)",
+    "lessons": [
+     "The proem; epic conventions; poetic syntax I",
+     "The storm and Queen Dido: simile and sound",
+     "Laocoön: the Greek accusative; enjambment",
+     "The horse enters Troy: Greek forms and patronymics"
+    ],
+    "honors": [
+     "Honors: sunt lacrimae rērum",
+     "Honors: Hector's ghost",
+     "Honors: Creusa's ghost"
+    ]
+   },
+   {
+    "title": "Dīdō et Inferī (Aeneid 4 and 6)",
+    "lessons": [
+     "Dido in love; Rumor: poetic word order",
+     "Mercury's message and Dido's appeal: metonymy, synecdoche, hendiadys",
+     "Aeneas answers: zeugma, transferred epithet, the half-line",
+     "The underworld: Dido's shade and the parade of Romans; allusion"
+    ],
+    "honors": [
+     "Honors: Dido's last words",
+     "Honors: the entrance to the underworld",
+     "Honors: Charon"
+    ]
+   },
+   {
+    "title": "Bella, horrida bella (Aeneid 7, 11 and 12)",
+    "lessons": [
+     "Latinus, Turnus and Camilla: ecphrasis and catalogue",
+     "Camilla's childhood: tenses in narrative; prolepsis and hysteron proteron",
+     "Diana's vow, Juno's surrender: older forms",
+     "The end of the Aeneid; writing about Vergil"
+    ],
+    "honors": [
+     "Honors: the shield of Aeneas, Actium",
+     "Honors: Nisus and Euryalus",
+     "Honors: Camilla's death"
+    ]
+   },
+   {
+    "title": "Ōdī et amō (Catullus and Ovid)",
+    "lessons": [
+     "Catullus: the hendecasyllable",
+     "Catullus: the elegiac couplet",
+     "Ovid: Apollo and Daphne; polyptoton",
+     "Ovid's Amōrēs 1.1: elegy and the poet's choice"
+    ],
+    "honors": [
+     "Honors: Catullus 8, Miser Catulle",
+     "Honors: Pyramus and Thisbe",
+     "Honors: Ovid tells his life"
+    ]
+   },
+   {
+    "title": "Carpe diem (Horace and Martial)",
+    "lessons": [
+     "Horace: the Alcaic stanza; time and pleasure",
+     "The Sapphic stanza: Horace and Catullus",
+     "Horace's Asclepiads: patronage and carpe diem",
+     "Martial's epigrams; review of the course"
+    ],
+    "honors": [
+     "Honors: Nunc est bibendum, Cleopatra",
+     "Honors: the spring of Bandusia and Persicos odi",
+     "Honors: Sulpicia"
+    ]
+   },
+   {
+    "title": "Honors: Aliae vōcēs (Lucretius, medieval and Neo-Latin verse)",
+    "lessons": [],
+    "honors": [
+     "Lucretius: Epicurus and the sacrifice of Iphigenia",
+     "From quantity to stress: Ambrose and the Diēs īrae",
+     "The Archpoet and the Carmina Burāna",
+     "Neo-Latin: John Owen's epigrams and Gaudeamus igitur; the essay"
+    ],
+    "isHonors": true
+   }
+  ]
+ },
+ {
+  "id": "lang-greek-1",
+  "file": "languages/lang-greek-1.json",
+  "order": 145,
+  "title": "Ancient Greek I",
+  "description": "Classical Attic Greek from your first letter, for reading. Grammar lessons cover the alphabet, breathings and accents, two pronunciations (the restored pronunciation of Athens around 400 BC and the modern Greek reading of ancient texts), the present, imperfect and future of ω-verbs and contract verbs in the active and middle, the imperative and the infinitive, the verb \"to be\", the three declensions, adjectives, the article, personal, reflexive and demonstrative pronouns, and numbers. You read an original story set in a potter's household in classical Athens, fables and myths, and in honors lessons short passages by Homer, Herodotus, Plato and others. About 400 frequent words, each with its full dictionary entry, are learned through typed vocabulary reviews with Greek typing (type a)nh/r for ἀνήρ), inflection drills practise every ending the course teaches, and a reading list points to free dictionaries, texts and recordings.",
+  "revision": 1,
+  "subject": "Languages",
+  "level": [
+   "High School",
+   "College"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 24,
+  "honors": 17,
+  "questions": 564,
+  "cards": 390,
+  "drills": 0,
+  "words": 516,
+  "lessonIds": [
+   "grc1-alphabet",
+   "grc1-vowels-breathings",
+   "grc1-accents",
+   "grc1-first-sentences",
+   "grc1-present-active",
+   "grc1-second-masculine",
+   "grc1-second-neuter",
+   "grc1-prepositions",
+   "grc1-first-feminine",
+   "grc1-first-short-masculine",
+   "grc1-adjectives",
+   "grc1-eimi-infinitive",
+   "grc1-imperative",
+   "grc1-future",
+   "grc1-imperfect",
+   "grc1-contract-verbs",
+   "grc1-middle-present",
+   "grc1-middle-future",
+   "grc1-pronouns",
+   "grc1-demonstratives",
+   "grc1-third-consonant",
+   "grc1-third-nasal-liquid",
+   "grc1-third-vowel-stems",
+   "grc1-questions-numbers"
+  ],
+  "honorsLessonIds": [
+   "grc1-m1-h-evidence",
+   "grc1-m1-h-alphabet-history",
+   "grc1-m1-h-greek-in-english",
+   "grc1-m2-h-school",
+   "grc1-m2-h-olympians",
+   "grc1-m3-h-democracy",
+   "grc1-m3-h-homer-first-lines",
+   "grc1-m4-h-theater",
+   "grc1-m4-h-delphi",
+   "grc1-m5-h-thermopylae",
+   "grc1-m5-h-women",
+   "grc1-m6-h-philosophers",
+   "grc1-m6-h-koine-modern",
+   "grc1-h-aesop",
+   "grc1-h-heroes",
+   "grc1-h-olympia",
+   "grc1-h-scrolls"
+  ],
+  "honorsModuleIds": [
+   "grc1-h1"
+  ],
+  "outline": [
+   {
+    "title": "Γράμματα καὶ φωναί (letters and sounds)",
+    "lessons": [
+     "The Greek alphabet and how to type it",
+     "Vowels, diphthongs and breathings",
+     "Accents, punctuation and elision",
+     "Reading Greek words: transliteration, derivatives and first sentences"
+    ],
+    "honors": [
+     "Honors: How do we know how Greek sounded?",
+     "Honors: From Phoenician signs to the Greek alphabet",
+     "Honors: Greek inside English: science and medicine"
+    ]
+   },
+   {
+    "title": "Ἔργα καὶ λόγοι (verbs and the second declension)",
+    "lessons": [
+     "Verbs: the present active indicative",
+     "The second declension, the article and the cases",
+     "Neuter and feminine nouns of the second declension",
+     "Prepositions and particles"
+    ],
+    "honors": [
+     "Honors: Going to school in Athens",
+     "Honors: The gods of Olympus"
+    ]
+   },
+   {
+    "title": "Ἡ ἀγορά (the first declension and adjectives)",
+    "lessons": [
+     "The first declension: nouns in -η and long -α",
+     "Short -α nouns and masculine nouns of the first declension",
+     "Adjectives, agreement and position",
+     "Εἰμί, the infinitive and \"it is necessary\""
+    ],
+    "honors": [
+     "Honors: Athens' democracy: assembly, council and courts",
+     "Honors: Singing of heroes: the first lines of Homer"
+    ]
+   },
+   {
+    "title": "Νῦν, αὔριον, τότε (commands, the future and the imperfect)",
+    "lessons": [
+     "Commands: the present imperative",
+     "The future tense",
+     "The past: the imperfect and the augment",
+     "Contract verbs in -έω and -άω"
+    ],
+    "honors": [
+     "Honors: The theater of Dionysus",
+     "Honors: Delphi, the oracle and the sayings of the wise"
+    ]
+   },
+   {
+    "title": "Ἐν Πειραιεῖ (the middle voice and pronouns)",
+    "lessons": [
+     "The middle and passive voice: present and imperfect",
+     "The future middle and middle contract verbs",
+     "Personal pronouns, αὐτός and reflexives",
+     "This and that: demonstratives, μέγας and πολύς"
+    ],
+    "honors": [
+     "Honors: Thermopylae and the Persian Wars",
+     "Honors: Women's work and festivals"
+    ]
+   },
+   {
+    "title": "Ἡ πόλις (the third declension)",
+    "lessons": [
+     "The third declension: consonant stems",
+     "Nasal, ντ and liquid stems; πατήρ, ἀνήρ, γυνή",
+     "σ-stems, ι-stems and ευ-stems; πόλις and βασιλεύς",
+     "Who? Someone. Numbers, and review"
+    ],
+    "honors": [
+     "Honors: Philosophers in their own words",
+     "Honors: One language for three thousand years"
+    ]
+   },
+   {
+    "title": "Honors: Μῦθοι καὶ ἀγῶνες (fables, myths and games)",
+    "lessons": [],
+    "honors": [
+     "Aesop's fables",
+     "Heroes and monsters",
+     "A day at the Olympic Games",
+     "How Greek texts reached us"
+    ],
+    "isHonors": true
+   }
+  ]
+ },
+ {
+  "id": "lang-greek-2",
+  "file": "languages/lang-greek-2.json",
+  "order": 146,
+  "title": "Ancient Greek II",
+  "description": "Classical Attic Greek after Ancient Greek I, for reading real texts. Grammar lessons cover participles and the genitive absolute, third-declension adjectives and ο-contract verbs, the rest of the verb system (the aorist, the passive, the perfect and pluperfect), the subjunctive and optative with purpose and fear clauses, wishes and every kind of condition, the -μι verbs and the irregular verbs εἶμι, φημί and οἶδα, relative clauses, indirect statements and questions, comparison and the remaining case uses, still in two pronunciations (the restored pronunciation of Athens around 400 BC and the modern Greek reading of ancient texts). You read the potter's family in the year of the Peace of 421 BC, Aesop's fables, Herodotus' Croesus and Solon, myths as Apollodorus tells them, Lucian's tall tale of a voyage to the moon and Xenophon's march of Cyrus, all in adapted Attic, and in honors lessons short passages by Thucydides, Herodotus, Plato, Sophocles, Euripides, Lysias and the New Testament. About 450 more frequent words, each with its full dictionary entry, join Ancient Greek I's in typed vocabulary reviews with Greek typing (type e)/dwka for ἔδωκα), inflection drills practise every new form, and a reading list points to free dictionaries, grammars, commentaries and texts.",
+  "revision": 1,
+  "subject": "Languages",
+  "level": [
+   "High School",
+   "College"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 24,
+  "honors": 16,
+  "questions": 547,
+  "cards": 361,
+  "drills": 0,
+  "words": 1075,
+  "carried": 516,
+  "requires": [
+   "lang-greek-1"
+  ],
+  "lessonIds": [
+   "grc2-present-participle",
+   "grc2-middle-participle",
+   "grc2-genitive-absolute",
+   "grc2-third-adjectives",
+   "grc2-first-aorist",
+   "grc2-second-aorist",
+   "grc2-aorist-moods",
+   "grc2-root-aorist",
+   "grc2-aorist-passive",
+   "grc2-relative-clauses",
+   "grc2-perfect-active",
+   "grc2-perfect-middle",
+   "grc2-subjunctive",
+   "grc2-optative",
+   "grc2-conditions",
+   "grc2-indefinite-clauses",
+   "grc2-didomi-tithemi",
+   "grc2-histemi-hiemi",
+   "grc2-deiknymi-eimi",
+   "grc2-phemi-oida",
+   "grc2-indirect-statement",
+   "grc2-indirect-questions",
+   "grc2-comparison",
+   "grc2-case-uses"
+  ],
+  "honorsLessonIds": [
+   "grc2-m1-h-thucydides",
+   "grc2-m1-h-symposium",
+   "grc2-m2-h-marathon",
+   "grc2-m2-h-socrates-death",
+   "grc2-m3-h-ionic",
+   "grc2-m3-h-persia",
+   "grc2-m4-h-prayers",
+   "grc2-m4-h-philosopher-kings",
+   "grc2-m5-h-dedications",
+   "grc2-m5-h-socratic-wisdom",
+   "grc2-m6-h-sea",
+   "grc2-m6-h-comparisons",
+   "grc2-h-arion",
+   "grc2-h-lysias",
+   "grc2-h-prodigal-son",
+   "grc2-h-medea"
+  ],
+  "honorsModuleIds": [
+   "grc2-h1"
+  ],
+  "outline": [
+   {
+    "title": "Ἡ εἰρήνη (participles and third-declension adjectives)",
+    "lessons": [
+     "The participle: present active",
+     "Middle and passive participles; what a participle can mean",
+     "The genitive absolute and supplementary participles",
+     "Third-declension adjectives; πᾶς; ο-contract verbs"
+    ],
+    "honors": [
+     "Honors: Thucydides and the peace",
+     "Honors: The symposium"
+    ]
+   },
+   {
+    "title": "Αἰσώπου μῦθοι (the aorist)",
+    "lessons": [
+     "The aorist: first (sigmatic) aorist, active and middle",
+     "The second aorist and irregular aorists",
+     "The aorist outside the indicative: aspect; the future participle",
+     "Root aorists; aorists that mean \"became\""
+    ],
+    "honors": [
+     "Honors: Marathon and the runner",
+     "Honors: The death of Socrates"
+    ]
+   },
+   {
+    "title": "Κροῖσος καὶ Σόλων (the passive, the perfect and relative clauses)",
+    "lessons": [
+     "The aorist and future passive",
+     "Relative clauses: ὅς and ὅσπερ",
+     "The perfect and pluperfect active",
+     "The perfect and pluperfect middle/passive"
+    ],
+    "honors": [
+     "Honors: Herodotus in his own Greek",
+     "Honors: The Persian empire through Greek eyes"
+    ]
+   },
+   {
+    "title": "Θεοὶ καὶ ἥρωες (the subjunctive, the optative and conditions)",
+    "lessons": [
+     "The subjunctive: forms; exhortations, deliberations, prohibitions, purpose",
+     "The optative: wishes, the potential optative, secondary sequence",
+     "Conditions",
+     "General conditions, indefinite clauses and fear clauses"
+    ],
+    "honors": [
+     "Honors: Prayers and curses: the optative of wish",
+     "Honors: Plato's Republic: if philosophers were kings"
+    ]
+   },
+   {
+    "title": "Ἀληθῆ διηγήματα (-μι verbs and irregular verbs)",
+    "lessons": [
+     "-μι verbs: δίδωμι and τίθημι",
+     "ἵστημι and ἵημι",
+     "δείκνυμι, εἶμι, δύναμαι, κεῖμαι",
+     "φημί, οἶδα and the particles of argument"
+    ],
+    "honors": [
+     "Honors: Gifts to the gods: dedications and their inscriptions",
+     "Honors: Socrates and the oracle: \"I don't think I know\""
+    ]
+   },
+   {
+    "title": "Κύρου ἀνάβασις (indirect speech, comparison and case uses)",
+    "lessons": [
+     "Indirect statement: infinitive, ὅτι and ὡς, the oblique optative",
+     "Indirect questions; indirect statement with the participle",
+     "Comparison of adjectives and adverbs",
+     "The remaining case uses, πρίν, numbers to ten thousand; review"
+    ],
+    "honors": [
+     "Honors: Θάλαττα θάλαττα: the retreat of the Ten Thousand",
+     "Honors: Better and worse: Greek sayings that compare"
+    ]
+   },
+   {
+    "title": "Honors: Λόγοι παλαιοί (Greek authors in their own words)",
+    "lessons": [],
+    "honors": [
+     "Arion and the dolphin",
+     "In court: Lysias and the disabled man's pension",
+     "The prodigal son: the Greek of the New Testament",
+     "Medea's nurse: a taste of tragedy"
+    ],
+    "isHonors": true
+   }
+  ]
+ },
+ {
+  "id": "lang-greek-3",
+  "file": "languages/lang-greek-3.json",
+  "order": 147,
+  "title": "Ancient Greek III",
+  "description": "Greek authors in the original after Ancient Greek II, read unadapted from the public-domain editions with notes and running vocabulary: Xenophon's march of the Ten Thousand, Lysias's defense speech On the Murder of Eratosthenes, Plato's Apology and Crito, Herodotus in his own Ionic Greek, and Homer's Odyssey and Iliad in dactylic hexameter, read aloud in both pronunciations (the restored pronunciation of Athens around 400 BC and the modern Greek reading of ancient texts). Grammar lessons cover the syntax a reader of these authors still needs: result and effort clauses, the infinitive and the verbal adjectives in -τέος, every use of ὡς and ἄν, temporal clauses and πρίν, οὐ and μή, the relative and its attraction, the particles, the figures of speech, the remaining case uses, Ionic and Homeric forms, the Attic declension and the dual; honors lessons add Thucydides, Hesiod, Sophocles and Aristophanes, the iambic trimeter, sight reading and how ancient texts reach us. About 300 more frequent words, each with its full dictionary entry, join Ancient Greek I and II's in typed vocabulary reviews with Greek typing (type e)/dwka for ἔδωκα), inflection drills keep every form of the first two courses in practice, and a reading list points to free texts, commentaries, dictionaries and grammars.",
+  "revision": 1,
+  "subject": "Languages",
+  "level": [
+   "High School",
+   "College"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 24,
+  "honors": 16,
+  "questions": 560,
+  "cards": 329,
+  "drills": 0,
+  "words": 1477,
+  "carried": 1075,
+  "requires": [
+   "lang-greek-2"
+  ],
+  "lessonIds": [
+   "grc3-result-clauses",
+   "grc3-effort-clauses",
+   "grc3-infinitive",
+   "grc3-verbal-adjectives",
+   "grc3-uses-of-hos",
+   "grc3-temporal-clauses",
+   "grc3-negatives",
+   "grc3-relative-syntax",
+   "grc3-figures",
+   "grc3-particles",
+   "grc3-uses-of-an",
+   "grc3-impersonals",
+   "grc3-ionic-sounds",
+   "grc3-ionic-forms",
+   "grc3-case-uses",
+   "grc3-indirect-discourse",
+   "grc3-hexameter",
+   "grc3-homeric-nouns",
+   "grc3-homeric-verbs",
+   "grc3-formulas",
+   "grc3-iliad-proem",
+   "grc3-dual",
+   "grc3-homeric-speech",
+   "grc3-review"
+  ],
+  "honorsLessonIds": [
+   "grc3-m1-h-armenia",
+   "grc3-m1-h-heracles",
+   "grc3-m2-h-homicide-law",
+   "grc3-m2-h-thirty",
+   "grc3-m3-h-apology-end",
+   "grc3-m3-h-crito-dawn",
+   "grc3-m4-h-epigrams",
+   "grc3-m4-h-thucydides",
+   "grc3-m5-h-achilles-shade",
+   "grc3-m5-h-nausicaa",
+   "grc3-m6-h-trimeter",
+   "grc3-m6-h-comedy",
+   "grc3-h-textual-criticism",
+   "grc3-h-sight-attic",
+   "grc3-h-sight-homer",
+   "grc3-h-hesiod"
+  ],
+  "honorsModuleIds": [
+   "grc3-h1"
+  ],
+  "outline": [
+   {
+    "title": "Ξενοφῶντος Ἀνάβασις (Xenophon: result, effort, the infinitive)",
+    "lessons": [
+     "Reading Xenophon; result clauses",
+     "Effort clauses; the perfect subjunctive and optative",
+     "The infinitive in full; the articular infinitive",
+     "Verbal adjectives in -τέος and -τός; building words"
+    ],
+    "honors": [
+     "Honors: Underground villages and barley wine",
+     "Honors: The choice of Heracles"
+    ]
+   },
+   {
+    "title": "Λυσίου ὑπὲρ τοῦ Ἐρατοσθένους φόνου (Lysias: ὡς, time, negatives, relatives)",
+    "lessons": [
+     "The uses of ὡς; how a speech is built",
+     "Temporal clauses and πρίν",
+     "οὐ and μή in full",
+     "Relative syntax: attraction and more"
+    ],
+    "honors": [
+     "Honors: Athenian homicide law",
+     "Honors: Lysias and the Thirty"
+    ]
+   },
+   {
+    "title": "Πλάτωνος Ἀπολογία καὶ Κρίτων (Plato: figures, particles, ἄν)",
+    "lessons": [
+     "Socrates' plain speech: figures of speech",
+     "Particles in depth; questions and answers",
+     "ἄν in full; conditions reviewed",
+     "Impersonal verbs and the accusative absolute; the Laws speak"
+    ],
+    "honors": [
+     "Honors: \"Now it is time to go\"",
+     "Honors: Crito at dawn"
+    ]
+   },
+   {
+    "title": "Ἡροδότου ἱστορίαι (Herodotus: Ionic Greek and case uses)",
+    "lessons": [
+     "Herodotus' Ionic: sounds and spellings",
+     "Ionic forms; the Attic declension",
+     "The uses of the cases, completed",
+     "Reported speech in full; Herodotus' speeches"
+    ],
+    "honors": [
+     "Honors: Epitaphs for Thermopylae; the elegiac couplet",
+     "Honors: Thucydides on Athens"
+    ]
+   },
+   {
+    "title": "Ὀδύσσεια (Homer: the Odyssey and the hexameter)",
+    "lessons": [
+     "Dactylic hexameter; Homer's language",
+     "Homeric nouns, adjectives and pronouns",
+     "Homeric verbs",
+     "Formulas, epithets and similes; scansion in detail"
+    ],
+    "honors": [
+     "Honors: Achilles among the dead",
+     "Honors: Odysseus and Nausicaa"
+    ]
+   },
+   {
+    "title": "Ἰλιάς (Homer: the Iliad and the dual)",
+    "lessons": [
+     "The wrath of Achilles: Homeric syntax and particles",
+     "The heralds come for Briseis: the dual",
+     "Hector and his son: speeches and prayers in Homer",
+     "Priam and Achilles: review and reading on"
+    ],
+    "honors": [
+     "Honors: Iambic trimeter: Antigone's unwritten laws",
+     "Honors: Comedy: Strepsiades' debts"
+    ]
+   },
+   {
+    "title": "Honors: Ὁ φιλόλογος (how texts reach us, sight reading, Hesiod)",
+    "lessons": [],
+    "honors": [
+     "How texts reach us",
+     "Sight reading Attic prose",
+     "Sight reading Homer: the Sirens",
+     "Hesiod: the golden race"
+    ],
+    "isHonors": true
+   }
+  ]
+ },
+ {
   "id": "rhcsa-rhel10-administration",
   "file": "rhcsa-10-administration.json",
   "order": 135,

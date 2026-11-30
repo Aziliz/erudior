@@ -9960,7 +9960,7 @@
      "choices": [
       "She wants to know whether he packed the passports as well as the tickets.",
       "She is surprised that he packed the passports.",
-      "{'She is making a rhetorical point': 'there was no need to pack them.'}",
+      "She is making a rhetorical point: there was no need to pack them.",
       "She wants reassurance that he really did pack them, and hopes the answer is yes."
      ],
      "answer": [
@@ -11070,7 +11070,7 @@
      "choices": [
       "Enthusiasm without reservations.",
       "Complete indifference.",
-      "{'Mixed feelings': 'part of her is for it, part against.'}",
+      "Mixed feelings: part of her is for it, part against.",
       "Fear of the city."
      ],
      "answer": [
@@ -13673,7 +13673,7 @@
      "stem": "Read the article.\n\nArm oder armutsgefährdet?\n\nWenn die neuen Zahlen zur Armut veröffentlicht werden, folgt verlässlich ein Streit um ihre Deutung. Nach den Erstergebnissen der Erhebung EU-SILC 2025 galten 16,1 Prozent der Bevölkerung in Deutschland als armutsgefährdet, also rund 13,3 Millionen Menschen. Als armutsgefährdet gilt, wer weniger als 60 Prozent des mittleren Einkommens der Gesamtbevölkerung zur Verfügung hat, wobei das Einkommen nach der Größe des Haushalts gewichtet wird. Für eine alleinlebende Person lag die Schwelle bei 1.446 Euro netto im Monat.\n\nKritiker wenden ein, dieses Maß messe eher Ungleichheit als Not. Stiegen alle Einkommen gleichmäßig um die Hälfte, bliebe die Quote unverändert, obwohl sich viele Menschen deutlich mehr leisten könnten. Umgekehrt könnte die Quote in einer Rezession sinken, wenn die mittleren Einkommen stärker fielen als die niedrigen, was kaum jemand als Fortschritt bezeichnen würde.\n\nBefürworter halten dagegen, dass Armut in einem reichen Land nicht allein heißt, zu hungern. Wer deutlich weniger hat als die meisten, kann oft nicht mithalten: bei Klassenfahrten, beim Vereinsbeitrag, beim Geburtstagsgeschenk für die Freundin der Tochter. Gerade diese Erfahrung des Ausgeschlossenseins sei es, die das relative Maß erfasse.\n\nBeide Seiten haben einen Punkt. Deshalb ergänzen die Statistiker die Quote seit Langem um weitere Indikatoren, etwa um die Frage, ob sich ein Haushalt eine unerwartete größere Ausgabe leisten kann. Erst zusammen ergeben sie ein Bild, das der Wirklichkeit nahekommt.\n\nWhat is the writer's conclusion?",
      "choices": [
       "The at-risk-of-poverty rate is useless and should be abolished.",
-      "{'The critics are right': 'the rate measures only inequality.'}",
+      "The critics are right: the rate measures only inequality.",
       "Both views have a point, so the rate should be read together with other indicators.",
       "Poverty in Germany has been overcome."
      ],
@@ -13689,7 +13689,7 @@
      "stem": "According to the critics in the article, why would the rate stay the same if all incomes rose by half?",
      "choices": [
       "because the threshold is fixed at 1,446 euros",
-      "{'because the measure is relative': 'the threshold rises with the median income'}",
+      "because the measure is relative: the threshold rises with the median income",
       "because rising incomes are not counted in the survey",
       "because higher incomes lead to higher prices"
      ],

@@ -13720,7 +13720,7 @@
      "stem": "Read the notice on a pharmacy door.\n\n{药店|yào diàn}{时间|shí jiān}\n{每|měi}{天|tiān}：8:00—22:00\n1{月|yuè}1{日|rì}：10:00—16:00\n\nYou need medicine at 9 p.m. on 1 January. What happens?",
      "choices": [
       "The pharmacy is open.",
-      "{'The pharmacy is closed': 'on 1 January it closes at 4 p.m.'}",
+      "The pharmacy is closed: on 1 January it closes at 4 p.m.",
       "The pharmacy opens at 9 p.m.",
       "The pharmacy is closed every evening."
      ],
@@ -13950,7 +13950,7 @@
       "text": "地铁站离这儿不远，往前走五分钟就到了。"
      },
      "choices": [
-      "{'a long way': 'take a taxi'}",
+      "a long way: take a taxi",
       "five minutes' walk straight ahead",
       "five minutes to the left",
       "fifteen minutes on foot"
@@ -14892,7 +14892,7 @@
       "after the audio has finished",
       "before the audio starts",
       "only if you didn't understand",
-      "{'never': 'just listen'}"
+      "never: just listen"
      ],
      "answer": [
       1
@@ -15275,7 +15275,7 @@
      "topic": "Story",
      "stem": "Xiaoyue shows Grandpa a top online: \"{您|nín}{看|kàn}，{这|zhè}{件|jiàn}{红色|hóng sè}{的|de}{衣服|yī fu}{很|hěn}{漂亮|piào liang}，{比|bǐ}{那|nà}{件|jiàn}{便宜|pián yi}，{两百|liǎng bǎi}{块|kuài}。\" What does she say about the red top?",
      "choices": [
-      "{\"It's cheaper than the other one\": '200 yuan.'}",
+      "It's cheaper than the other one: 200 yuan.",
       "It's more expensive than the other one.",
       "It's the same price as the other one.",
       "It's 2,000 yuan."

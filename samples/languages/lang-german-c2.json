@@ -2066,7 +2066,7 @@
      "topic": "Romanticism",
      "stem": "In the same review, what does the last sentence, \"Immerhin: Der Automat lohnt den Besuch.\", do?",
      "choices": [
-      "{'It contradicts the review ironically': 'the automaton is the worst exhibit.'}",
+      "It contradicts the review ironically: the automaton is the worst exhibit.",
       "It concedes one positive point after the criticism.",
       "It sums up the reviewer's main thesis.",
       "It corrects a factual mistake made earlier in the review."
@@ -2137,7 +2137,7 @@
       "It is a relative pronoun referring back to \"man\".",
       "It is a question word (\"which ones?\").",
       "It refers to the coins mentioned later.",
-      "{'It is an indefinite pronoun standing for \"Illusionen\"': 'that they are (illusions).'}"
+      "It is an indefinite pronoun standing for \"Illusionen\": that they are (illusions)."
      ],
      "answer": [
       3
@@ -2560,7 +2560,7 @@
      "choices": [
       "as a memoirist's selective formula from the point of view of the prosperous Viennese middle class",
       "as a historical finding that applied equally to all inhabitants of the monarchy",
-      "{'as irony': 'Zweig means that the time was in fact especially insecure'}",
+      "as irony: Zweig means that the time was in fact especially insecure",
       "as a quotation that Zweig took from Goethe"
      ],
      "answer": [

@@ -23180,7 +23180,7 @@
       "Type 1 diabetes, because the beta cells have been destroyed",
       "Too much glucagon and no insulin",
       "Normal glucose regulation",
-      "{'Insulin resistance, as in type 2 diabetes': 'insulin is present but cells respond poorly'}"
+      "Insulin resistance, as in type 2 diabetes: insulin is present but cells respond poorly"
      ],
      "answer": [
       3
@@ -23194,9 +23194,9 @@
      "topic": "Hormone signaling",
      "stem": "A patient makes large volumes of dilute urine. After an injection of desmopressin (synthetic ADH), the urine stays dilute. What is the most likely cause?",
      "choices": [
-      "{'Central diabetes insipidus': 'the pituitary releases too little ADH.'}",
+      "Central diabetes insipidus: the pituitary releases too little ADH.",
       "Type 1 diabetes mellitus",
-      "{'Nephrogenic diabetes insipidus': \"the kidney doesn't respond to ADH.\"}",
+      "Nephrogenic diabetes insipidus: the kidney doesn't respond to ADH.",
       "Drinking too little water"
      ],
      "answer": [

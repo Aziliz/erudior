@@ -15124,7 +15124,7 @@
      "choices": [
       "The cats have gone.",
       "Tingting bought a cat.",
-      "{'Something has changed': 'now there are two cats.'}",
+      "Something has changed: now there are two cats.",
       "It happened a long time ago."
      ],
      "answer": [
