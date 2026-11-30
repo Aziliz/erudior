@@ -466,7 +466,15 @@ function gAdj(item: VocabItem): ClassicalWord | string {
     } else return `dict "${item.dict}" needs the nominatives ("ἀγαθός, -ή, -όν"; two endings: "ἄδικος, -ον")`;
     let stem = hinted(stripAccents(mL).slice(0, mL.length - 2), f.long, f.short);
     if (acc.accent === CIRC) stem = markSyllable(stem, target, "L");
-    if (fem === "α:" && !/[ειρ]$/.test(bare(stem))) return `"${m}": a feminine in -α comes after ε, ι or ρ; otherwise it's -η`;
+    // The letter before the ending, without breathings or accents (οἷος: ι, so οἵα).
+    const last = bare(stem).normalize("NFD").replace(/\p{M}/gu, "").slice(-1);
+    if (fem === "α:" && !/[ειρ]$/.test(last)) return `"${m}": a feminine in -α comes after ε, ι or ρ; otherwise it's -η`;
+    // Forms written in full must be this stem's (τοιοῦτος, τοιαύτη, τοιοῦτο is not: Smyth 333).
+    const plain = (x: string) => bare(x).normalize("NFD").replace(/\p{M}/gu, "");
+    const given: [string | undefined, string][] = parts.length === 3 ? [[parts[1], fem!], [parts[2], "ον"]] : [[parts[1], "ον"]];
+    for (const [x, e] of given)
+      if (x && !x.startsWith("-") && plain(x) !== plain(render(stem)) + plain(render(notation(e))))
+        return `"${x}" isn't ${render(stem)}- + -${render(notation(e))}: an adjective whose stem changes (τοιοῦτος, τοιαύτη, τοιοῦτο) needs a table (conj "adj")`;
     const masc = { sg: ["ος", "ου", "ῳ", "ον", "ε"], pl: ["οι", "ων", "οις", "ους", "οι"] };
     const neut = { sg: ["ον", "ου", "ῳ", "ον", "ον"], pl: ["α", "ων", "οις", "α", "α"] };
     const feminine = fem && { sg: [fem, fem + "ς", fem === "η" ? "ῃ" : "ᾳ", fem + "ν", fem], pl: ["αι", "ων", "αις", "α:ς", "αι"] };

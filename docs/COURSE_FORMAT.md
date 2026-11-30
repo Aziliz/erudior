@@ -923,7 +923,7 @@ A table still overrides single cells (`"pres-act-ind.1sg": "adsum/assum"`). Comp
 | `decl3-i` | ι-stems like πόλις, πόλεως | `πόλις, πόλεως, ἡ` |
 | `decl3-eu` | ευ-stems like βασιλεύς | `βασιλεύς, βασιλέως, ὁ` |
 | `decl3-s` | σ-stem neuters like γένος | `γένος, γένους, τό` |
-| `adj12` | ἀγαθός, -ή, -όν; ἄξιος, -ᾱ, -ον; two endings ἄδικος, -ον; μέγας and πολύς (built in) | `ἀγαθός, -ή, -όν`; `ἄξιος, -α, -ον`; `ἄδικος, -ον` |
+| `adj12` | ἀγαθός, -ή, -όν; ἄξιος, -ᾱ, -ον (also οἷος, οἵα, οἷον); two endings ἄδικος, -ον; μέγας and πολύς (built in). A feminine or neuter written in full must be the same stem (τοιοῦτος, τοιαύτη, τοιοῦτο needs a table) | `ἀγαθός, -ή, -όν`; `ἄξιος, -α, -ον`; `ἄδικος, -ον` |
 | `adj3` | oxytone -ης/-ες (ἀληθής), -ων/-ον (σώφρων) | `ἀληθής, -ές`; `σώφρων, -ον` |
 | `adj` | other adjectives and numerals with genders (πᾶς, ἡδύς): table only | `πᾶς, πᾶσα, πᾶν` |
 | `pron` | the article (built in: `term` ὁ, `dict` `ὁ, ἡ, τό`) and pronouns: tables | `αὐτός, αὐτή, αὐτό` |

@@ -1128,6 +1128,15 @@ paradigm("grc", gr("ἀνήρ", "decl3", "ἀνήρ, ἀνδρός, ὁ"), { sg:
 paradigm("grc", gr("ναῦς", "decl3", "ναῦς, νεώς, ἡ"), { sg: "ναῦς, νεώς, νηΐ, ναῦν, ναῦ", pl: "νῆες, νεῶν, ναυσί(ν), ναῦς, νῆες" });
 paradigm("grc", gr("μέγας", "adj12", "μέγας, μεγάλη, μέγα"), { "sg.nom": "μέγας, μεγάλη, μέγα", "sg.acc": "μέγαν, μεγάλην, μέγα", "pl.gen": "μεγάλων, μεγάλων, μεγάλων" });
 paradigm("grc", gr("πολύς", "adj12", "πολύς, πολλή, πολύ"), { "sg.acc": "πολύν, πολλήν, πολύ", "pl.nom": "πολλοί, πολλαί, πολλά" });
+// οἷος, οἵα, οἷον: -ᾱ after the ι of the diphthong; circumflex on a long penult before a short
+// ultima, acute before a long one (Smyth 163, 287).
+paradigm("grc", gr("οἷος", "adj12", "οἷος, οἵα, οἷον"), {
+  "sg.nom": "οἷος, οἵα, οἷον", "sg.gen": "οἵου, οἵας, οἵου", "sg.dat": "οἵῳ, οἵᾳ, οἵῳ", "sg.acc": "οἷον, οἵαν, οἷον",
+  "pl.nom": "οἷοι, οἷαι, οἷα", "pl.gen": "οἵων, οἵων, οἵων", "pl.dat": "οἵοις, οἵαις, οἵοις", "pl.acc": "οἵους, οἵας, οἷα",
+});
+paradigm("grc", gr("οἷος", "adj12", "οἷος, -α, -ον"), { "sg.nom": "οἷος, οἵα, οἷον" });
+// A stem that changes (τοιοῦτος, τοιαύτη, τοιοῦτο) isn't silently made regular.
+assert.match(conjWordProblem("grc", gr("τοιοῦτος", "adj12", "τοιοῦτος, τοιαύτη, τοιοῦτο(ν)"))!, /needs a table/);
 // Table-only adjectives and gendered pronoun tables.
 assert.match(conjWordProblem("grc", gr("πᾶς", "adj", "πᾶς, πᾶσα, πᾶν"))!, /table/);
 const autos = gr("αὐτός", "pron", "αὐτός, αὐτή, αὐτό", {
