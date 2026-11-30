@@ -40,7 +40,7 @@ export function classicalTextProblems(text: string): string[] {
   const out: string[] = [];
   if (GREEK.test(text) && text !== text.normalize("NFC")) out.push("Greek text isn't NFC (normalize it, e.g. with .normalize('NFC'))");
   // IPA in [brackets] or /slashes/ mixes scripts on purpose ([θeˈos]): leave it out of the word checks.
-  const scan = text.replace(/\[[^\]\n]{1,60}\]/g, (x) => " ".repeat(x.length)).replace(/(^|\s)\/[^/\n]{1,60}\/(?=[\s.,;:)]|$)/g, (x) => " ".repeat(x.length));
+  const scan = text.replace(/\[[^\]\n]{1,200}\]/g, (x) => " ".repeat(x.length)).replace(/(^|\s)\/[^/\n]{1,60}\/(?=[\s.,;:)]|$)/g, (x) => " ".repeat(x.length));
   for (const m of scan.matchAll(WORD)) {
     const w = m[0];
     const greek = GREEK.test(w);
