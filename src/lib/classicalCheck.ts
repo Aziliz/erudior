@@ -29,6 +29,8 @@ function walk(v: unknown, path: string, out: { path: string; text: string }[]) {
     for (const [k, x] of Object.entries(v)) {
       if (SKIP_KEYS.has(k) && typeof x !== "object") continue;
       if (k === "audio" && typeof x === "string") continue;
+      // forms.prefix is a bare compound prefix (προσ-), not a word with a final sigma.
+      if (k === "prefix" && typeof x === "string" && path.endsWith("forms")) continue;
       walk(x, path ? `${path}.${k}` : k, out);
     }
 }
