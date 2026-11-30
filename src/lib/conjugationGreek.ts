@@ -857,7 +857,7 @@ function gVerb(item: VocabItem): ClassicalWord | string {
   const alts = (cellEnd: string) => cellEnd.split("/");
   const absent = (prefix: string) => w.slots.filter((s) => s.startsWith(prefix)).forEach((s) => w.optional.add(s));
   const row = (form: string, stem: L[], ends: string[], persons: readonly string[], rule: string, stemName: string, o: { contract?: boolean; acc?: Acc; min?: number } = {}) =>
-    persons.forEach((p, i) => put(`${form}.${p}`, alts(ends[i]).map((e) => make(stem, e, o.acc ?? "rec", { min: minFor(stem, /^(impf|plpf)|^aor-(act|mid|pass)-ind/.test(form)), ...o })), rule, stemName));
+    persons.forEach((p, i) => put(`${form}.${p}`, alts(ends[i]).map((e) => make(stem, e, o.acc ?? "rec", { min: minFor(stem, /^(impf|plpf|perf|futp)|^aor-(act|mid|pass)-ind/.test(form)), ...o })), rule, stemName));
   const ptc = (form: string, stem: L[], ends: string[], rule: string, stemName: string, o: { contract?: boolean } = {}) => {
     // The masculine is recessive (or fixed); the feminine and neuter keep its syllable (Smyth 425).
     let target = 0;
