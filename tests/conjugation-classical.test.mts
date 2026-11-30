@@ -964,10 +964,58 @@ for (const p of ["συσ", "συ"])
     "aor-pass-ind": "συνεσκευάσθην, συνεσκευάσθης, συνεσκευάσθη, συνεσκευάσθημεν, συνεσκευάσθητε, συνεσκευάσθησαν",
   });
 paradigm("grc", gr("συσσῴζω", "omega", "συσσῴζω, συσσώσω, συνέσωσα, συσσέσωκα, —, —", { prefix: "συσ" }), { "aor-act-ind": "συνέσωσα, συνέσωσας, συνέσωσε(ν), συνεσώσαμεν, συνεσώσατε, συνέσωσαν", "aor-act-imp": "σύσσωσον, συσσωσάτω, συσσώσατε, συσσωσάντων" });
-// Irregular augments: ἔχω → εἶχον (Smyth 431); ἐθέλω → ἤθελον; the aorist ἔσχον needs a table.
+// Irregular augments: ἔχω → εἶχον (Smyth 431); ἐθέλω → ἤθελον. An aorist in ἐ + consonant from
+// another stem (ἔσχον, ἔφαγον) is the syllabic augment; ἔσχον's optative σχοίην and imperative σχές
+// need a table.
 const echo = gr("ἔχω", "omega", "ἔχω, ἕξω, ἔσχον, ἔσχηκα, —, —");
 assert.equal(row("grc", echo, "impf-act-ind"), "εἶχον, εἶχες, εἶχε(ν), εἴχομεν, εἴχετε, εἶχον");
-assert.match(conjMissing("grc", echo, "aor-act-subj")[0].why!, /augmented/);
+paradigm("grc", echo, { "aor-act-ind": "ἔσχον, ἔσχες, ἔσχε(ν), ἔσχομεν, ἔσχετε, ἔσχον", "aor-act-subj": "σχῶ, σχῇς, σχῇ, σχῶμεν, σχῆτε, σχῶσι(ν)", "aor-act-inf": "σχεῖν", "aor-act-ptc": "σχών, σχοῦσα, σχόν" });
+assert.match(conjMissing("grc", echo, "aor-act-opt")[0].why!, /σχοίην/);
+assert.match(conjMissing("grc", echo, "aor-act-imp")[0].why!, /σχές/);
+assert.equal(row("grc", gr("τρέχω", "omega", "τρέχω, δραμοῦμαι, ἔδραμον, δεδράμηκα, —, —", { short: "aorist" }), "aor-act-inf"), "δραμεῖν");
+assert.match(conjMissing("grc", gr("ἕπομαι", "omega", "ἕπομαι, ἕψομαι, ἑσπόμην, —, —, —"), "aor-mid-subj")[0].why!, /augmented/, "ἑσπόμην (σπῶμαι) still needs its table");
+assert.deepEqual(conjMissing("grc", gr("ἕπομαι", "omega", "ἕπομαι, ἕψομαι, ἑσπόμην, —, —, —"), "aor-act-ind"), [], "a deponent's refused aorist has no active");
+// Compound aorists outside the indicative come from the unaugmented stem, with the prefix in full
+// before a consonant: ὑπ-ισχνέομαι, ὑπ-εσχόμην, but ὑπό-σχωμαι, ὑπο-σχέσθαι (forms.prefix "ὑπ").
+const hyischneomai = gr("ὑπισχνέομαι", "contract", "ὑπισχνέομαι, ὑποσχήσομαι, ὑπεσχόμην, —, ὑπέσχημαι, —", { prefix: "ὑπ" });
+paradigm("grc", hyischneomai, {
+  "impf-mp-ind": "ὑπισχνούμην, ὑπισχνοῦ, ὑπισχνεῖτο, ὑπισχνούμεθα, ὑπισχνεῖσθε, ὑπισχνοῦντο",
+  "fut-mid-ind": "ὑποσχήσομαι, ὑποσχήσῃ, ὑποσχήσεται, ὑποσχησόμεθα, ὑποσχήσεσθε, ὑποσχήσονται",
+  "aor-mid-ind": "ὑπεσχόμην, ὑπέσχου, ὑπέσχετο, ὑπεσχόμεθα, ὑπέσχεσθε, ὑπέσχοντο",
+  "aor-mid-subj": "ὑπόσχωμαι, ὑπόσχῃ, ὑπόσχηται, ὑποσχώμεθα, ὑπόσχησθε, ὑπόσχωνται",
+  "aor-mid-opt": "ὑποσχοίμην, ὑπόσχοιο, ὑπόσχοιτο, ὑποσχοίμεθα, ὑπόσχοισθε, ὑπόσχοιντο",
+  "aor-mid-imp": "ὑπόσχου, ὑποσχέσθω, ὑπόσχεσθε, ὑποσχέσθων",
+  "aor-mid-inf": "ὑποσχέσθαι",
+  "aor-mid-ptc": "ὑποσχόμενος, ὑποσχομένη, ὑποσχόμενον",
+  "perf-mp-ind": "ὑπέσχημαι, ὑπέσχησαι, ὑπέσχηται, ὑπεσχήμεθα, ὑπέσχησθε, ὑπέσχηνται",
+});
+assert.deepEqual(conjMissing("grc", hyischneomai, "aor-act-ind"), [], "ὑπεσχόμην: no active");
+paradigm("grc", gr("παρέχω", "omega", "παρέχω, παρέξω, παρέσχον, παρέσχηκα, —, —", { prefix: "παρα" }), {
+  "aor-act-ind": "παρέσχον, παρέσχες, παρέσχε(ν), παρέσχομεν, παρέσχετε, παρέσχον",
+  "aor-act-subj": "παράσχω, παράσχῃς, παράσχῃ, παράσχωμεν, παράσχητε, παράσχωσι(ν)",
+  "aor-act-inf": "παρασχεῖν",
+  "aor-act-ptc": "παρασχών, παρασχοῦσα, παρασχόν",
+  "aor-mid-imp": "παράσχου, παρασχέσθω, παράσχεσθε, παρασχέσθων",
+});
+// The elided prefix as written stays where the simplex starts with that vowel (ἀν-άγω, ἀν-ήγαγον).
+const anago = gr("ἀνάγω", "omega", "ἀνάγω, ἀνάξω, ἀνήγαγον, ἀνῆχα, ἀνῆγμαι, ἀνήχθην", { prefix: "ἀν", short: "present future aorist" });
+paradigm("grc", anago, { "pres-act-imp": "ἄναγε, ἀναγέτω, ἀνάγετε, ἀναγόντων", "impf-act-ind": "ἀνῆγον, ἀνῆγες, ἀνῆγε(ν), ἀνήγομεν, ἀνήγετε, ἀνῆγον", "fut-act-inf": "ἀνάξειν" });
+// Other compounds' non-indicative aorists: ἀφικνέομαι (ἀφικόμην, ἀφίκωμαι, ἀφικέσθαι), ἀποθνῄσκω.
+paradigm("grc", gr("ἀφικνέομαι", "contract", "ἀφικνέομαι, ἀφίξομαι, ἀφικόμην, —, ἀφῖγμαι, —", { prefix: "ἀπο", short: "aorist" }), {
+  "aor-mid-ind": "ἀφικόμην, ἀφίκου, ἀφίκετο, ἀφικόμεθα, ἀφίκεσθε, ἀφίκοντο",
+  "aor-mid-subj": "ἀφίκωμαι, ἀφίκῃ, ἀφίκηται, ἀφικώμεθα, ἀφίκησθε, ἀφίκωνται",
+  "aor-mid-imp": "ἀφικοῦ, ἀφικέσθω, ἀφίκεσθε, ἀφικέσθων",
+  "aor-mid-inf": "ἀφικέσθαι",
+  "aor-mid-ptc": "ἀφικόμενος, ἀφικομένη, ἀφικόμενον",
+});
+paradigm("grc", gr("ἀποθνῄσκω", "omega", "ἀποθνῄσκω, ἀποθανοῦμαι, ἀπέθανον, —, —, —", { prefix: "ἀπο", short: "aorist" }), {
+  "aor-act-ind": "ἀπέθανον, ἀπέθανες, ἀπέθανε(ν), ἀπεθάνομεν, ἀπεθάνετε, ἀπέθανον",
+  "aor-act-subj": "ἀποθάνω, ἀποθάνῃς, ἀποθάνῃ, ἀποθάνωμεν, ἀποθάνητε, ἀποθάνωσι(ν)",
+  "aor-act-opt": "ἀποθάνοιμι, ἀποθάνοις, ἀποθάνοι, ἀποθάνοιμεν, ἀποθάνοιτε, ἀποθάνοιεν",
+  "aor-act-imp": "ἀπόθανε, ἀποθανέτω, ἀποθάνετε, ἀποθανόντων",
+  "aor-act-inf": "ἀποθανεῖν",
+  "aor-act-ptc": "ἀποθανών, ἀποθανοῦσα, ἀποθανόν",
+});
 assert.equal(row("grc", gr("παρέχω", "omega", "παρέχω, παρέξω, παρέσχον, παρέσχηκα, —, —", { prefix: "παρα" }), "impf-act-ind"), "παρεῖχον, παρεῖχες, παρεῖχε(ν), παρείχομεν, παρείχετε, παρεῖχον");
 assert.equal(row("grc", gr("ἐθέλω", "omega", "ἐθέλω, ἐθελήσω, ἠθέλησα, ἠθέληκα, —, —"), "impf-act-ind"), "ἤθελον, ἤθελες, ἤθελε(ν), ἠθέλομεν, ἠθέλετε, ἤθελον");
 // Root aorists under omega/contract (Smyth 682–687): long vowel in the indicative, imperative

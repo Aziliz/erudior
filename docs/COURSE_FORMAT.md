@@ -964,13 +964,15 @@ Other generation rules:
 - a final vowel elides before a vowel, except in περί and πρό;
 - before a rough breathing the consonant aspirates (ἀφ-, καθ-, ἐφ-);
 - ἐκ becomes ἐξ before a vowel; the assimilated forms of ἐν and σύν go back to ἐν-/συν- before the augment or a vowel: `"ἐγ"` (before κ, γ, χ, ξ: ἐγκαλύπτω, ἐνεκάλυψα), `"ἐμ"` (ἐμβάλλω, ἐνέβαλον), `"ἐλ"`, `"ἐρ"`, `"συγ"` (συγγιγνώσκω, συνέγνων), `"συμ"`, `"συλ"`, `"συρ"`, `"συσ"` (συσσῴζω, συνέσωσα). Before σ + consonant σύν is συ- (συσκευάζω, συνεσκεύασα): `"συ"` or `"συσ"` both work;
-- the accent goes no further back than the augment, or than the prefix's last syllable (πρόσβαλλε, ἀπόλυε).
+- the accent goes no further back than the augment, or than the prefix's last syllable (πρόσβαλλε, ἀπόλυε);
+- the augment is only in the indicative: the other aorist forms have the prefix on the unaugmented stem (ὑπεσχόμην, but ὑπόσχωμαι, ὑπόσχοιτο, ὑπόσχου, ὑποσχέσθαι, ὑποσχόμενος);
+- a prefix given as written before a vowel is written in full before a consonant: `"ὑπ"` for ὑπισχνέομαι makes ὑποσχήσομαι and ὑπόσχωμαι, `"ἀπ"`/`"ἀφ"`, `"κατ"`/`"καθ"`, `"ἐπ"`, `"μετ"`, `"παρ"`, `"ἀν"`, `"δι"` likewise. Where a part could be read either way (ἀν-άξω or ἀνα-ξω), the vowel the simplex starts with decides.
 
 Without the prefix, a compound's aorist doesn't match its present, so its aorist and imperfect are refused.
 
 **Greek words that need a table:**
 - -μι verbs, οἶδα, ἔρχομαι and other suppletive verbs (`irr`);
-- a principal part whose augment isn't regular from the present, such as εἶπον (λέγω) or ἔσχον (ἔχω): the aorist forms, and the imperfect except for the εἰ- verbs;
+- a principal part whose augment isn't regular from the present, such as εἶπον (λέγω), ἤνεγκα (φέρω) or ἑσπόμην (ἕπομαι): the aorist forms, and the imperfect except for the εἰ- verbs. An aorist in ἐ + consonant is always the syllabic augment, so one from another stem is generated (ἔσχον, ἔφαγον, ἔδραμον, ὑπεσχόμην); only ἔσχον's active optative σχοίην and imperative σχές (παράσχοιμι, παράσχες) need a table, and its compounds' middle imperative is recessive (παράσχου, ὑπόσχου);
 - perfect middles of consonant stems (λέλειμμαι, γέγραμμαι);
 - contracted 2nd declension nouns (νοῦς);
 - 3rd declension vowel stems other than πόλις and βασιλεύς (ἰχθύς, βοῦς), and masculine σ-stems (Σωκράτης);
