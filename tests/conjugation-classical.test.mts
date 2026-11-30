@@ -64,6 +64,17 @@ paradigm("la", filius, {
   pl: "fīliī, fīliōrum, fīliīs, fīliōs, fīliīs, fīliī",
 });
 assert.deepEqual(cell("la", filius, "sg.gen")!.forms, ["fīliī", "fīlī"], "-ius genitive: -iī or the older -ī (A&G 49 b)");
+// -ius vocative (A&G 49 c): -ī for proper names, fīlius and genius; -ie for other nouns (socie).
+assert.equal(row("la", la("Vergilius", "decl2", "Vergilius, Vergiliī, m."), "sg.voc"), "Vergilī");
+assert.equal(row("la", la("genius", "decl2", "genius, geniī, m."), "sg.voc"), "genī");
+assert.equal(row("la", la("socius", "decl2", "socius, sociī, m."), "sg.voc"), "socie");
+assert.equal(row("la", la("nūntius", "decl2", "nūntius, nūntiī, m."), "sg.voc"), "nūntie");
+assert.equal(row("la", la("gladius", "decl2", "gladius, gladiī, m."), "sg.gen"), "gladiī");
+assert.deepEqual(conjWordWarnings("la", la("fīlius", "decl2", "fīlius, fīliī, m.")), []);
+assert.deepEqual(conjWordWarnings("la", la("Cornēlius", "decl2", "Cornēlius, Cornēliī, m.")), []);
+assert.match(conjWordWarnings("la", la("gladius", "decl2", "gladius, gladiī, m."))[0], /-ie/);
+assert.deepEqual(conjWordWarnings("la", word("tabellārius", "decl2", "tabellārius, tabellāriī, m.", undefined, { noForms: ["voc"] })), [], "no warning when the vocative isn't drilled");
+assert.deepEqual(conjWordWarnings("la", la("nūntius", "decl2", "nūntius, nūntiī, m.", { "sg.voc": "nūntie" })), [], "no warning when the vocative is given");
 paradigm("la", la("deus", "decl2", "deus, deī, m."), {
   sg: "deus, deī, deō, deum, deō, deus",
   pl: "deī, deōrum, deīs, deōs, deīs, deī",

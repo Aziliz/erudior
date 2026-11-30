@@ -93,6 +93,9 @@ function laNounData(item: VocabItem): NounData | string {
   return { cls, nom, gen, gender };
 }
 
+/** Common nouns in -ius with the vocative in -ī (A&G 49 c). */
+const LA_IUS_VOC_I = ["fīlius", "genius"];
+
 /** The six-case singular and plural endings (nominative and vocative singular aside). */
 function laNounCells(d: NounData, w: ClassicalWord): string | undefined {
   const { cls, nom, gen, gender } = d;
@@ -128,7 +131,10 @@ function laNounCells(d: NounData, w: ClassicalWord): string | undefined {
         row(s, "sg", [null, "ī", "ō", "um", "ō", null]);
         row(s, "pl", ["ī", "ōrum", "īs", "ōs", "īs", "ī"]);
         if (nom.endsWith("us")) {
-          if (ius) set("sg.voc", s.slice(0, -1) + "ī", `Nouns in -ius have the vocative in -ī (fīlī, Vergilī)`);
+          // A&G 49 c: proper names in -ius, and fīlius and genius, have -ī (Vergilī, fīlī); other
+          // nouns keep -ie, like adjectives (socie, pie).
+          if (ius && (/^\p{Lu}/u.test(nom) || LA_IUS_VOC_I.includes(nom))) set("sg.voc", s.slice(0, -1) + "ī", `Proper names in -ius, and fīlius and genius, have the vocative in -ī (Vergilī, fīlī; A&G 49 c)`);
+          else if (ius) set("sg.voc", s + "e", `${decl}: common nouns in -ius have the vocative in -ie (socie); only proper names, fīlius and genius have -ī (A&G 49 c)`);
           else set("sg.voc", s + "e", `${decl}: nouns in -us have the vocative in -e`);
         } else set("sg.voc", nom, `${decl}: the vocative of -er/-ir nouns is the nominative`);
       }
@@ -1054,7 +1060,10 @@ export function laWordWarnings(item: VocabItem): string[] {
   if (cls === "decl4" && nom && ["artus", "tribus", "lacus", "partus", "specus", "portus", "genū", "verū", "quercus", "arcus"].includes(nom) && !item.forms)
     out.push(`"${nom}" may have the dative and ablative plural in -ubus (A&G 92 c): check its forms`);
   if (cls === "decl5" && nom && !["diēs", "rēs"].includes(nom) && !item.forms?.pl && !Object.keys(item.forms ?? {}).some((k) => k.startsWith("pl.")) && !(item.noForms ?? []).length) out.push(`only diēs and rēs have a full plural (A&G 98): give forms "pl" or noForms for the plural cases`);
-  if (cls === "decl2" && nom && /ius$/.test(nom) && !["fīlius", "genius"].includes(nom) && !/^[A-Z]/.test(nom)) out.push(`"${nom}": the vocative in -ī is for proper names, fīlius and genius (A&G 49 c): check sg.voc`);
+  // Common nouns in -ius: the vocative -ie is rare; ask unless the word gives it or leaves it out.
+  const vocGiven = !!item.forms?.["sg.voc"] || !!item.forms?.sg || (item.noForms ?? []).includes("voc");
+  if (cls === "decl2" && nom && /ius$/.test(nom) && !LA_IUS_VOC_I.includes(nom) && !/^\p{Lu}/u.test(nom) && !vocGiven)
+    out.push(`"${nom}": common nouns in -ius have the vocative in -ie (${nom.slice(0, -2)}e; only proper names, fīlius and genius have -ī: A&G 49 c), and it is rare: check it, or leave the vocative out with noForms "voc"`);
   if (["v1", "v2", "v3", "v3-io", "v4"].includes(cls) && parts.length === 3 && !/or$/.test(item.term) && !/ sum$/.test(parts[2])) out.push(`"${item.term}" has no supine in dict: its perfect passive and participles aren't drilled`);
   if (cls === "v3" && /^(dīcō|dūcō|faciō)$/.test(nfc(item.term)) === false && /(dīc|dūc)ō$/.test(nfc(item.term))) out.push(`compound of dīcō/dūcō: imperative ${nfc(item.term).slice(0, -1)} by rule; check it`);
   if (cls === "v3-io" && /ficiō$/.test(nfc(item.term))) out.push(`compounds of faciō with -ficiō keep -e in the imperative (cōnfice)`);
