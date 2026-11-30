@@ -9751,6 +9751,480 @@
   ]
  },
  {
+  "id": "lang-chinese-hsk7",
+  "file": "languages/lang-chinese-hsk7.json",
+  "order": 137,
+  "title": "Chinese HSK 7",
+  "description": "The first step of the advanced band, from HSK 6 towards the HSK 7–9 exam (HSK 3.0). The course teaches the most frequent third of the band's vocabulary: the Chinese of news, public life, institutions, the arts, science and the economy. Grammar lessons cover the band's spoken and written connectors (别说…也, 宁可…也不, 况且, 乃至, 一来…二来, 无论…与否, 因…故), the particles 罢了 and 而已, the prepositions 打, 当着, 基于 and 鉴于, the written register of news and official notices (据悉, 予以, 届时, 兹, 须, 均, 勿), class suffixes such as -观, -界 and -制, four-character patterns and idioms, the first rhetoric (比喻, 拟人, 夸张) and translation between English and Chinese. Honors lessons begin classical Chinese (文言) with short public-domain texts. The 1,871 new words (7,271 in all) are learned through typed review cards and the 385 new characters (2,325 in all) through notecards, words and tracing, with pinyin you can turn off and a switch to traditional characters. Readings grow to about 1,000 characters, and the last lessons practise the chart report, translation, the speaking tasks and the exam's format. Requires Chinese HSK 6.",
+  "revision": 1,
+  "subject": "Languages",
+  "level": [
+   "High School",
+   "College",
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 30,
+  "honors": 12,
+  "questions": 750,
+  "cards": 385,
+  "drills": 0,
+  "words": 7271,
+  "carried": 5400,
+  "requires": [
+   "lang-chinese-hsk6"
+  ],
+  "lessonIds": [
+   "zh7-character",
+   "zh7-feelings",
+   "zh7-partners",
+   "zh7-courtesy",
+   "zh7-conflict",
+   "zh7-news",
+   "zh7-digital",
+   "zh7-meetings",
+   "zh7-courts",
+   "zh7-crime",
+   "zh7-history",
+   "zh7-stories",
+   "zh7-art-design",
+   "zh7-sport",
+   "zh7-rites",
+   "zh7-physics-space",
+   "zh7-medicine",
+   "zh7-industry",
+   "zh7-nature",
+   "zh7-cities",
+   "zh7-companies",
+   "zh7-markets",
+   "zh7-government",
+   "zh7-defence",
+   "zh7-international",
+   "zh7-knowledge",
+   "zh7-official-writing",
+   "zh7-language",
+   "zh7-charts",
+   "zh7-exam"
+  ],
+  "honorsLessonIds": [
+   "zh7-shishuo",
+   "zh7-back-view",
+   "zh7-water-margin",
+   "zh7-baihua",
+   "zh7-lanting",
+   "zh7-du-mu",
+   "zh7-xin-qiji",
+   "zh7-lingnan",
+   "zh7-tiangong",
+   "zh7-xunzi",
+   "zh7-lotus",
+   "zh7-couplets"
+  ],
+  "honorsModuleIds": [],
+  "outline": [
+   {
+    "title": "People, feelings and relationships",
+    "lessons": [
+     "Character and values",
+     "Feelings and the mind",
+     "Partners, family and generations",
+     "Courtesy, honour and reputation",
+     "Conflict, lies and making up"
+    ],
+    "honors": [
+     "Keeping one's word: two stories from the Shishuo xinyu",
+     "Zhu Ziqing's \"The Sight of Father's Back\""
+    ]
+   },
+   {
+    "title": "Media, law and public life",
+    "lessons": [
+     "News and the media",
+     "The digital world",
+     "Meetings, votes and representation",
+     "Law and the courts",
+     "Crime and public safety"
+    ],
+    "honors": [
+     "Wu Song and the tiger",
+     "From classical to vernacular Chinese"
+    ]
+   },
+   {
+    "title": "History, culture and the arts",
+    "lessons": [
+     "History: dynasties and battles",
+     "Stories on page, stage and screen",
+     "Art, design and fashion",
+     "Sport and competition",
+     "Rites: religion, weddings and remembrance"
+    ],
+    "honors": [
+     "Wang Xizhi and the Orchid Pavilion",
+     "Two poems by Du Mu"
+    ]
+   },
+   {
+    "title": "Science, nature and cities",
+    "lessons": [
+     "Space and the physical world",
+     "Health and medicine",
+     "Industry and engineering",
+     "Nature, farming and the planet",
+     "Cities, transport and housing"
+    ],
+    "honors": [
+     "Xin Qiji: a summer night on the road",
+     "Lingnan: Cantonese, morning tea and arcades"
+    ]
+   },
+   {
+    "title": "Economy, the state and the world",
+    "lessons": [
+     "Companies and careers",
+     "Markets and money",
+     "Government, budgets and public services",
+     "Defence and conflict, described",
+     "International relations and aid"
+    ],
+    "honors": [
+     "Song Yingxing's Tiangong Kaiwu",
+     "Xunzi: An Exhortation to Learning"
+    ]
+   },
+   {
+    "title": "Knowledge, language and the HSK 7–9 exam",
+    "lessons": [
+     "Knowledge, study and research",
+     "Official and formal writing",
+     "Language, translation and expression",
+     "Data, trends and charts",
+     "The HSK 7–9 exam, part by part"
+    ],
+    "honors": [
+     "On Loving the Lotus",
+     "Couplets and parallelism"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lang-chinese-hsk8",
+  "file": "languages/lang-chinese-hsk8.json",
+  "order": 138,
+  "title": "Chinese HSK 8",
+  "description": "The second step of the advanced band (HSK 3.0, levels 7–9). The course teaches the middle third of the band's vocabulary by frequency: the Chinese of home and family, feelings and character, the body and health, leisure and travel, landscapes and the countryside, work, money and the law, and the imperial past, belief and crafts. Grammar lessons cover the written connectors of the band (倘若, 虽说, 免得, 继而, 加之, 以至于, 非得…才, 为了…起见), the fixed formats 莫过于, 视…而定 and 因…而…, the comparison A + adjective + 于 + B, the four-character patterns 东A西B and 非A非B, discourse (topic and order), rhetoric (排比, 对偶, 反问, 设问, 引用), proverbs (谚语) and the classical function words of modern written Chinese (之, 其, 以, 于, 所, 者, 乃, 矣). Honors lessons read longer classical and early modern texts. The 1,871 new words (9,142 in all) are learned through typed review cards and the 342 new characters (2,667 in all) through notecards, words and tracing, with pinyin you can turn off and a switch to traditional characters. Readings grow to about 1,300 characters, and the last lessons practise the argued essay on a quotation, translation, the speaking tasks and the exam's format. Requires Chinese HSK 7.",
+  "revision": 1,
+  "subject": "Languages",
+  "level": [
+   "High School",
+   "College",
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 36,
+  "honors": 6,
+  "questions": 753,
+  "cards": 342,
+  "drills": 0,
+  "words": 9142,
+  "carried": 7271,
+  "requires": [
+   "lang-chinese-hsk7"
+  ],
+  "lessonIds": [
+   "zh8-home",
+   "zh8-kitchen",
+   "zh8-family",
+   "zh8-moods",
+   "zh8-temperament",
+   "zh8-body",
+   "zh8-care",
+   "zh8-sport",
+   "zh8-entertainment",
+   "zh8-travel",
+   "zh8-pipa",
+   "zh8-xu-zhimo",
+   "zh8-sky",
+   "zh8-landscape",
+   "zh8-wildlife",
+   "zh8-farming",
+   "zh8-resources",
+   "zh8-zhuangzi-fish",
+   "zh8-qimin",
+   "zh8-careers",
+   "zh8-money",
+   "zh8-business",
+   "zh8-disputes",
+   "zh8-technology",
+   "zh8-mozi",
+   "zh8-yugong",
+   "zh8-imperial-past",
+   "zh8-beliefs",
+   "zh8-words",
+   "zh8-crafts",
+   "zh8-festivals",
+   "zh8-reasoning",
+   "zh8-criticism",
+   "zh8-style",
+   "zh8-essay",
+   "zh8-exam"
+  ],
+  "honorsLessonIds": [
+   "zh8-luohuasheng",
+   "zh8-liaozhai",
+   "zh8-shiji",
+   "zh8-dunhuang",
+   "zh8-shuowen",
+   "zh8-yueyang"
+  ],
+  "honorsModuleIds": [],
+  "outline": [
+   {
+    "title": "Home, family and feelings",
+    "lessons": [
+     "Home and renovation",
+     "Cooking and flavour",
+     "Family, in-laws and children",
+     "Moods and inner life",
+     "Temperament and manners"
+    ],
+    "honors": [
+     "Xu Dishan's \"Peanuts\"",
+     "The Taoist of Mount Lao"
+    ]
+   },
+   {
+    "title": "Body, leisure and travel",
+    "lessons": [
+     "The body, illness and treatment",
+     "Care, ageing and appearance",
+     "Sport and competition",
+     "Shows, hobbies and fun",
+     "Travel, delays and rescue",
+     "Honors: Bai Juyi's Song of the Pipa",
+     "Honors: Xu Zhimo's Saying Goodbye to Cambridge Again"
+    ]
+   },
+   {
+    "title": "Nature and the land",
+    "lessons": [
+     "Sky, weather and light",
+     "Landscapes",
+     "Wildlife and plants",
+     "Farming and the countryside",
+     "Energy, pollution and resources",
+     "Zhuangzi and Huizi on the bridge",
+     "Jia Sixie's farming manual"
+    ]
+   },
+   {
+    "title": "Work, money and the law",
+    "lessons": [
+     "Careers and promotion",
+     "Money, savings and the mortgage",
+     "Business, deals and contracts",
+     "Disputes, crime and justice",
+     "Technology and precision",
+     "Mozi: universal love and the pinhole",
+     "The foolish old man moves the mountains"
+    ]
+   },
+   {
+    "title": "History, belief and culture",
+    "lessons": [
+     "The imperial past",
+     "Beliefs, values and philosophy",
+     "Words, names and books",
+     "Crafts and treasures",
+     "Festivals, remembrance and ceremony"
+    ],
+    "honors": [
+     "Returning the jade intact",
+     "The Mogao caves"
+    ]
+   },
+   {
+    "title": "Argument, style and the HSK 7–9 exam",
+    "lessons": [
+     "Reasoning and evidence",
+     "Criticism, complaints and persuasion",
+     "Style, register and translation",
+     "Learning and the argued essay",
+     "The HSK 7–9 exam: a half-length practice paper"
+    ],
+    "honors": [
+     "Xu Shen and the six ways of making characters",
+     "Fan Zhongyan's \"Yueyang Tower\""
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lang-chinese-hsk9",
+  "file": "languages/lang-chinese-hsk9.json",
+  "order": 139,
+  "title": "Chinese HSK 9",
+  "description": "The last step of the advanced band (HSK 3.0, levels 7–9) and of the Chinese track. The course teaches the least frequent third of the band's vocabulary: the descriptive, literary and colloquial Chinese of looks, talk and moods, food and home, landscapes and seasons, village life, work and social life, the arts and the past, and most of the band's idioms. Grammar lessons cover the last connectors of the band (别看, 非但, 假使, 若是, 尚且…何况, 本着, 一经…就), 动不动就, 连A带B and 无A不B, multiple complex sentences and ellipsis, the formats of official letters, minutes and speeches (函, 纪要, 特此, 此致, 敬请), advanced rhetoric (对仗, 骈句, 借代, 互文), 歇后语 and the tonal patterns of classical verse. Honors lessons read complete classical texts. The 1,858 new words (11,000 in all) are learned through typed review cards and the 421 new characters (3,088 in all) through notecards, words and tracing, with pinyin you can turn off and a switch to traditional characters. Readings grow to about 1,500 characters, and the course ends with every part of the HSK 7–9 exam in its full format: listening, reading, the chart report and the essay, written translation and interpreting, and speaking. Requires Chinese HSK 8.",
+  "revision": 1,
+  "subject": "Languages",
+  "level": [
+   "High School",
+   "College",
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 30,
+  "honors": 12,
+  "questions": 798,
+  "cards": 421,
+  "drills": 0,
+  "words": 11000,
+  "carried": 9142,
+  "requires": [
+   "lang-chinese-hsk8"
+  ],
+  "lessonIds": [
+   "zh9-looks",
+   "zh9-character",
+   "zh9-talk",
+   "zh9-kin",
+   "zh9-reactions",
+   "zh9-flavours",
+   "zh9-household",
+   "zh9-shopping",
+   "zh9-health",
+   "zh9-customs",
+   "zh9-waters",
+   "zh9-skies",
+   "zh9-living-things",
+   "zh9-village",
+   "zh9-journeys",
+   "zh9-learning",
+   "zh9-office",
+   "zh9-social",
+   "zh9-mishaps",
+   "zh9-getting-done",
+   "zh9-performance",
+   "zh9-stories",
+   "zh9-heritage",
+   "zh9-crafts",
+   "zh9-time",
+   "zh9-idioms",
+   "zh9-script",
+   "zh9-translation",
+   "zh9-report-essay",
+   "zh9-exam"
+  ],
+  "honorsLessonIds": [
+   "zh9-jianjia",
+   "zh9-jiezi",
+   "zh9-rulin",
+   "zh9-lisao",
+   "zh9-three-gorges",
+   "zh9-red-cliff",
+   "zh9-zou-ji",
+   "zh9-wang-yangming",
+   "zh9-hongmen",
+   "zh9-tengwang",
+   "zh9-zuiweng",
+   "zh9-pingze"
+  ],
+  "honorsModuleIds": [],
+  "outline": [
+   {
+    "title": "People: looks, talk and feelings",
+    "lessons": [
+     "Looks and bearing",
+     "Character and temperament",
+     "Ways of talking",
+     "Kin, love and gratitude",
+     "Reactions and moods"
+    ],
+    "honors": [
+     "\"Reeds\" from the Book of Songs",
+     "Zhuge Liang's letter to his son"
+    ]
+   },
+   {
+    "title": "Daily life: food, home and customs",
+    "lessons": [
+     "Food and flavours",
+     "Home and household things",
+     "Shops, money and bargains",
+     "Health, illness and recovery",
+     "Festivals, weddings and family customs"
+    ],
+    "honors": [
+     "Fan Jin passes the exam",
+     "Qu Yuan and the Songs of Chu"
+    ]
+   },
+   {
+    "title": "Nature and the countryside",
+    "lessons": [
+     "Rivers, coasts and mountains",
+     "Weather and seasons",
+     "Plants and animals",
+     "Village life",
+     "Journeys and outings"
+    ],
+    "honors": [
+     "The Three Gorges in the Commentary on the Water Classic",
+     "Su Shi's Red Cliff prose-poem"
+    ]
+   },
+   {
+    "title": "Work, study and social life",
+    "lessons": [
+     "Learning and the thesis defence",
+     "Office, procedures and official style",
+     "Social favours and etiquette",
+     "Mishaps, accidents and luck",
+     "Getting things done: pace, care and tools"
+    ],
+    "honors": [
+     "Zou Ji persuades the King of Qi",
+     "Wang Yangming: the unity of knowing and doing"
+    ]
+   },
+   {
+    "title": "Arts, stories and the past",
+    "lessons": [
+     "Performance and sport",
+     "Fables, riddles and mysteries",
+     "Heritage, sages and history",
+     "Workshops and repair",
+     "Time, change and looking back"
+    ],
+    "honors": [
+     "The feast at Hongmen",
+     "The Tengwang Pavilion"
+    ]
+   },
+   {
+    "title": "Style, idioms and the full HSK 7–9 exam",
+    "lessons": [
+     "Idioms, sayings and argument",
+     "The written language: characters and texts",
+     "Translation: the whole text",
+     "Figures, reports and the essay",
+     "The full HSK 7–9 exam"
+    ],
+    "honors": [
+     "Ouyang Xiu's Old Drunkard's Pavilion",
+     "Level and oblique tones: reading a regulated poem"
+    ]
+   }
+  ]
+ },
+ {
   "id": "rhcsa-rhel10-administration",
   "file": "rhcsa-10-administration.json",
   "order": 135,
