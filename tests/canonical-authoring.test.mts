@@ -23,6 +23,8 @@ const malformedEnvelope=structuredClone(payload) as any;malformedEnvelope.course
 const large={...course,description:'x'.repeat(490000),changelog:'y'.repeat(490000)};assert.throws(()=>canonicalAuthoringFromCourse(large),/byte limit/);assert.deepEqual(JSON.parse(exportCourseSnapshot(normalizeCourse(large))),large,'community byte cap cannot cause installed-source lossy fallback');
 
 const repeated=structuredClone(withQuestion);repeated.course.banks[0].sections=[{id:'part',name:'Part'}];repeated.course.banks[0].exam.sectionPassing={part:71.6};repeated.course.banks[0].questions[0]={id:'match',topic:'Match',type:'match',stem:'Match each',left:['One','Two'],choices:['Same'],answer:[0,0]};assert.deepEqual(validateCanonicalAuthoring(repeated),[],'fractional section pass marks and reused match answers are supported');
+const mixed=structuredClone(withQuestion) as any;mixed.course.banks[0].sections=[{id:'part',name:'Part'}];mixed.course.banks[0].questions[0].section='part';mixed.course.banks[0].exam.sectionQuotas={part:1};mixed.course.banks[0].exam.mix=true;assert.deepEqual(validateCanonicalAuthoring(mixed),[],'exam.mix is a supported bank exam field');assert.equal(courseFromCanonicalAuthoring(canonicalAuthoringFromCourse(mixed.course)).banks[0].exam.mix,true);
+mixed.course.banks[0].exam.mix='yes';assert.ok(validateCanonicalAuthoring(mixed).some(e=>e.includes('exam.mix')),'exam.mix must be a boolean');
 
 for(const fixture of ['demo-code-course','demo-listening','demo-maps-timelines-sims','demo-reader','demo-student-work','early-readers-demo','manipulatives-demo','math-sampler-course']){
  const source=JSON.parse(exportCourseSnapshot(normalizeCourse(JSON.parse(readFileSync(`samples/${fixture}.json`,'utf8')))));

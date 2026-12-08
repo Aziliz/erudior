@@ -117,6 +117,7 @@ export function normalizeBank(raw: unknown): Bank {
     }
     if (Object.keys(marks).length) exam.sectionPassing = marks;
   }
+  if (ex.mix === true) exam.mix = true;
 
   return {
     format: "examiner-bank",
@@ -152,6 +153,9 @@ export function bankWarnings(bank: Bank): string[] {
       const name = bank.sections.find((s) => s.id === sid)?.name ?? sid;
       if (have < n) w.push(`Section "${name}" needs ${n} questions per exam but only has ${have}.`);
     }
+  }
+  if (bank.exam.mix && bank.exam.sectionTimeLimits) {
+    w.push("Sections are mixed, so the per-section minutes are ignored: the exam runs on one clock.");
   }
   return w;
 }

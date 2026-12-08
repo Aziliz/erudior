@@ -41,6 +41,13 @@ for(const malformed of [new Uint8Array([0xc3,0x28]),encode({format:'examiner-cou
  packageBytes=malformed;raw=encode({...catalog,courses:[{...entry,bytes:malformed.length,sha256:await sha256Hex(malformed)}]});
  await assert.rejects(async()=>loader.load(await loader.manifest(),'synthetic'));
 }
+// A bank exam that mixes its quota sections (exam.mix) is a supported official field; a non-boolean is not.
+for(const [mix,ok] of [[true,true],['yes',false]] as const){
+ const m={...c,banks:[{format:'examiner-bank' as const,version:1 as const,id:'bank',title:'Questions',sections:[{id:'m',name:'Module'}],exam:{questionCount:1,timeLimitMinutes:10,passingPercent:70,sectionQuotas:{m:1},mix:mix as any},questions:[{id:'q',section:'m',topic:'T',stem:'?',choices:['A','B'],answer:[0]}]}]};
+ packageBytes=encode(serializeCourse(m as any));raw=encode({...catalog,courses:[{...entry,bytes:packageBytes.length,sha256:await sha256Hex(packageBytes)}]});
+ if(ok)assert.equal((await loader.load(await loader.manifest(),'synthetic')).course.banks[0].exam.mix,true);else await assert.rejects(async()=>loader.load(await loader.manifest(),'synthetic'),/exam\.mix/,'non-boolean exam.mix rejected');
+}
+packageBytes=pkg;raw=encode(catalog);
 // Validate real repository signed-source candidates through the same canonical path,
 // with synthetic signatures only; this publishes nothing and modifies no course.
 const existing=JSON.parse(await readFile(new URL('../../samples/catalog.json',import.meta.url),'utf8'));

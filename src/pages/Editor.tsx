@@ -589,6 +589,16 @@ function Settings({ draft, update }: { draft: Bank; update: (fn: (b: Bank) => Ba
             </tbody>
           </table>
         )}
+        {Object.keys(quotas).length > 0 && (
+          <label className="row" style={{ gap: 8, marginBottom: 12 }}>
+            <input
+              type="checkbox"
+              checked={!!draft.exam.mix}
+              onChange={(e) => setExam({ mix: e.target.checked || undefined })}
+            />
+            <span>Mix sections: keep the per-exam counts but shuffle the questions together, on one clock</span>
+          </label>
+        )}
         <div className="row" style={{ flexWrap: "nowrap", maxWidth: 420 }}>
           <input
             className="input"
