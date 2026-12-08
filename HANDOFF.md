@@ -47,6 +47,14 @@ Jon prefers terse answers and wants clarifying questions asked rather than assum
 - **Open follow-ups:** C2 lesson 20h1 Ball's *Karawane* first line not checked against the 1920 Dada Almanach scan (Iowa, image only); Gryphius sonnet lines 2–14 edition (1658 vs 1663); N2 「雨ニモマケズ」 and 夢十夜 not compared with Aozora (other transcriptions used); C1 lesson 29 / C2 lesson 23 if the LkSG amendment or the Elementarversicherung law passes; C1 25h1 if the EU Digital Omnibus changes GDPR Art. 33; uncertain pitch values in japanese-n4/n3/n2/n1 REVIEW-pitch.md; N1 quotations not compared with Aozora (blocked): 羅生門 last line, 高瀬舟 opening, comma after 必ず in 走れメロス, たけくらべ ruby おおもん; N1 15h2 says the Constitution has never been amended (as of 2026) — recheck if the 2027 amendment initiative proceeds; Deutschlandfunk "Essay und Diskurs" after the 30 Nov 2026 schedule change.
 - **Done:** the round is complete — Japanese kana, N5–N1 and German A1–C2 are all released. Japanese N1: 42 lessons, 744 questions, 4,026 new words (~10,000 in all), 960 new kanji (~2,000 in all, 32 per core lesson). Its 2025 penal reform is reflected (懲役/禁錮 → 拘禁刑).
 
+## LSAT 180 Mastery revision 2 (2026-12-08)
+
+- Jon is studying for the LSAT with this course. Full verification pass: 12 module reviews, a test-fact review against lsac.org, a reference cleanup, and blind re-solves of M05/M06/M09. Sources in courses `content/math/lsat-180` (`REVIEW-V2-M01..M12.md`, `FACTS-V2.md`, PROGRESS "Revision 2"). Courses PR #59, app PR #251.
+- All 712 keys confirmed; none changed. Fixed: lesson 43's leave-a-blank advice (no wrong-answer penalty); answer-length and absolute-word cues in every module and the manual baseline; nine M06 items that repeated lesson examples; flawed explanations (M04 q-40/41, M06 q-13, M08 q-22).
+- Test facts (as of 2026-12-08, `references/exam-format.md` is the single fact sheet): four 35-minute sections through June 2027; from August 2027 RC first (52 min, 6 passages, 4 scored) then two LR (45 min, 32 q, 25 scored), two 10-minute breaks; in-person testing required since August 2026 with listed remote exceptions; Argumentative Writing remote, unscored, required for score release, Windows/Mac + Chrome only. LSAC's own "10 minutes longer" total conflicts with its section+break figures (12); the course states the figures.
+- Cards 352 → 362 (10 dated fact cards); `tests/study-programs.test.mts` asserts the card count, so update it with any card change.
+- Follow-ups: recheck the dated facts before each test cycle; LSAC's general FAQ is stale (remote choice); the extra 5-minute breaks for 100%+ time come only from that FAQ.
+
 ## Real-estate designation courses (2026-12-07)
 
 - Jon (just licensed as a Colorado broker): "create training courses for ccim, alc, arm, and cpm". Decisions:
