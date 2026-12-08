@@ -56,6 +56,14 @@ Jon prefers terse answers and wants clarifying questions asked rather than assum
 - Source drift: only lsat-180, case-reading and us-legal-system rebuild from the courses repo. Colorado (`build_course.py`, revision 16 vs app 19) and `content/linux/rhce-ansible-alma10.json` got the title/disclaimer text but lag the app; the other RHCE/RHCSA/law courses exist only in the app repo.
 - Jon plans to take the LSAT in February 2027 (Feb 12–13; registration closes Dec 29, 2026); no compressed plan wanted.
 
+## LSAT 180 Mastery revision 4: drill sets (2026-12-08)
+
+- Jon took PrepTest 140 (Dec 8, timed): scaled 139. Weakest: inference 2/11, parallel/matching 1/6, assumptions 4/13, flaws 5/11, conclusions 3/7, paradoxes 2/5, science RC passage 1/8; second half of LR sections 8/38. Goal 165–175 (scholarships). Next checkpoint: PrepTest 141 after modules 3–4.
+- Jon: "target my weak areas, and add drill sets" → seven honors lessons (optional; not in module quizzes) with 108 five-choice questions, mostly Level 3–4: assumptions (M04), flaws and conclusions/disputes/paradoxes (M06), inference and parallel (M07), science reading, three passages (M09), late-section mixed (M10). Each opens with a method/timing note and names the trap in every wrong answer. Sources `content/math/lsat-180/lessons/*h*-drill-*.md`, `questions/drill-*.yaml`; independent blind re-solves in `REVIEW-DRILL-*.md` (no keys changed).
+- Answer positions: writers fell into a repeating 2,0,4,1,3 cycle; reshuffled. Lesson front matter needs quoted topics (`topics: ["Drill: X"]`).
+- Counts: 65 lessons (58 core + 7 honors), 820 questions, 362 cards. `tests/study-programs.test.mts` asserts the question count (now 820): update it with any question change.
+- App release: the courses catalog entry lacks the app-side `aliases`; keep them when copying the entry.
+
 ## LSAT 180 Mastery revision 2 (2026-12-08)
 
 - Course `lsat-180-mastery`, revision 2. Jon is studying for the LSAT with it. Full verification pass: 12 module reviews, a test-fact review against lsac.org, a reference cleanup, and blind re-solves of M05/M06/M09. Sources in courses `content/math/lsat-180` (`REVIEW-V2-M01..M12.md`, `FACTS-V2.md`, PROGRESS "Revision 2"). Courses PR #59, app PR #251.
