@@ -20,6 +20,7 @@ export const SUBJECTS = [
   "Economics",
   "Languages",
   "Computer science",
+  "Information technology",
   "Technology",
   "Engineering",
   "Business",
@@ -96,7 +97,7 @@ export const normalizeSubject = (subject: string): string => knownSubject(subjec
 /** The color family a subject uses (styles.css [data-subject]). */
 export function subjectKey(subject: string): "math" | "science" | "languages" | "business" | "humanities" | "arts" | "other" {
   const s = normalizeSubject(subject);
-  if (["Math", "Computer science", "Engineering", "Technology", "Test prep"].includes(s)) return "math";
+  if (["Math", "Computer science", "Information technology", "Engineering", "Technology", "Test prep"].includes(s)) return "math";
   if (["Science", "Health", "Physical education", "Psychology"].includes(s)) return "science";
   if (["Languages", "English and language arts", "Reading and literature", "Writing"].includes(s)) return "languages";
   if (["Real estate", "Business", "Personal finance", "Economics", "Law", "Trades and vocational", "Life skills"].includes(s)) return "business";
@@ -105,7 +106,8 @@ export function subjectKey(subject: string): "math" | "science" | "languages" | 
   return "other";
 }
 
-/** Courses can choose any calculator. Math offers graphing by default. */
+/** Courses can choose any calculator. Math offers graphing by default; other subjects
+ * (Computer science, Information technology, Technology...) have none unless the course sets one. */
 export function calculatorForSubject(subject: string | undefined): "graphing" | "none" {
   return subject && knownSubject(subject) === "Math" ? "graphing" : "none";
 }

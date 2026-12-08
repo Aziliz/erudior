@@ -131,6 +131,13 @@ export interface ExamConfig {
      * exam runs one section at a time, each on its own clock, like PSI.
      */
     sectionTimeLimits?: Record<string, number>;
+    /**
+     * Optional: shuffle the drawn questions across sections instead of keeping each
+     * section in its own block. Quotas still decide how many come from each section;
+     * there is one clock (timeLimitMinutes) and sectionTimeLimits is ignored. Results
+     * still break the score down by section.
+     */
+    mix?: boolean;
 }
 export interface Bank {
     format: "examiner-bank";

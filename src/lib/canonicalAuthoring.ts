@@ -221,7 +221,9 @@ export function validateCanonicalAuthoring(raw: unknown, options: CanonicalValid
         const sectionIds = new Set<string>();
         objects(b.sections, p + '.sections', ['id', 'name'], (s, q) => { if (validId(s.id))
             sectionIds.add(s.id); str(s.name, q + '.name', true); });
-        if (shape(b.exam, ['questionCount', 'timeLimitMinutes', 'passingPercent', 'sectionQuotas', 'sectionPassing', 'sectionTimeLimits'], p + '.exam')) {
+        if (shape(b.exam, ['questionCount', 'timeLimitMinutes', 'passingPercent', 'sectionQuotas', 'sectionPassing', 'sectionTimeLimits', 'mix'], p + '.exam')) {
+            if (b.exam.mix !== undefined && typeof b.exam.mix !== 'boolean')
+                add(p + '.exam.mix', 'boolean required');
             integer(b.exam.questionCount, p + '.exam.questionCount', 1);
             integer(b.exam.timeLimitMinutes, p + '.exam.timeLimitMinutes', 1);
             if (typeof b.exam.passingPercent !== 'number' || b.exam.passingPercent <= 0 || b.exam.passingPercent > 100)

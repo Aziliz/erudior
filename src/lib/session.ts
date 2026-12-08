@@ -118,8 +118,9 @@ export function drawExamQuestions(bank: Bank, count: number, sectionCounts?: Rec
     const rest = shuffle(bank.questions.filter((q) => !used.has(q.id)));
     picked.push(...rest.slice(0, n - picked.length));
   }
-  // Keep sections grouped in quota order (like a real two-part exam), shuffled within.
-  if (Object.keys(quotas).length) {
+  // Keep sections grouped in quota order (like a real two-part exam), shuffled within,
+  // unless the bank mixes them: then the quotas only decide how many come from each section.
+  if (Object.keys(quotas).length && !bank.exam.mix) {
     const rank = (q: Question) => {
       const i = Object.keys(quotas).indexOf(q.section ?? "");
       return i === -1 ? 999 : i;
@@ -129,8 +130,10 @@ export function drawExamQuestions(bank: Bank, count: number, sectionCounts?: Rec
   return shuffle(picked);
 }
 
-/** One block per quota section when every drawn question belongs to a timed section. */
+/** One block per quota section when every drawn question belongs to a timed section (never for mixed banks). */
 function examBlocks(bank: Bank, items: SessionItem[], opts: ExamOptions): Block[] {
+  // Mixed sections are interleaved, so there is one block on one clock.
+  if (bank.exam.mix) return [{ start: 0, end: items.length, timeLimitSec: Math.round(opts.minutes * 60) }];
   const quotas = Object.entries(chosenSections(opts.sectionCounts) ?? bank.exam.sectionQuotas ?? {}).filter(([, count]) => count > 0).map(([id]) => id);
   const mins = positiveSectionMinutes(opts.sectionMinutes);
   const split =
@@ -179,7 +182,8 @@ export function positiveSectionMinutes(value?: Record<string, number>): Record<s
 
 /** The bank's default exam settings, including split timers when it has them. */
 export function defaultExamOptions(bank: Bank): ExamOptions {
-  const split = positiveSectionMinutes(bank.exam.sectionTimeLimits);
+  // A mixed bank has no per-section clocks.
+  const split = bank.exam.mix ? undefined : positiveSectionMinutes(bank.exam.sectionTimeLimits);
   const minutes = split ? Object.values(split).reduce((a, b) => a + b, 0) : bank.exam.timeLimitMinutes;
   return { count: bank.exam.questionCount, minutes, shuffleChoices: true, sectionMinutes: split };
 }

@@ -1,6 +1,7 @@
 // Community courses: document checks, safe Markdown, conversion to an app course.
+import { readFileSync } from "node:fs";
 import { checkDoc, emptyDoc, imageIds, safeMd, toCourse, upgradeDoc, type CommunityDoc } from "../src/lib/communityFormat.ts";
-import { normalizeLevels, normalizeSubject } from "../src/lib/taxonomy.ts";
+import { calculatorForSubject, normalizeLevels, normalizeSubject, subjectKey } from "../src/lib/taxonomy.ts";
 import { normalizeCourse } from "../src/lib/course.ts";
 
 let fails = 0;
@@ -88,6 +89,15 @@ ok("no questions = no bank", noQ.banks.length === 0 && noQ.community?.review ===
   ok("CEFR levels map", normalizeLevels(["A2"]).join() === "High School,College,Professional", normalizeLevels(["A2"]));
   ok("legacy catalog level", normalizeLevels(["High school", "College"]).join() === "High School,College");
   ok("unknown subject", normalizeSubject("Basket weaving") === "Other");
+  // Information technology (the Red Hat courses' label) is its own subject, colored like Technology, no calculator by default.
+  ok("IT subject", normalizeSubject("Information technology") === "Information technology");
+  ok("IT subject case-insensitive", normalizeSubject("information Technology") === "Information technology");
+  ok("IT color", subjectKey("Information technology") === subjectKey("Technology") && subjectKey("Information technology") !== "other");
+  ok("IT calculator", calculatorForSubject("Information technology") === "none");
+  const catalog = JSON.parse(readFileSync(new URL("../samples/catalog.json", import.meta.url), "utf8")) as { id: string; subject: string }[];
+  const redHat = catalog.filter((e) => /^rh(csa|ce)-/.test(e.id));
+  ok("Red Hat courses listed", redHat.length > 0, redHat.length);
+  for (const e of redHat) ok(`${e.id} is Information technology`, normalizeSubject(e.subject) === "Information technology", e.subject);
 }
 
 // Everything official courses have: modules, honors, module quizzes, question types, new

@@ -40,7 +40,8 @@ export default function BankHome({ api, bank }: { api: AppApi; bank: Bank }) {
   // Exam settings start from the bank's defaults but can be changed per run.
   const [examCount, setExamCount] = useState(Math.min(bank.exam.questionCount, total));
   const [examMinutes, setExamMinutes] = useState(bank.exam.timeLimitMinutes);
-  const authoredSectionMinutes = positiveSectionMinutes(bank.exam.sectionTimeLimits);
+  // Mixed sections run on one clock, so their per-section minutes (if any) don't apply.
+  const authoredSectionMinutes = bank.exam.mix ? undefined : positiveSectionMinutes(bank.exam.sectionTimeLimits);
   const splitSections = authoredSectionMinutes
     ? bank.sections.filter((s) => (bank.exam.sectionQuotas?.[s.id] ?? 0) > 0 && authoredSectionMinutes[s.id])
     : [];
@@ -172,7 +173,10 @@ export default function BankHome({ api, bank }: { api: AppApi; bank: Bank }) {
           <h2>Timed exam</h2>
           <p className="desc">
             Questions are drawn at random from the bank. No feedback until you submit, then a full score report.
-            {bank.exam.sectionQuotas && " Sections are kept in separate blocks, like the real exam."}
+            {bank.exam.sectionQuotas &&
+              (bank.exam.mix
+                ? " Each exam takes a set number of questions from every section, mixed together, and the score report breaks your result down by section."
+                : " Sections are kept in separate blocks, like the real exam.")}
             {hasHonors && " The optional honors questions are left out."}
           </p>
           <div className="form-grid">

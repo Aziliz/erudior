@@ -45,6 +45,7 @@ A bank is one UTF-8 JSON file. Import it from the Library screen, or write it in
 | `exam.timeLimitMinutes` | no | Default 60. Can be changed before each exam. |
 | `exam.passingPercent` | no | Default 75. |
 | `exam.sectionQuotas` | no | Fixed number of questions per section in each exam. Sections appear as separate blocks, in this order. Any remainder of `questionCount` is drawn from the whole bank. |
+| `exam.mix` | no | `true` mixes the sections: each exam still takes `sectionQuotas[id]` questions from each section, but shuffles them all together instead of keeping each section in its own block, and runs on one clock (`timeLimitMinutes`; any per-section time limits are ignored). The score report still breaks the result down by section, and per-section pass marks still apply. Suits exams that interleave domains, such as CISSP. Missing or `false`: sections stay in separate blocks. |
 | `questions[].id` | no | Keep ids stable: progress tracking is keyed on them. |
 | `questions[].topic` | no | Used for practice filters and weak-topic stats. Defaults to "General". |
 | `questions[].stem` | yes | The question. |
