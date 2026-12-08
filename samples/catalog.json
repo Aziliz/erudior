@@ -4709,7 +4709,7 @@
   "order": 90,
   "title": "LSAT 180 Mastery (Not Official Training)",
   "description": "A twelve-module, year-long LSAT preparation pathway. Develop diagnostic review, argument analysis, formal logic, assumptions, evidence evaluation, flaw diagnosis, inference, principles, advanced reading, argumentative writing, pacing, full-simulation planning, targeted error repair, rare-error refinement, and test readiness with original practice. Test facts were checked against lsac.org on December 8, 2026 and cover both the current four-section format (through June 2027) and the three-section format announced for August 2027. A 180 is an aspirational target, not a guaranteed outcome.",
-  "revision": 3,
+  "revision": 4,
   "disclaimer": "Not official LSAT training. Original Erudior preparation. Erudior is not affiliated with, endorsed by, or approved by the Law School Admission Council (LSAC). LSAT and LSAC are trademarks of LSAC. All questions, passages, and writing prompts are original; the course does not reproduce LSAC PrepTest questions. It is not an official LSAT practice test or a validated score predictor, and its original baseline reports raw results only. The app's generic bank timer and completion threshold are not LSAT timing or an LSAT passing score. Test facts are dated; check lsac.org for current rules, dates, and fees.",
   "subject": "Test prep",
   "level": [
@@ -4720,7 +4720,8 @@
    "Exam prep"
   ],
   "lessons": 58,
-  "questions": 712,
+  "honors": 7,
+  "questions": 820,
   "cards": 362,
   "drills": 0,
   "lessonIds": [
@@ -4783,6 +4784,16 @@
    "lsat-administration-check",
    "lsat-maintenance-plan"
   ],
+  "honorsLessonIds": [
+   "lsat-drill-assumptions",
+   "lsat-drill-flaws",
+   "lsat-drill-conclusions-paradoxes",
+   "lsat-drill-inference",
+   "lsat-drill-parallel",
+   "lsat-drill-science-reading",
+   "lsat-drill-late-section"
+  ],
+  "honorsModuleIds": [],
   "outline": [
    {
     "title": "Orientation and diagnostic reasoning",
@@ -4820,6 +4831,9 @@
      "Sufficient assumptions",
      "Bridge and defender roles",
      "Matching assumptions to the exact gap"
+    ],
+    "honors": [
+     "Drill set: necessary and sufficient assumptions"
     ]
    },
    {
@@ -4840,6 +4854,10 @@
      "Percentage, rate, and total errors",
      "Resolving apparent paradoxes",
      "Comparing explanatory hypotheses"
+    ],
+    "honors": [
+     "Drill set: flaw questions",
+     "Drill set: main conclusions, disputes, and paradoxes"
     ]
    },
    {
@@ -4850,6 +4868,10 @@
      "Matching parallel reasoning and flaws",
      "Describing methods and statement roles",
      "Mixed untimed reasoning and review"
+    ],
+    "honors": [
+     "Drill set: must-be-true and most-strongly-supported",
+     "Drill set: parallel reasoning and parallel flaws"
     ]
    },
    {
@@ -4870,6 +4892,9 @@
      "Comparing agreement, disagreement, and silence",
      "Integrating advanced and comparative reading",
      "Developing and revising an argumentative position"
+    ],
+    "honors": [
+     "Drill set: science reading comprehension"
     ]
    },
    {
@@ -4880,6 +4905,9 @@
      "Calibrating confidence and reviewing answers",
      "Running timed sections and reviewing the evidence",
      "Planning and drafting under time"
+    ],
+    "honors": [
+     "Drill set: late-section mixed reasoning under time"
     ]
    },
    {
