@@ -280,7 +280,7 @@ assert.doesNotMatch(document.querySelector('.pathway-editor')!.textContent!, /Le
 assert.doesNotMatch(document.querySelector('.pathway-editor')!.textContent!, /Contracts I: Formation and Interpretation \(planned\)/);
 assert.doesNotMatch(document.querySelector('.pathway-editor')!.textContent!, /Contracts II: Performance, Breach and Remedies \(planned\)/);
 assert.match(document.querySelector('.pathway-editor')!.textContent!, /Torts \(planned\)/);
-await click('Move Legal Writing II: Persuasion and Advocacy up');
+await click('Move Legal Writing II: Persuasion and Advocacy (Not Official Training) up');
 await click('Save pathway');
 assert.equal(pathway(jd.title).querySelector('.study-program'), null, "custom course order does not inherit canonical stage progress");
 assert.match(programCard().textContent!, /customized version/);

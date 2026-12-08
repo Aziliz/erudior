@@ -2,11 +2,12 @@
  "format": "examiner-course",
  "version": 1,
  "id": "law-case-reading",
- "title": "Case Reading and Legal Reasoning",
+ "title": "Case Reading and Legal Reasoning (Not Official Training)",
  "description": "Read judicial opinions with attention to procedural posture, identify holdings and reasoning, synthesize rules across cases, and analyze changed facts. Second course in the J.D. Preparation pathway; includes an original three-opinion practice packet.",
  "author": "Erudior",
- "revision": 1,
- "disclaimer": "Independent educational preparation only; not legal advice, university credit, a J.D. degree, or a determination of bar eligibility. Alder law and opinions are fictional teaching materials. Research current jurisdiction-specific law for real matters.",
+ "revision": 2,
+ "changelog": "Marks the course as not official training in its title and disclaimer.",
+ "disclaimer": "Not official training. Independent educational preparation only; not legal advice, university credit, a J.D. degree, or a determination of bar eligibility. Alder law and opinions are fictional teaching materials. Research current jurisdiction-specific law for real matters.",
  "modules": [
   {
    "id": "lcr-m1",
@@ -280,7 +281,7 @@
  "banks": [
   {
    "id": "law-case-reading-bank",
-   "title": "Case Reading and Legal Reasoning questions",
+   "title": "Case Reading and Legal Reasoning (Not Official Training) questions",
    "sections": [
     {
      "id": "lcr-m1",
@@ -1670,7 +1671,7 @@
  "decks": [
   {
    "id": "law-case-reading-cards",
-   "title": "Case Reading and Legal Reasoning notecards",
+   "title": "Case Reading and Legal Reasoning (Not Official Training) notecards",
    "cards": [
     {
      "id": "c1",

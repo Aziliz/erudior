@@ -2,7 +2,7 @@
   "format": "examiner-course",
   "version": 1,
   "id": "rhcsa-rhel10-administration",
-  "title": "Zero to RHCSA on RHEL 10",
+  "title": "Zero to RHCSA on RHEL 10 (Not Official Training)",
   "description": "Begin with your first AlmaLinux login and build toward independent RHEL 10 administration. Practice in a live terminal beside each reading, solve shift assignments, and test your work on a two-machine RHCSA practice exam.",
   "modules": [
     {
@@ -3272,7 +3272,7 @@
       ]
     }
   ],
-  "revision": 10,
+  "revision": 11,
   "references": [
     {
       "id": "manual-pair",
@@ -3404,7 +3404,7 @@
       "definition": "A packaged starting filesystem and configuration from which a container can be created."
     }
   ],
-  "changelog": "Revision 10: adds a notice that this course is independent of Red Hat and that Red Hat names are its trademarks. Adds study cards for applying and distinguishing concepts from the lessons. Clarifies two review questions and adds a typed file-permissions check.",
+  "changelog": "Marks the course as not official training in its title.",
   "decks": [
     {
       "id": "rhcsa-rhel10-administration-concepts",

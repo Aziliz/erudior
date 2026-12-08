@@ -67,7 +67,7 @@ try {
   await saved.locator('.study-program > details > summary').first().click();
   await saved.scrollIntoViewIfNeeded();await audit('saved-program');
   await saved.getByRole('button',{name:'View next course',exact:true}).click();
-  await page.getByRole('heading',{name:'LSAT 180 Mastery',exact:true}).waitFor();
+  await page.getByRole('heading',{name:'LSAT 180 Mastery (Not Official Training)',exact:true}).waitFor();
   await page.getByRole('heading',{name:'Overview',exact:true}).waitFor();
   assert.deepEqual(await installed(),[], 'viewing LSAT does not install it');
   await audit('lsat-overview');
@@ -86,7 +86,7 @@ try {
   await saved.locator('.study-program > details > summary').first().click();
   await saved.locator('.study-program li details > summary').nth(1).click();
   await saved.locator('.study-program li details').nth(1).getByRole('button',{name:/^View course/}).click();
-  await page.getByRole('heading',{name:'Introduction to the U.S. Legal System',exact:true}).waitFor();
+  await page.getByRole('heading',{name:'Introduction to the U.S. Legal System (Not Official Training)',exact:true}).waitFor();
   await page.getByRole('heading',{name:'Overview',exact:true}).waitFor();
   assert.deepEqual((await read()).enrolled ?? [], enrolledBeforeLawOverview, 'viewing the law overview preserves explicit enrollment records');
   assert.deepEqual(await installed(),['lsat-180-mastery'], 'viewing the law overview does not install it');
@@ -104,7 +104,7 @@ try {
   await saved.locator('.study-program > details > summary').first().click();
   await saved.locator('.study-program li details > summary').nth(2).click();
   await saved.locator('.study-program li details').nth(2).getByRole('button',{name:/^View course/}).click();
-  await page.getByRole('heading',{name:'Case Reading and Legal Reasoning',exact:true}).waitFor();
+  await page.getByRole('heading',{name:'Case Reading and Legal Reasoning (Not Official Training)',exact:true}).waitFor();
   await page.getByRole('heading',{name:'Overview',exact:true}).waitFor();
   assert.deepEqual((await installed()).sort(),['law-us-legal-system','lsat-180-mastery'], 'viewing the next course does not install it');
   await audit('case-reading-overview');
@@ -124,7 +124,7 @@ try {
   assert.match(await saved.locator('.study-program li details > summary').filter({hasText:/^Torts/}).innerText(), /Planned$/);
   await contracts.locator('summary').click();
   await contracts.getByRole('button',{name:/^View course/}).click();
-  await page.getByRole('heading',{name:'Contracts II: Performance, Breach and Remedies',exact:true}).waitFor();
+  await page.getByRole('heading',{name:'Contracts II: Performance, Breach and Remedies (Not Official Training)',exact:true}).waitFor();
   await page.getByRole('heading',{name:'Overview',exact:true}).waitFor();
   assert.deepEqual((await installed()).sort(),['law-case-reading','law-us-legal-system','lsat-180-mastery'], 'viewing Contracts II does not install it');
   await audit('contracts-2-overview');

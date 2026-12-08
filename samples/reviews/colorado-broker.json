@@ -1,7 +1,15 @@
 {
   "courseId": "colorado-broker",
-  "revision": 18,
-  "snapshotSha256": "3f24507ceebc49585fffb68c443703ceefa3da0472af07a488996a87ef0de926",
-  "reviewer": "Jonathon Payne (Aziliz)",
-  "reviewedAt": "2026-11-05T21:14:05.429Z"
+  "revision": 19,
+  "snapshotSha256": "38504318d0b73b7d90beeec38545ace84126667ac4c1f668378db1e498cbbe7c",
+  "reviewer": "Claude (Erudior session, at Jon's direction)",
+  "reviewedAt": "2026-12-08T17:45:00.000Z",
+  "note": "Revision 19 changes only the course title (adds \"(Not Official Training)\"), the disclaimer's first sentence, the revision and the changelog. Spreadsheet assignments are byte-identical to revision 18, which Jon reviewed.",
+  "previous": {
+    "courseId": "colorado-broker",
+    "revision": 18,
+    "snapshotSha256": "3f24507ceebc49585fffb68c443703ceefa3da0472af07a488996a87ef0de926",
+    "reviewer": "Jonathon Payne (Aziliz)",
+    "reviewedAt": "2026-11-05T21:14:05.429Z"
+  }
 }
