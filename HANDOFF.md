@@ -55,7 +55,6 @@ Jon prefers terse answers and wants clarifying questions asked rather than assum
   - National content with Colorado notes.
   - Graded capstone writing task in each course.
   - ® on marks.
-  - Latin I–IV comes after these (Jon picked Latin as the next language, classical pronunciation with a Church note, I–IV only).
 - **Courses (released r1; courses PRs #57 and #58 (schema fixes), app PR below):**
 
   | Course | Order | Lessons | Questions | Drills |
