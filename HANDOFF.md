@@ -56,6 +56,13 @@ Jon prefers terse answers and wants clarifying questions asked rather than assum
 - Source drift: only lsat-180, case-reading and us-legal-system rebuild from the courses repo. Colorado (`build_course.py`, revision 16 vs app 19) and `content/linux/rhce-ansible-alma10.json` got the title/disclaimer text but lag the app; the other RHCE/RHCSA/law courses exist only in the app repo.
 - Jon plans to take the LSAT in February 2027 (Feb 12–13; registration closes Dec 29, 2026); no compressed plan wanted.
 
+## LSAT 180 Mastery revision 5: visuals (2026-12-08)
+
+- Jon: "go through each section and add more visual displays" → argument maps, logic-chain diagrams, comparison tables and annotated stimuli in all 65 lessons (139 Mermaid diagrams), plus quiz diagrams after checking. App PR #256 added question `explainDiagram` (bare Mermaid with accTitle/accDescr, shown under the explanation only after Check and in results review; checker parses it); courses build.py passes it through. 428 questions have one (m05 pruned to 26 by its reviewer; removed blocks saved in the session only).
+- Eight writers (VISUALS-*.md) and eight independent reviewers (REVIEW-VISUALS-*.md) in courses `content/math/lsat-180`; no stem, choice, key or explanation changed. `scripts/parse-mermaid.mts` (untracked helper) parses Mermaid from stdin JSON.
+- Open: look at subgraph and two-way-edge diagrams (lessons 26, 33–41) and whole-structure "answer" notes in the app; lesson 44 "about 25 / 27" and lesson 49 "ten minutes longer" texts are not in exam-format.md (FACTS-V2 explains the latter).
+- Jon's Lesson 2 quiz: 18/20; both misses picked the main conclusion/objection where the intermediate conclusion was asked.
+
 ## LSAT 180 Mastery revision 4: drill sets (2026-12-08)
 
 - Jon took PrepTest 140 (Dec 8, timed): scaled 139. Weakest: inference 2/11, parallel/matching 1/6, assumptions 4/13, flaws 5/11, conclusions 3/7, paradoxes 2/5, science RC passage 1/8; second half of LR sections 8/38. Goal 165–175 (scholarships). Next checkpoint: PrepTest 141 after modules 3–4.
