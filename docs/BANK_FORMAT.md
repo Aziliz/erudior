@@ -51,9 +51,24 @@ A bank is one UTF-8 JSON file. Import it from the Library screen, or write it in
 | `questions[].choices` | yes | 2 to 8 strings. |
 | `questions[].answer` | yes | Zero-based index of the correct choice, e.g. `[0]` for the first. List more than one for "select all that apply" questions, which are scored all-or-nothing. A bare number also works. |
 | `questions[].explanation` | no | Why the answer is right. |
+| `questions[].explainDiagram` | no | A Mermaid diagram drawn under the explanation once the question is checked, e.g. an argument map. Bare Mermaid source (no ```` ``` ```` fences) with `accTitle:` and `accDescr:` lines. See [Explanation diagrams](#explanation-diagrams). |
 | `questions[].lang` | no | The language of typed answers. `"la"` (Latin) and `"grc"` (Ancient Greek) make diacritics optional: macrons, accents, breathings, iota subscript and diaeresis may be left out or wrong, and the answer is right with a note giving the full spelling ("With macrons: puellā"); wrong letters stay wrong. Set automatically on every question of a Latin or Greek course; an accepted answer in Greek letters is treated as Greek without it. See [Latin and Greek](COURSE_FORMAT.md#latin-and-greek). |
 
 Answer choices are shuffled at run time unless the user turns that off, so don't write choices like "Both A and B". Use a multi-answer question instead.
+
+## Explanation diagrams
+
+`explainDiagram` adds a figure to a question's explanation: a Mermaid diagram that maps the reasoning, such as an LSAT argument map of the stimulus (premises, conclusion, the gap). It appears only after the question is checked (in practice, under the explanation, and behind "Show explanation" when explain-first is on) and in the results review. It never shows before checking, during a running timed exam, in live rooms or in warm-ups, since it would give the answer away.
+
+Write the bare Mermaid source as a string (no ```` ```mermaid ```` fence), with `accTitle:` and `accDescr:` lines; screen readers get them, and they show if the diagram can't be drawn. It's drawn like a lesson's diagram, in the app's colors for the current theme.
+
+```json
+{ "id": "lr-12", "topic": "Main point", "stem": "…", "choices": ["…", "…"], "answer": [1],
+  "explanation": "The last sentence is supported by the other two.",
+  "explainDiagram": "flowchart TD\n  accTitle: Argument map\n  accDescr: Two premises support the conclusion.\n  P1[Premise: costs rose] --> C[Conclusion: prices will rise]\n  P2[Premise: demand is steady] --> C" }
+```
+
+`tests/check-course.mts` reports a missing `accTitle`/`accDescr`, a Mermaid syntax error, or a fence inside the field.
 
 ## Other question types
 
