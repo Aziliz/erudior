@@ -49,7 +49,7 @@ Jon prefers terse answers and wants clarifying questions asked rather than assum
 
 ## LSAT 180 Mastery revision 2 (2026-12-08)
 
-- Jon is studying for the LSAT with this course. Full verification pass: 12 module reviews, a test-fact review against lsac.org, a reference cleanup, and blind re-solves of M05/M06/M09. Sources in courses `content/math/lsat-180` (`REVIEW-V2-M01..M12.md`, `FACTS-V2.md`, PROGRESS "Revision 2"). Courses PR #59, app PR #251.
+- Course `lsat-180-mastery`, revision 2. Jon is studying for the LSAT with it. Full verification pass: 12 module reviews, a test-fact review against lsac.org, a reference cleanup, and blind re-solves of M05/M06/M09. Sources in courses `content/math/lsat-180` (`REVIEW-V2-M01..M12.md`, `FACTS-V2.md`, PROGRESS "Revision 2"). Courses PR #59, app PR #251.
 - All 712 keys confirmed; none changed. Fixed: lesson 43's leave-a-blank advice (no wrong-answer penalty); answer-length and absolute-word cues in every module and the manual baseline; nine M06 items that repeated lesson examples; flawed explanations (M04 q-40/41, M06 q-13, M08 q-22).
 - Test facts (as of 2026-12-08, `references/exam-format.md` is the single fact sheet): four 35-minute sections through June 2027; from August 2027 RC first (52 min, 6 passages, 4 scored) then two LR (45 min, 32 q, 25 scored), two 10-minute breaks; in-person testing required since August 2026 with listed remote exceptions; Argumentative Writing remote, unscored, required for score release, Windows/Mac + Chrome only. LSAC's own "10 minutes longer" total conflicts with its section+break figures (12); the course states the figures.
 - Cards 352 → 362 (10 dated fact cards); `tests/study-programs.test.mts` asserts the card count, so update it with any card change.
