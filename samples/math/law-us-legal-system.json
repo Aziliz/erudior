@@ -2,11 +2,12 @@
  "format": "examiner-course",
  "version": 1,
  "id": "law-us-legal-system",
- "title": "Introduction to the U.S. Legal System",
+ "title": "Introduction to the U.S. Legal System (Not Official Training)",
  "description": "Learn to identify legal sources, map federal and state courts, evaluate authority, and follow a fictional civil dispute from intake through appeal. First course in the J.D. Preparation pathway. Independent educational preparation, not degree credit.",
  "author": "Erudior",
- "revision": 1,
- "disclaimer": "Educational preparation only; not legal advice, university credit, a J.D. degree, or a determination of bar eligibility. Jurisdiction-specific rules must be researched.",
+ "revision": 2,
+ "changelog": "Marks the course as not official training in its title and disclaimer.",
+ "disclaimer": "Not official training. Educational preparation only; not legal advice, university credit, a J.D. degree, or a determination of bar eligibility. Jurisdiction-specific rules must be researched.",
  "modules": [
   {
    "id": "lus-m1",
@@ -272,7 +273,7 @@
  "banks": [
   {
    "id": "law-us-legal-system-bank",
-   "title": "Introduction to the U.S. Legal System questions",
+   "title": "Introduction to the U.S. Legal System (Not Official Training) questions",
    "sections": [
     {
      "id": "lus-m1",
@@ -1659,7 +1660,7 @@
  "decks": [
   {
    "id": "law-us-legal-system-cards",
-   "title": "Introduction to the U.S. Legal System notecards",
+   "title": "Introduction to the U.S. Legal System (Not Official Training) notecards",
    "cards": [
     {
      "id": "c1",

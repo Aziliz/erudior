@@ -1,9 +1,9 @@
 {
   "format": "examiner-course",
   "version": 1,
-  "revision": 4,
+  "revision": 5,
   "id": "rhce-openshift-administration",
-  "title": "RHCE in OpenShift: From Project Administration to Cluster Operations",
+  "title": "RHCE in OpenShift: From Project Administration to Cluster Operations (Not Official Training)",
   "description": "Prepare for EX280 and EX380 on OpenShift 4.22. Build a notice service, hand off a governed project, then restore data, place workloads and trace incidents on a multi-worker practice cluster. Each stage ends with an independent practical.",
   "modules": [
     {
@@ -2967,7 +2967,7 @@
       "rubric": "platform-final-rubric"
     }
   ],
-  "changelog": "Revision 4: adds a notice that this course is independent of Red Hat and that Red Hat names are its trademarks. The desktop practice terminal is enabled. Each guided page puts its inputs and sample output in one terminal transcript. The course uses the shared AlmaLinux 10.3 kit.",
+  "changelog": "Marks the course as not official training in its title.",
   "calculator": "none",
   "practiceEnvironment": "almalinux-10.3",
   "disclaimer": "Red Hat®, Red Hat Enterprise Linux®, RHCSA, RHCE®, RHCA®, OpenShift® and Ansible® are trademarks or registered trademarks of Red Hat, Inc. in the United States and other countries. AlmaLinux is a trademark of the AlmaLinux OS Foundation. Erudior is not affiliated with, sponsored by or endorsed by Red Hat. This is independent study material, not official or authorized Red Hat training, and only Red Hat awards Red Hat certifications. Practice uses AlmaLinux, which is compatible with Red Hat Enterprise Linux; check Red Hat's current exam pages for objectives and versions before booking."

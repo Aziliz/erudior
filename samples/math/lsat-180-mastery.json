@@ -2,13 +2,13 @@
  "format": "examiner-course",
  "version": 1,
  "id": "lsat-180-mastery",
- "title": "LSAT 180 Mastery",
+ "title": "LSAT 180 Mastery (Not Official Training)",
  "description": "A twelve-module, year-long LSAT preparation pathway. Develop diagnostic review, argument analysis, formal logic, assumptions, evidence evaluation, flaw diagnosis, inference, principles, advanced reading, argumentative writing, pacing, full-simulation planning, targeted error repair, rare-error refinement, and test readiness with original practice. Test facts were checked against lsac.org on December 8, 2026 and cover both the current four-section format (through June 2027) and the three-section format announced for August 2027. A 180 is an aspirational target, not a guaranteed outcome.",
  "author": "Erudior",
- "revision": 2,
- "changelog": "Full review of every lesson, question, answer key and explanation; all keys confirmed. LSAT facts rechecked on lsac.org (December 8, 2026), including the August 2027 three-section format and in-person testing. Pacing advice corrected: never leave a question blank, since wrong answers cost nothing. Answer choices rewritten so the correct answer can no longer be spotted by length or absolute wording; questions that repeated lesson examples got fresh scenarios. New test-fact cards and glossary terms, and a clearer trademark notice.",
+ "revision": 3,
+ "changelog": "Full review of every lesson, question, answer key and explanation; all keys confirmed. LSAT facts rechecked on lsac.org (December 8, 2026), including the August 2027 three-section format and in-person testing. Pacing advice corrected: never leave a question blank, since wrong answers cost nothing. Answer choices rewritten so the correct answer can no longer be spotted by length or absolute wording; questions that repeated lesson examples got fresh scenarios. New test-fact cards and glossary terms, and a clearer trademark notice. Now marked as not official training in its title and disclaimer.",
  "calculator": "none",
- "disclaimer": "Original Erudior preparation. Erudior is not affiliated with, endorsed by, or approved by the Law School Admission Council (LSAC). LSAT and LSAC are trademarks of LSAC. All questions, passages, and writing prompts are original; the course does not reproduce LSAC PrepTest questions. It is not an official LSAT practice test or a validated score predictor, and its original baseline reports raw results only. The app's generic bank timer and completion threshold are not LSAT timing or an LSAT passing score. Test facts are dated; check lsac.org for current rules, dates, and fees.",
+ "disclaimer": "Not official LSAT training. Original Erudior preparation. Erudior is not affiliated with, endorsed by, or approved by the Law School Admission Council (LSAC). LSAT and LSAC are trademarks of LSAC. All questions, passages, and writing prompts are original; the course does not reproduce LSAC PrepTest questions. It is not an official LSAT practice test or a validated score predictor, and its original baseline reports raw results only. The app's generic bank timer and completion threshold are not LSAT timing or an LSAT passing score. Test facts are dated; check lsac.org for current rules, dates, and fees.",
  "modules": [
   {
    "id": "lsat-m01",
@@ -2046,7 +2046,7 @@
  "banks": [
   {
    "id": "lsat-180-mastery-bank",
-   "title": "LSAT 180 Mastery questions",
+   "title": "LSAT 180 Mastery (Not Official Training) questions",
    "sections": [
     {
      "id": "lsat-m01",
@@ -13529,7 +13529,7 @@
  "decks": [
   {
    "id": "lsat-180-mastery-cards",
-   "title": "LSAT 180 Mastery notecards",
+   "title": "LSAT 180 Mastery (Not Official Training) notecards",
    "cards": [
     {
      "id": "c1",

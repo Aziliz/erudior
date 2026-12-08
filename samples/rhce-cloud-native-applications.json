@@ -1,12 +1,12 @@
 {
   "format": "examiner-course",
   "version": 1,
-  "revision": 4,
+  "revision": 5,
   "id": "rhce-cloud-native-applications",
-  "title": "RHCE in Cloud-native Applications",
+  "title": "RHCE in Cloud-native Applications (Not Official Training)",
   "description": "Prepare for EX188 and EX288 by building Shiftboard with rootless Podman, deploying it on OpenShift, and proving a release can be promoted, rejected and rolled back. Includes a portable source kit and two independent stage finals.",
   "calculator": "none",
-  "changelog": "Revision 4: adds a notice that this course is independent of Red Hat and that Red Hat names are its trademarks. The desktop practice terminal is enabled. Each guided page puts its inputs and sample output in one terminal transcript. The course uses the shared AlmaLinux 10.3 kit.",
+  "changelog": "Marks the course as not official training in its title.",
   "modules": [
     {
       "id": "image",
