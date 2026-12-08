@@ -47,6 +47,15 @@ Jon prefers terse answers and wants clarifying questions asked rather than assum
 - **Open follow-ups:** C2 lesson 20h1 Ball's *Karawane* first line not checked against the 1920 Dada Almanach scan (Iowa, image only); Gryphius sonnet lines 2–14 edition (1658 vs 1663); N2 「雨ニモマケズ」 and 夢十夜 not compared with Aozora (other transcriptions used); C1 lesson 29 / C2 lesson 23 if the LkSG amendment or the Elementarversicherung law passes; C1 25h1 if the EU Digital Omnibus changes GDPR Art. 33; uncertain pitch values in japanese-n4/n3/n2/n1 REVIEW-pitch.md; N1 quotations not compared with Aozora (blocked): 羅生門 last line, 高瀬舟 opening, comma after 必ず in 走れメロス, たけくらべ ruby おおもん; N1 15h2 says the Constitution has never been amended (as of 2026) — recheck if the 2027 amendment initiative proceeds; Deutschlandfunk "Essay und Diskurs" after the 30 Nov 2026 schedule change.
 - **Done:** the round is complete — Japanese kana, N5–N1 and German A1–C2 are all released. Japanese N1: 42 lessons, 744 questions, 4,026 new words (~10,000 in all), 960 new kanji (~2,000 in all, 32 per core lesson). Its 2025 penal reform is reflected (懲役/禁錮 → 拘禁刑).
 
+## Professional courses marked not official training (2026-12-08)
+
+- Jon: "update all professional courses and note they're not official training" → note only (no content review), title + disclaimer, certification exam prep + law courses.
+- Titles end "(Not Official Training)": Colorado Real Estate Broker r19, LSAT 180 Mastery r3, Zero to RHCSA r11, RHCE Ansible r7, RHCE Enterprise Linux / OpenShift / Cloud-native r5, Intro to the U.S. Legal System, Case Reading, Legal Writing I–II, Contracts I–II r2 (CCIM/ALC/ARM/CPM already had it). Disclaimers start "Not official training." (Red Hat ones already said it). App PR #254, courses PR #60.
+- Old title slugs are catalog `aliases`, so old addresses still work. `jdProgram.ts` outline titles are unchanged (they match by course id).
+- Colorado's spreadsheet approval (`samples/reviews/colorado-broker.json`) is renewed for r19 with reviewer "Claude … at Jon's direction" (Jon's choice); Jon's r18 record is kept under `previous`. Any Colorado content change needs a new approval record.
+- Source drift: only lsat-180, case-reading and us-legal-system rebuild from the courses repo. Colorado (`build_course.py`, revision 16 vs app 19) and `content/linux/rhce-ansible-alma10.json` got the title/disclaimer text but lag the app; the other RHCE/RHCSA/law courses exist only in the app repo.
+- Jon plans to take the LSAT in February 2027 (Feb 12–13; registration closes Dec 29, 2026); no compressed plan wanted.
+
 ## LSAT 180 Mastery revision 2 (2026-12-08)
 
 - Course `lsat-180-mastery`, revision 2. Jon is studying for the LSAT with it. Full verification pass: 12 module reviews, a test-fact review against lsac.org, a reference cleanup, and blind re-solves of M05/M06/M09. Sources in courses `content/math/lsat-180` (`REVIEW-V2-M01..M12.md`, `FACTS-V2.md`, PROGRESS "Revision 2"). Courses PR #59, app PR #251.
