@@ -49,7 +49,7 @@ assert(!starterPathways().some(p => p.id === jd.id), 'planned program is separat
 assert(courses.slice(0, 3).every(c => CATALOG.some(e => e.id === c.courseId)), 'LSAT and the first two law courses are available');
 const firstRelease = CATALOG.find(e => e.id === courses[0].courseId)!;
 assert.equal(firstRelease.lessons, 58); assert.equal(firstRelease.questions, 712);
-assert.equal(firstRelease.cards, 352); assert.equal(firstRelease.outline?.length, 12);
+assert.equal(firstRelease.cards, 362); assert.equal(firstRelease.outline?.length, 12);
 assert.deepEqual(firstRelease.outline?.map(m => m.title), courses[0].modules);
 const secondRelease = CATALOG.find(e => e.id === courses[1].courseId)!;
 assert.equal(secondRelease.lessons, 8); assert.equal(secondRelease.questions, 80);
