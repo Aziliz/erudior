@@ -3,6 +3,7 @@ import { imeFor, imeForAnswer } from "../lib/ime";
 import { bankOrder, buildPool, tilePlain } from "../lib/sentenceBuild";
 import { LanguageToggles } from "../components/Ruby";
 import MathText from "../components/MathText";
+import ExplainDiagram from "../components/ExplainDiagram";
 import QuestionBody, { QuestionAudio, QuestionImage, QuestionStem } from "../components/QuestionBody";
 import type { AppApi, View } from "../App";
 import type { Bank, Chosen, Lesson } from "../lib/types";
@@ -114,7 +115,7 @@ export default function Runner({ api, session: started, bank, initial }: Props) 
   const answeredNow = isAnswered(q, chosen);
   const isChecked = !isExam && !!checked[q.id];
   const choicesHidden = recallFirst && choiceQ && !shownChoices[q.id] && !isChecked && !isAnswered(q, answers[q.id]);
-  const explHidden = explainFirst && isChecked && !!q.explanation && !shownExpl[q.id];
+  const explHidden = explainFirst && isChecked && !!(q.explanation || q.explainDiagram) && !shownExpl[q.id];
   const answeredCount = items.filter((it) => isAnswered(it.q, answers[it.q.id])).length;
   const inBlock = (i: number) => i >= block.start && i < block.end;
   const blockItems = items.slice(block.start, block.end);
@@ -639,8 +640,12 @@ export default function Runner({ api, session: started, bank, initial }: Props) 
                       Show explanation
                     </button>
                   </div>
-                ) : q.explanation ? (
-                  <MathText as="p" className="expl" text={q.explanation} />
+                ) : q.explanation || q.explainDiagram ? (
+                  <>
+                    {q.explanation && <MathText as="p" className="expl" text={q.explanation} />}
+                    {/* Only here: after checking, with the explanation showing (never in exams). */}
+                    <ExplainDiagram source={q.explainDiagram} />
+                  </>
                 ) : (
                   <p className="small muted">No explanation for this question.</p>
                 )}

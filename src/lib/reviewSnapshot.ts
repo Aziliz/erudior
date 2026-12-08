@@ -65,13 +65,13 @@ export async function reviewBaseline(course: Course): Promise<ReviewBaseline> {
     work.push({ ids: ["Bank", bank.id], label: "Question bank · " + bank.title, value: [bank, questions.map(q => q.id)] });
     for (const q of questions) {
       const item = bank.title + " / " + q.id + " · " + q.stem.slice(0, 80);
-      const { answer, accept, target, targets, tiles, reading, lowestTerms, caseSensitive, code, explanation, ...prompt } = q;
+      const { answer, accept, target, targets, tiles, reading, lowestTerms, caseSensitive, code, explanation, explainDiagram, ...prompt } = q;
       const { tests, solution, ...exercise } = code ?? {};
       const key = { answer, accept, target, targets, tiles, reading, lowestTerms, caseSensitive, tests, solution,
         correctChoices: answer.map(i => q.choices[i]), sequence: q.type === "order" ? q.choices : undefined };
       work.push({ ids: ["Question", bank.id, q.id], label: "Question · " + item, value: [prompt, exercise] });
       work.push({ ids: ["Answer key", bank.id, q.id], label: "Answer key · " + item, value: key });
-      work.push({ ids: ["Explanation", bank.id, q.id], label: "Explanation · " + item, value: explanation ?? "" });
+      work.push({ ids: ["Explanation", bank.id, q.id], label: "Explanation · " + item, value: explainDiagram ? [explanation ?? "", explainDiagram] : explanation ?? "" });
     }
   }
   work.push({ ids: ["Course"], label: "Course settings, modules and other materials", value: other });

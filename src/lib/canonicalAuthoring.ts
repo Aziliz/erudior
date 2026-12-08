@@ -210,7 +210,7 @@ export function validateCanonicalAuthoring(raw: unknown, options: CanonicalValid
             && !(Array.isArray(c.spreadsheetAssignments) && c.spreadsheetAssignments.some(a => isObject(a) && a.lessonId === lesson.id)) && !(Array.isArray(c.branchingScenarios) && c.branchingScenarios.some(a => isObject(a) && a.lessonId === lesson.id)) && !(Array.isArray(c.scientificWorkspaces) && c.scientificWorkspaces.some(a => isObject(a) && a.lessonId === lesson.id)) && !(Array.isArray(c.advancedAssessments) && c.advancedAssessments.some(a => isObject(a) && a.lessonId === lesson.id))) add('lesson '+label(lesson.id),'publication requires lesson content, questions, or a linked workbook');
     }
     const context: CanonicalValidationContext = { strict, course: c as unknown as PortableAuthoredCourse, mode: options.mode, communityImageOrigin: options.communityImageOrigin };
-    const questionKeys = ['id', 'section', 'topic', 'type', 'stem', 'image', 'choices', 'answer', 'left', 'markers', 'accept', 'caseSensitive', 'lowestTerms', 'dates', 'map', 'targets', 'marks', 'slots', 'timeline', 'code', 'honors', 'model', 'target', 'explanation', 'listen', 'blend', 'audio', 'tiles', 'distractors', 'joiner', 'punctuation', 'prompt', 'text', 'reading', 'lang'];
+    const questionKeys = ['id', 'section', 'topic', 'type', 'stem', 'image', 'choices', 'answer', 'left', 'markers', 'accept', 'caseSensitive', 'lowestTerms', 'dates', 'map', 'targets', 'marks', 'slots', 'timeline', 'code', 'honors', 'model', 'target', 'explanation', 'explainDiagram', 'listen', 'blend', 'audio', 'tiles', 'distractors', 'joiner', 'punctuation', 'prompt', 'text', 'reading', 'lang'];
     let bankIndex = 0;
     objects(c.banks, 'banks', ['format', 'version', 'id', 'title', 'description', 'author', 'updated', 'sections', 'exam', 'questions'], (b, p) => {
         const index = bankIndex++;
@@ -248,7 +248,7 @@ export function validateCanonicalAuthoring(raw: unknown, options: CanonicalValid
                 firstQuestions.add(q.id);
             str(q.topic, path + '.topic');
             str(q.stem, path + '.stem', true);
-            optionalStr(q, ['explanation', 'listen', 'map', 'timeline', 'joiner', 'punctuation', 'prompt', 'text', 'reading'], path);
+            optionalStr(q, ['explanation', 'explainDiagram', 'listen', 'map', 'timeline', 'joiner', 'punctuation', 'prompt', 'text', 'reading'], path);
             if (q.lang !== undefined && (typeof q.lang !== 'string' || !/^[A-Za-z]{2,3}([-_][A-Za-z0-9]{2,8})*$/.test(q.lang)))
                 add(path + '.lang', 'expected a language code');
             boolean(q, ['caseSensitive', 'lowestTerms', 'honors'], path);

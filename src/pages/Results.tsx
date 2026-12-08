@@ -1,5 +1,6 @@
 import { useState } from "react";
 import MathText from "../components/MathText";
+import ExplainDiagram from "../components/ExplainDiagram";
 import QuestionBody, { QuestionAudio, QuestionImage, QuestionStem } from "../components/QuestionBody";
 import { isChoice, qtype } from "../lib/questions";
 import type { AppApi, View } from "../App";
@@ -347,6 +348,7 @@ export default function Results({
               </ul>
               )}
               {q.explanation && <MathText as="p" className="review-expl" text={q.explanation} />}
+              <ExplainDiagram source={q.explainDiagram} className="review-expl-diagram" />
               <div className="row review-actions">
                 <button className="btn sm ghost flag-btn" aria-pressed={!!meta[q.id]?.flag} onClick={() => toggleFlag(q.id)}>
                   {meta[q.id]?.flag ? "Flagged" : "Flag for later"}

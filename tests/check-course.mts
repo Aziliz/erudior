@@ -234,6 +234,11 @@ export async function checkCourse(file: string, opts: { runs?: number; money?: b
   for (const b of c.banks)
     for (const q of b.questions) {
       const kind = qtype(q);
+      // explainDiagram: bare Mermaid source, drawn under the explanation after checking.
+      if (q.explainDiagram) {
+        if (q.explainDiagram.includes("```")) say(`question ${q.id} explainDiagram: bare Mermaid source only, no \`\`\` fences`);
+        else diagrams.push({ where: `question ${q.id} explainDiagram`, src: q.explainDiagram });
+      }
       const parts: [string, string | undefined][] = [
         ["stem", q.stem],
         ["explanation", q.explanation],

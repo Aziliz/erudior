@@ -80,6 +80,12 @@ export interface Question {
     target?: ManipTarget;
     explanation?: string;
     /**
+     * A Mermaid diagram (bare source, no ``` fences; must have accTitle and accDescr) drawn under
+     * the explanation, only once the question has been checked (e.g. an argument map of the
+     * stimulus). Never shown before checking: it would give the answer away.
+     */
+    explainDiagram?: string;
+    /**
      * Early readers: words played with a big Listen button under the stem ("Listen. Which word
      * did you hear?"). A recording from the course's audio library under the same text (or a
      * data:audio URL here) plays in place of text-to-speech.

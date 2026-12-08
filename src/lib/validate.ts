@@ -76,6 +76,7 @@ export function normalizeBank(raw: unknown): Bank {
       ...kind,
       ...(q.honors === true ? { honors: true } : {}),
       explanation: str(q.explanation).trim() || undefined,
+      ...(str(q.explainDiagram).trim() ? { explainDiagram: str(q.explainDiagram).trim() } : {}),
       ...(str(q.listen).trim() ? { listen: str(q.listen).trim() } : {}),
       ...(blendUnits(q.blend) ? { blend: blendUnits(q.blend) } : {}),
       // The answers' language (la/grc: diacritics optional; docs/COURSE_FORMAT.md, "Latin and Greek").
