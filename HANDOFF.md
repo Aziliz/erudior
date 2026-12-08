@@ -47,6 +47,36 @@ Jon prefers terse answers and wants clarifying questions asked rather than assum
 - **Open follow-ups:** C2 lesson 20h1 Ball's *Karawane* first line not checked against the 1920 Dada Almanach scan (Iowa, image only); Gryphius sonnet lines 2–14 edition (1658 vs 1663); N2 「雨ニモマケズ」 and 夢十夜 not compared with Aozora (other transcriptions used); C1 lesson 29 / C2 lesson 23 if the LkSG amendment or the Elementarversicherung law passes; C1 25h1 if the EU Digital Omnibus changes GDPR Art. 33; uncertain pitch values in japanese-n4/n3/n2/n1 REVIEW-pitch.md; N1 quotations not compared with Aozora (blocked): 羅生門 last line, 高瀬舟 opening, comma after 必ず in 走れメロス, たけくらべ ruby おおもん; N1 15h2 says the Constitution has never been amended (as of 2026) — recheck if the 2027 amendment initiative proceeds; Deutschlandfunk "Essay und Diskurs" after the 30 Nov 2026 schedule change.
 - **Done:** the round is complete — Japanese kana, N5–N1 and German A1–C2 are all released. Japanese N1: 42 lessons, 744 questions, 4,026 new words (~10,000 in all), 960 new kanji (~2,000 in all, 32 per core lesson). Its 2025 penal reform is reflected (懲役/禁錮 → 拘禁刑).
 
+## Real-estate designation courses (2026-12-07)
+
+- Jon (just licensed as a Colorado broker): "create training courses for ccim, alc, arm, and cpm". Decisions:
+  - Titles are the designation name plus "(Not Official Training)".
+  - ARM and CPM are separate courses; CPM `requires` ARM.
+  - National content with Colorado notes.
+  - Graded capstone writing task in each course.
+  - ® on marks.
+  - Latin I–IV comes after these (Jon picked Latin as the next language, classical pronunciation with a Church note, I–IV only).
+- **Courses (released r1; courses PRs #57 and #58 (schema fixes), app PR below):**
+
+  | Course | Order | Lessons | Questions | Drills |
+  |---|---|---|---|---|
+  | CCIM (`re-ccim`) | 0.1 | 35 | 482 | 88 |
+  | ALC (`re-alc`) | 0.2 | 33 | 455 | 76 |
+  | ARM (`re-arm`) | 0.3 | 32 | 446 | 51 |
+  | CPM (`re-cpm`) | 0.4 | 31 | 428 | 62 |
+
+  - Sources in courses repo `content/math/realestate-*` (PROGRESS, RESEARCH, NOTES-mN, REVIEW-mN, FIXES, SCOPE). SCOPE.md has the AGENTS.md .edu/official comparison and skill map.
+  - Disclaimers name the mark owners: CCIM® is NAR's, licensed to the CCIM Institute; ALC® is a collective membership mark of the REALTORS® Land Institute; ARM®/CPM® are IREM's.
+- **Conventions:** reserves above NOI (CCIM); ARM daily rent = monthly × 12 ÷ 365 (move-in proration follows the lease's actual days); loss to lease counts occupied units only; buyer owns the closing day in prorations; each course may define terms another course defines (courses ship separately).
+- **Shared tooling:** `content/math/check-module.sh` now copies the module's `writing-mN.yaml` and `rubrics*.yaml`.
+- **Open follow-ups:**
+  - Live-source checks the agents couldn't reach: CBS4 section numbers and Commission Rule 7.1 (current text); HB24-1098's enacted text (relocation assistance); HB26-1013's fee rule vs the 2%-or-$10 billing limit; HB26-1045/HB26-1224 referendum status; Energize Denver's threshold; FAMLI 2027 rate.
+  - Only one rubric-scored task per course. The fix passes suggest more: a deposit statement and an accommodation reply (ARM), a 1031 timeline memo (ALC), a lease-vs-own letter (CCIM), an operating task (CPM).
+  - Grader check figures live only in each course's NOTES-m6.md (no grader view in the app).
+  - Possible app bug: typing `0` for a whole-dollar answer of 0 may be marked wrong (reported by an ALC writer, not reproduced).
+  - Drill engine can't print text chosen by a calculation (pass/fail words; binding-test names).
+  - CPM PROGRESS.md still says not to redefine ARM terms (superseded by the glossary decision above).
+
 ## Chinese (2026-11-17; HSK 4–6 2026-11-20; HSK 7–9 2026-11-30)
 
 - Jon: "start working on chinese". Decisions: a pinyin-and-tones course + HSK 1–3; all four engine features plus a switchable script; sized to the **new HSK exam syllabus** (in force July 2026: 300 / 500 / 1,000 words and 246 / 371 / 655 characters, cumulative — the 2021 standard GF 0025-2021 only for topics); traditional = **Taiwan character forms, mainland vocabulary** (OpenCC `s2tw` + overrides; 台 stays 台); tracing = Make Me a Hanzi (Arphic Public License; licence and change notice in public/third-party-licenses.txt), mainland stroke order in both scripts; pinyin in citation tones except 一/不 shown changed; **character sections stay simplified (no-convert) with each traditional form beside it**; cards and tracing follow the learner's script.

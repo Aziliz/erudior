@@ -160,6 +160,487 @@
   ]
  },
  {
+  "id": "re-ccim",
+  "file": "math/re-ccim.json",
+  "order": 0.1,
+  "title": "CCIM (Not Official Training)",
+  "description": "Commercial investment real estate for brokers moving into office, industrial, retail and multifamily investment work: the time value of money, NPV and IRR, operating statements and leases, commercial financing and leverage, federal income tax and 1031 exchanges, market and location analysis, valuation and risk, and the occupier's lease-or-own decisions, with Colorado notes where state law or practice matters. Written for newly licensed brokers. This is independent study material, not official CCIM Institute training, and it earns no designation credit.",
+  "revision": 1,
+  "disclaimer": "CCIM® is a registered trademark of the National Association of REALTORS®, licensed to the CCIM Institute; neither is affiliated with or endorses this course. The CCIM designation can be earned only by meeting the CCIM Institute's own education, experience and examination requirements. This course is independent, original study material covering commercial investment real estate subject matter; it is not CCIM coursework and is not legal, tax or investment advice. Laws, tax rules and Colorado requirements change; check current sources.",
+  "subject": "Real estate",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 35,
+  "questions": 482,
+  "cards": 240,
+  "drills": 88,
+  "lessonIds": [
+   "ccim-about",
+   "ccim-property-types",
+   "ccim-tvm-single",
+   "ccim-tvm-annuities",
+   "ccim-npv",
+   "ccim-irr",
+   "ccim-operating-statement",
+   "ccim-lease-structures",
+   "ccim-quick-measures",
+   "ccim-proforma",
+   "ccim-due-diligence",
+   "ccim-lease-analysis-landlord",
+   "ccim-loan-math",
+   "ccim-loan-sources",
+   "ccim-loan-sizing",
+   "ccim-leverage",
+   "ccim-equity-structures",
+   "ccim-tax-basics",
+   "ccim-depreciation",
+   "ccim-atcf",
+   "ccim-sale-tax",
+   "ccim-1031-exchanges",
+   "ccim-after-tax-irr",
+   "ccim-market-analysis",
+   "ccim-absorption",
+   "ccim-location-site",
+   "ccim-valuation",
+   "ccim-dcf-value",
+   "ccim-risk",
+   "ccim-occupancy-cost",
+   "ccim-lease-comparison",
+   "ccim-lease-vs-own",
+   "ccim-user-strategies",
+   "ccim-owner-decisions",
+   "ccim-negotiation-capstone"
+  ],
+  "outline": [
+   {
+    "title": "Commercial real estate and the time value of money",
+    "lessons": [
+     "About the CCIM designation and this course",
+     "Commercial property types and how they earn money",
+     "Time value of money I: single sums",
+     "Time value of money II: annuities and payments",
+     "Uneven cash flows and net present value",
+     "Internal rate of return and its limits"
+    ]
+   },
+   {
+    "title": "Income, leases and the operating statement",
+    "lessons": [
+     "From potential gross income to NOI",
+     "How leases shape income",
+     "Cap rates, GRM and quick valuation",
+     "Building a multi-year pro forma",
+     "Rent rolls, estoppels and due diligence",
+     "The landlord's view of a lease"
+    ]
+   },
+   {
+    "title": "Financing and leverage",
+    "lessons": [
+     "Commercial loan math",
+     "Sources of commercial debt and loan terms",
+     "How lenders size a loan",
+     "Before-tax cash flow and leverage",
+     "Equity, partners and waterfalls"
+    ]
+   },
+   {
+    "title": "Federal income tax and after-tax analysis",
+    "lessons": [
+     "How investment real estate is taxed",
+     "Cost recovery: 27.5 and 39 years",
+     "After-tax cash flow from operations",
+     "Selling: proceeds and tax on sale",
+     "Deferring tax with a 1031 exchange",
+     "Putting it together: the after-tax investment analysis"
+    ]
+   },
+   {
+    "title": "Markets, location, value and risk",
+    "lessons": [
+     "Reading a market",
+     "Absorption, capture and supply–demand math",
+     "Location, site and the legal environment",
+     "Valuation for investors",
+     "DCF valuation and the reversion",
+     "Risk and sensitivity"
+    ]
+   },
+   {
+    "title": "Occupiers, owners and decisions",
+    "lessons": [
+     "The occupier's view: total cost of occupancy",
+     "Comparing lease proposals",
+     "Lease or own?",
+     "Sale-leaseback, lease buyouts and other occupier moves",
+     "Owner decisions: refinance, improve, hold or sell",
+     "Negotiating and presenting the deal (capstone)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "re-alc",
+  "file": "math/re-alc.json",
+  "order": 0.2,
+  "title": "ALC (Not Official Training)",
+  "description": "Land brokerage for brokers who list and sell farms, ranches, recreational and timber land, transitional and development land: land types and buyers, legal descriptions and acreage, land valuation and investment analysis, water and mineral rights, access and environmental issues, zoning, subdivision and development feasibility, conservation easements, land taxes and 1031 exchanges from the land side, with Colorado notes throughout (prior appropriation, wells, severed minerals, the 35-acre rule). Written for newly licensed brokers. This is independent study material, not official REALTORS® Land Institute training, and it earns no designation credit.",
+  "revision": 1,
+  "disclaimer": "ALC® (Accredited Land Consultant) is a designation and registered mark of the REALTORS® Land Institute, which is not affiliated with, and does not endorse, this course. The ALC designation can be earned only by meeting the REALTORS® Land Institute's own education, experience and examination requirements. This course is independent, original study material covering land brokerage subject matter; it is not LANDU coursework and is not legal, tax, water-law or investment advice. Laws, tax rules and Colorado requirements change; check current sources.",
+  "subject": "Real estate",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 33,
+  "questions": 455,
+  "cards": 236,
+  "drills": 76,
+  "lessonIds": [
+   "alc-about",
+   "alc-land-types",
+   "alc-rights-in-land",
+   "alc-legal-descriptions",
+   "alc-maps-data",
+   "alc-listing-land",
+   "alc-hbu",
+   "alc-sales-comparison",
+   "alc-income-approach",
+   "alc-other-methods",
+   "alc-ag-productivity",
+   "alc-investment-analysis",
+   "alc-water-law",
+   "alc-water-transactions",
+   "alc-minerals-energy",
+   "alc-access-title-surveys",
+   "alc-environmental",
+   "alc-transitional",
+   "alc-zoning-subdivision",
+   "alc-entitlements-infrastructure",
+   "alc-development-feasibility",
+   "alc-lot-yield-dcf",
+   "alc-options-contracts",
+   "alc-farm-ranch",
+   "alc-recreational",
+   "alc-conservation",
+   "alc-timber-energy",
+   "alc-auctions",
+   "alc-land-taxes",
+   "alc-1031-land",
+   "alc-closing-land",
+   "alc-practice-ethics",
+   "alc-capstone"
+  ],
+  "outline": [
+   {
+    "title": "Land, rights and the land broker",
+    "lessons": [
+     "About the ALC designation and this course",
+     "Kinds of land and who buys them",
+     "The bundle of rights in rural land",
+     "Legal descriptions and acreage math",
+     "Maps and land data",
+     "Taking and marketing a land listing"
+    ]
+   },
+   {
+    "title": "Valuing and analyzing land",
+    "lessons": [
+     "Value and highest and best use",
+     "Sales comparison for land",
+     "The income approach for land",
+     "Extraction, allocation and residual methods",
+     "Productivity and agricultural value",
+     "Land as an investment"
+    ]
+   },
+   {
+    "title": "Water, minerals, access and the environment",
+    "lessons": [
+     "Water law: riparian rights and prior appropriation",
+     "Water in land transactions",
+     "Mineral rights and surface use",
+     "Access, title and surveys for land",
+     "Environmental and natural-resource issues"
+    ]
+   },
+   {
+    "title": "Transitional and development land",
+    "lessons": [
+     "Transitional land",
+     "Zoning and subdivision in Colorado",
+     "Entitlements, annexation and infrastructure",
+     "Development feasibility and land residual",
+     "Lot yield, absorption and discounted lot sales",
+     "Options, takedowns and seller financing"
+    ]
+   },
+   {
+    "title": "Farms, ranches and specialty land",
+    "lessons": [
+     "Farm and ranch brokerage",
+     "Recreational and hunting land",
+     "Conservation easements and land trusts",
+     "Timber, wind and solar land",
+     "Land auctions and marketing campaigns"
+    ]
+   },
+   {
+    "title": "Taxes, exchanges and closing the land deal",
+    "lessons": [
+     "Taxes on land",
+     "1031 exchanges from the land side",
+     "Closing the land transaction",
+     "Practice, competence and ethics in land brokerage",
+     "Capstone: a land listing from intake to closing"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "re-arm",
+  "file": "math/re-arm.json",
+  "order": 0.3,
+  "title": "ARM (Not Official Training)",
+  "description": "Residential property management at the site: the manager's role and the management agreement, trust money, fair housing and screening, marketing, rents and leases, move-ins and security deposits, resident retention, collections and evictions, maintenance, habitability and risk, budgets and owner reports, affordable housing and associations, and staffing, with Colorado landlord-tenant law in every module. Written for newly licensed brokers moving into property management. This is independent study material, not official IREM training, and it earns no certification credit.",
+  "revision": 1,
+  "disclaimer": "ARM® (Accredited Residential Manager) is a registered trademark of the Institute of Real Estate Management (IREM), which is not affiliated with, and does not endorse, this course. The ARM certification can be earned only by meeting IREM's own education, experience and examination requirements. This course is independent, original study material covering residential property management subject matter; it is not IREM coursework and is not legal advice. Landlord-tenant law, fair housing guidance and Colorado requirements change often; check current sources.",
+  "subject": "Real estate",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 32,
+  "questions": 446,
+  "cards": 241,
+  "drills": 51,
+  "lessonIds": [
+   "arm-about",
+   "arm-role-agreement",
+   "arm-property-types",
+   "arm-fees-economics",
+   "arm-trust-money",
+   "arm-ethics",
+   "arm-fair-housing",
+   "arm-disability",
+   "arm-colorado-fair-housing",
+   "arm-screening",
+   "arm-safety-disclosures",
+   "arm-marketing",
+   "arm-rents",
+   "arm-lease",
+   "arm-move-in-out",
+   "arm-retention",
+   "arm-collections-eviction",
+   "arm-maintenance",
+   "arm-habitability",
+   "arm-risk-insurance",
+   "arm-vendors",
+   "arm-utilities",
+   "arm-income-statement",
+   "arm-budgets",
+   "arm-reports-kpis",
+   "arm-value",
+   "arm-affordable",
+   "arm-associations",
+   "arm-sfr-mhc",
+   "arm-site-team",
+   "arm-technology",
+   "arm-capstone"
+  ],
+  "outline": [
+   {
+    "title": "The residential manager's job",
+    "lessons": [
+     "About the ARM certification and this course",
+     "The manager's role and the management agreement",
+     "Residential property types and owners",
+     "Management fees and the management company's economics",
+     "Handling other people's money",
+     "Ethics for the residential manager"
+    ]
+   },
+   {
+    "title": "Fair housing, screening and compliance",
+    "lessons": [
+     "Federal fair housing for managers",
+     "Disability: accommodations, modifications and accessibility",
+     "Colorado fair housing",
+     "Applications and resident screening",
+     "Required disclosures and safety rules"
+    ]
+   },
+   {
+    "title": "Leasing, leases and residents",
+    "lessons": [
+     "Marketing and leasing",
+     "Setting and changing rents",
+     "The residential lease",
+     "Move-in, move-out and deposit accounting",
+     "Resident relations and retention",
+     "Collections, notices and evictions"
+    ]
+   },
+   {
+    "title": "Maintenance, habitability and risk",
+    "lessons": [
+     "Maintenance programs and make-ready",
+     "Habitability, inspections and life safety",
+     "Risk management and insurance",
+     "Vendors, purchasing and contracts",
+     "Utilities, energy and water"
+    ]
+   },
+   {
+    "title": "Budgets, reports and performance",
+    "lessons": [
+     "The property's income statement",
+     "Operating and capital budgets",
+     "Owner reports and performance measures",
+     "How management creates value"
+    ]
+   },
+   {
+    "title": "Special properties and the site team",
+    "lessons": [
+     "Affordable and assisted housing",
+     "Condominiums and HOAs",
+     "Single-family rentals and manufactured home communities",
+     "The site team",
+     "Technology, data and privacy",
+     "Capstone: a month at the site"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "re-cpm",
+  "file": "math/re-cpm.json",
+  "order": 0.4,
+  "title": "CPM (Not Official Training)",
+  "description": "Property and asset management beyond the single residential site, building on the ARM course: owner objectives and the management plan, commercial leases, recoveries and leasing economics, leading a management organization, capital planning, sustainability and risk, investment-property budgets and financial statements, financing, valuation and asset analysis, portfolio strategy and the management business, with Colorado notes where state law or practice matters. Written for brokers who finished the ARM course. This is independent study material, not official IREM training, and it earns no designation credit.",
+  "revision": 1,
+  "disclaimer": "CPM® (Certified Property Manager) is a registered trademark of the Institute of Real Estate Management (IREM), which is not affiliated with, and does not endorse, this course. The CPM designation can be earned only by meeting IREM's own education, experience and examination requirements. ARM® is also IREM's registered mark, and CCIM® is a registered trademark of the National Association of REALTORS®, licensed to the CCIM Institute; neither is affiliated with this course. This course is independent, original study material covering property and asset management subject matter; it is not IREM coursework and is not legal, tax or investment advice. Laws, tax rules and Colorado requirements change; check current sources.",
+  "subject": "Real estate",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course"
+  ],
+  "lessons": 31,
+  "questions": 428,
+  "cards": 232,
+  "drills": 62,
+  "requires": [
+   "re-arm"
+  ],
+  "lessonIds": [
+   "cpm-about",
+   "cpm-owners",
+   "cpm-ethics-fiduciary",
+   "cpm-proposals-agreements",
+   "cpm-management-plan",
+   "cpm-commercial-types",
+   "cpm-commercial-leases",
+   "cpm-recoveries",
+   "cpm-leasing-economics",
+   "cpm-retail-industrial",
+   "cpm-office-mixed-use",
+   "cpm-leadership",
+   "cpm-employment-law",
+   "cpm-procurement",
+   "cpm-owner-reporting",
+   "cpm-capital-planning",
+   "cpm-sustainability",
+   "cpm-insurance-program",
+   "cpm-environmental-compliance",
+   "cpm-security-emergency",
+   "cpm-investment-budgets",
+   "cpm-financial-statements",
+   "cpm-tvm-dcf",
+   "cpm-financing",
+   "cpm-valuation-returns",
+   "cpm-asset-alternatives",
+   "cpm-property-taxes",
+   "cpm-portfolio-strategy",
+   "cpm-transactions",
+   "cpm-management-business",
+   "cpm-capstone"
+  ],
+  "outline": [
+   {
+    "title": "Owners, plans and the management agreement",
+    "lessons": [
+     "About the CPM designation and this course",
+     "Property, asset and portfolio management",
+     "Ethics and fiduciary duty at the portfolio level",
+     "Management proposals and agreements for investment property",
+     "The management plan"
+    ]
+   },
+   {
+    "title": "Commercial property operations and leasing",
+    "lessons": [
+     "Commercial property from the manager's chair",
+     "Commercial lease clauses that managers administer",
+     "Expense recoveries and the annual reconciliation",
+     "Commercial leasing economics and tenant credit",
+     "Retail and industrial operations",
+     "Office and mixed-use operations"
+    ]
+   },
+   {
+    "title": "Leading the management organization",
+    "lessons": [
+     "Leading a management organization",
+     "Employment law essentials for managers",
+     "Procurement and contract management at scale",
+     "Owner relations and reporting"
+    ]
+   },
+   {
+    "title": "The physical asset, sustainability and risk",
+    "lessons": [
+     "Capital planning and life-cycle costing",
+     "Energy, sustainability and building performance",
+     "Risk and the insurance program",
+     "Environmental and regulatory compliance",
+     "Security, emergencies and building technology"
+    ]
+   },
+   {
+    "title": "Financial management and asset analysis",
+    "lessons": [
+     "Budgets and cash flow for investment property",
+     "Accounting and financial statements",
+     "The time value of money for managers",
+     "Financing and loan analysis",
+     "Performance and valuation",
+     "Asset analysis: hold, sell, refinance, renovate, reposition",
+     "Property taxes and other owner taxes"
+    ]
+   },
+   {
+    "title": "Portfolio strategy and the management business",
+    "lessons": [
+     "Portfolio and market strategy",
+     "Acquisitions, takeovers and dispositions: the manager's role",
+     "Running a management company",
+     "Capstone: a management plan for an underperforming property"
+    ]
+   }
+  ]
+ },
+ {
   "id": "math-6",
   "file": "math/math-6.json",
   "order": 0.6,
