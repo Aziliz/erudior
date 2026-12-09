@@ -12670,6 +12670,185 @@
   ]
  },
  {
+  "id": "cissp",
+  "file": "math/cissp.json",
+  "order": 140.5,
+  "title": "CISSP (Not Official Training)",
+  "description": "Full preparation for the ISC2 CISSP exam, organized by the eight-domain exam outline that takes effect April 15, 2027, with notes wherever the outline in force until April 14, 2027 differs: security governance and risk, asset security, architecture and cryptography, network security, identity and access management, assessment and testing, security operations and recovery, and secure software, taught from the security manager's point of view. Written for IT professionals working toward the CISSP: about 900 original questions with scenario case studies, a timed 150-question practice exam weighted by domain, drills on risk, recovery, key and subnet math, notecards, a glossary, reference sheets and eight rubric-scored writing tasks. Independent study material, not official ISC2 training.",
+  "revision": 1,
+  "disclaimer": "CISSP® and ISC2® are registered marks of ISC2, Inc. Erudior is not affiliated with, sponsored by or endorsed by ISC2, Inc. This course is independent, original study material: it is not official ISC2 training, it contains no ISC2 exam questions, it is not an ISC2 CPE provider and grants no CPE credit, and it counts toward no experience requirement. Its practice exam is a fixed-length, 150-question timed test scored by percent correct with a 70% pass mark; the real exam is computerized adaptive (100 to 150 items in 3 hours, passing standard 700 of 1,000 scaled points), and 70% here is not a conversion of 700. Nothing in this course is legal advice. Exam rules, fees and requirements change; check isc2.org.",
+  "subject": "Information technology",
+  "level": [
+   "Professional"
+  ],
+  "type": [
+   "Course",
+   "Exam prep"
+  ],
+  "lessons": 52,
+  "questions": 925,
+  "cards": 348,
+  "drills": 42,
+  "lessonIds": [
+   "cissp-about",
+   "cissp-mindset",
+   "cissp-ethics-concepts",
+   "cissp-governance",
+   "cissp-law-privacy",
+   "cissp-risk-analysis",
+   "cissp-risk-response",
+   "cissp-threat-scrm",
+   "cissp-bc-people-awareness",
+   "cissp-classification",
+   "cissp-asset-management",
+   "cissp-data-lifecycle",
+   "cissp-sanitization",
+   "cissp-data-controls",
+   "cissp-secure-design",
+   "cissp-models-evaluation",
+   "cissp-architecture-vulns",
+   "cissp-crypto-basics",
+   "cissp-pki-keys",
+   "cissp-cryptanalysis",
+   "cissp-site-facility",
+   "cissp-network-models",
+   "cissp-secure-protocols",
+   "cissp-segmentation",
+   "cissp-wireless",
+   "cissp-network-components",
+   "cissp-secure-channels",
+   "cissp-access-fundamentals",
+   "cissp-authentication",
+   "cissp-federation-sso",
+   "cissp-authorization",
+   "cissp-iam-lifecycle",
+   "cissp-identity-threats",
+   "cissp-assessment-strategy",
+   "cissp-vuln-pentest",
+   "cissp-control-testing",
+   "cissp-process-data",
+   "cissp-reporting",
+   "cissp-investigations",
+   "cissp-logging-monitoring",
+   "cissp-secops-foundations",
+   "cissp-incident-management",
+   "cissp-recovery-strategies",
+   "cissp-dr-bc-exercises",
+   "cissp-physical-personnel",
+   "cissp-sdlc",
+   "cissp-dev-ecosystem",
+   "cissp-software-assurance",
+   "cissp-secure-coding",
+   "cissp-data-ai-apps",
+   "cissp-integrated-review",
+   "cissp-exam-plan"
+  ],
+  "outline": [
+   {
+    "title": "Orientation and exam strategy",
+    "lessons": [
+     "The CISSP, the 2027 outline and this course",
+     "Thinking like a security manager"
+    ]
+   },
+   {
+    "title": "Domain 1: Security governance and risk management",
+    "lessons": [
+     "Professional ethics and core security concepts",
+     "Security governance, roles, frameworks and policy",
+     "Law, privacy, compliance and investigation types",
+     "Risk analysis: qualitative and quantitative",
+     "Risk response, controls and risk frameworks",
+     "Threat modeling and supply chain risk",
+     "Continuity requirements, personnel security and awareness"
+    ]
+   },
+   {
+    "title": "Domain 2: Asset security",
+    "lessons": [
+     "Classifying and handling information and assets",
+     "Asset ownership, inventory and retention",
+     "The data lifecycle and data roles",
+     "Data remanence and secure destruction",
+     "Data security controls and compliance"
+    ]
+   },
+   {
+    "title": "Domain 3: Security architecture and engineering",
+    "lessons": [
+     "Secure design principles and the system lifecycle",
+     "Security models, evaluation and system capabilities",
+     "Vulnerabilities of architectures and solution elements",
+     "Cryptographic methods",
+     "PKI, signatures and key management",
+     "Cryptanalytic and related attacks",
+     "Site and facility security"
+    ]
+   },
+   {
+    "title": "Domain 4: Communication and network security",
+    "lessons": [
+     "Network models and IP addressing",
+     "Secure, multilayer and converged protocols",
+     "Network architecture, segmentation and software-defined networks",
+     "Wireless and cellular networks",
+     "Securing network components",
+     "Secure communication channels"
+    ]
+   },
+   {
+    "title": "Domain 5: Identity and access management",
+    "lessons": [
+     "Controlling physical and logical access",
+     "Authentication and MFA",
+     "Federation, SSO and credential management",
+     "Authorization models and policy enforcement",
+     "The identity lifecycle and privileged access",
+     "Identity attacks and monitoring"
+    ]
+   },
+   {
+    "title": "Domain 6: Security assessment and testing",
+    "lessons": [
+     "Assessment, test and audit strategies",
+     "Vulnerability assessment and penetration testing",
+     "Control and software testing techniques",
+     "Collecting security process data",
+     "Analyzing results and reporting"
+    ]
+   },
+   {
+    "title": "Domain 7: Security operations",
+    "lessons": [
+     "Investigations and digital forensics",
+     "Logging, monitoring and configuration management",
+     "Operations foundations, change and patch management",
+     "Incident management and detective and preventive measures",
+     "Recovery strategies and resilience",
+     "Disaster recovery and business continuity exercises",
+     "Physical security and personnel safety"
+    ]
+   },
+   {
+    "title": "Domain 8: Software development security",
+    "lessons": [
+     "Security in the SDLC",
+     "Securing the development ecosystem",
+     "Software assurance and acquired software",
+     "Secure coding and API security",
+     "Databases and AI in applications"
+    ]
+   },
+   {
+    "title": "Final review and practice exam",
+    "lessons": [
+     "Integrated review across the domains",
+     "The practice exam and your final plan"
+    ]
+   }
+  ]
+ },
+ {
   "id": "auto-shop",
   "file": "math/auto-shop.json",
   "order": 201,
