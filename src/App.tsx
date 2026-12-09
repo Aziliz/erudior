@@ -338,8 +338,9 @@ export default function App() {
     pendingCatalog.current = request;
     return request;
   }, []);
-  const courseUpdate = courseUpdates[0] ?? null;
-  const dropUpdate = () => setCourseUpdates((u) => u.slice(1));
+  // On a course's page, offer that course's update even when other courses' updates are queued first.
+  const courseUpdate = (view.name === "course" ? courseUpdates.find((c) => c.id === view.courseId) : courseUpdates[0]) ?? null;
+  const dropUpdate = () => { const id = courseUpdate?.id; setCourseUpdates((u) => u.filter((c) => c.id !== id)); };
   const [updater] = useState(() => new AppUpdateController(checkForUpdate, window.localStorage));
   const appUpdate = useSyncExternalStore(updater.subscribe, updater.snapshot);
   const searchRef = useRef<HTMLInputElement>(null);
@@ -2131,10 +2132,10 @@ export default function App() {
             </div>
           </div>
         )}
-        {!fullScreen && courseUpdate && (view.name === "library" || (view.name === "course" && view.courseId === courseUpdate.id)) && (
+        {!fullScreen && courseUpdate && (view.name === "library" || view.name === "course") && (
           <div className="resume-banner update-banner" role="region" aria-label="Course update">
             <div>
-              <b>An updated version of “{courseUpdate.title}” is available</b>
+              <b>An updated version of “{courseUpdate.title}” is available{view.name === "library" && courseUpdates.length > 1 ? ` (1 of ${courseUpdates.length} course updates)` : ""}</b>
               <span className="small muted">
                 {courseUpdate.changelog ?? "Corrections and new material."} Your progress, notes and card schedules are kept;
                 any edits you made to this course's content are replaced.
